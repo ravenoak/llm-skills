@@ -34,7 +34,7 @@ jobs:
         with: { node-version: '24', cache: 'npm', cache-dependency-path: tools/ts/package-lock.json }
       - uses: actions/setup-python@v7
         with: { python-version: '3.13' }
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: npm --prefix tools/ts ci
       - run: npm --prefix tools/ts run build
       - run: cd tools/py && uv sync
@@ -46,7 +46,7 @@ jobs:
           tar -czf release-artifacts/claude-plugin.tar.gz .claude-plugin plugins
           tar -czf release-artifacts/openai-bundle.tar.gz -C dist openai 2>/dev/null || tar -czf release-artifacts/openai-bundle.tar.gz --files-from=/dev/null
           tar -czf release-artifacts/portable-bundle.tar.gz -C dist portable 2>/dev/null || tar -czf release-artifacts/portable-bundle.tar.gz --files-from=/dev/null
-      - uses: softprops/action-gh-release@v3
+      - uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: release-artifacts/*.tar.gz
 
@@ -72,9 +72,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: { python-version: '3.13' }
-      - uses: astral-sh/setup-uv@v10.4.2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync
       - run: uv build
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: tools/py/dist
