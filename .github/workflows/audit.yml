@@ -32,13 +32,40 @@ jobs:
       - id: osv
         uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
         continue-on-error: true
-      - name: Combine audit reports
-        if: failure() || steps.npm-audit.outcome == 'failure' || steps.pip-audit.outcome == 'failure' || steps.osv.outcome == 'failure'
-        run: cat npm-audit.json pip-audit.json > audit-report.json || true
-      - name: Open issue on failure
-        if: failure() || steps.npm-audit.outcome == 'failure' || steps.pip-audit.outcome == 'failure' || steps.osv.outcome == 'failure'
-        uses: peter-evans/create-issue-from-file@v6
         with:
-          title: 'Weekly audit found issues'
-          content-filepath: audit-report.json
-          labels: security, audit
+          scan-args: |-
+            --format=json
+            --output=osv.json
+            --recursive
+            ./
+      - name: Summarize findings
+        if: failure() || steps.npm-audit.outcome == 'failure' || steps.pip-audit.outcome == 'failure' || steps.osv.outcome == 'failure'
+        shell: bash
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            echo "Audit run: $RUN_URL"
+            echo
+            jq -r '.vulnerabilities // {} | to_entries[] | select(any(.value.via[]; type == "object")) | "- npm \(.key) (\(.value.severity)): \([.value.via[] | objects | .url] | join(", "))"' npm-audit.json 2>/dev/null || echo "- npm audit: no JSON report, see the run log"
+            jq -r '.dependencies[]? | select((.vulns // []) | length > 0) | "- pip \(.name) \(.version): \([.vulns[].id] | join(", "))"' pip-audit.json 2>/dev/null || echo "- pip-audit: no JSON report, see the run log"
+            jq -r '.results[]?.packages[]? | "- osv \(.package.ecosystem) \(.package.name) \(.package.version): \([.vulnerabilities[]?.id] | join(", "))"' osv.json 2>/dev/null || echo "- osv-scanner: no JSON report, see the run log"
+          } > audit-summary.md
+          if [ "$(wc -l < audit-summary.md)" -le 2 ]; then
+            echo "No findings were parsed from the reports, see the run log." >> audit-summary.md
+          fi
+          cat audit-summary.md
+      - name: Open or update the audit issue
+        if: failure() || steps.npm-audit.outcome == 'failure' || steps.pip-audit.outcome == 'failure' || steps.osv.outcome == 'failure'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title='Weekly audit found issues'
+          num=$(gh issue list --state open --label audit --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file audit-summary.md
+          else
+            gh issue create --title "$title" --label security --label audit --body-file audit-summary.md
+          fi
