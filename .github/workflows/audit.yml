@@ -35,7 +35,7 @@ jobs:
         with:
           scan-args: |-
             --format=json
-            --output=osv.json
+            --output-file=osv.json
             --recursive
             ./
       - name: Summarize findings
