@@ -17,7 +17,5 @@ labels: bug
 **Environment**
 
 - OS:
-- Node version:
-- Python version:
-- skillsmith version:
-- llm-skills version:
+- Claude Code version:
+- Plugin and version:

@@ -1,67 +1,16 @@
 version: "3"
 
-env:
-  # A user-level `exclude-newer` makes uv rewrite uv.lock, which fails the dirty-tree check.
-  UV_FROZEN: "1"
-
 tasks:
-  setup:
-    desc: Install Node and Python tooling.
-    cmds:
-      - npm --prefix tools/ts ci
-      - cd tools/py && uv sync
-
-  build-ts:
-    desc: Build the skillsmith CLI bundle (internal helper).
-    cmds:
-      - npm --prefix tools/ts run build
-    sources:
-      - tools/ts/src/**/*.ts
-      - tools/ts/tsup.config.ts
-      - tools/ts/tsconfig.json
-      - tools/ts/package.json
-    generates:
-      - tools/ts/dist/cli.js
-
-  validate:
-    desc: Validate every skill manifest.
-    deps: [build-ts]
-    cmds:
-      - node tools/ts/dist/cli.js validate
-
-  lint:
-    desc: Run prose lint over all skills.
-    deps: [build-ts]
-    cmds:
-      - node tools/ts/dist/cli.js lint
-
-  build:
-    desc: Compile every target.
-    deps: [build-ts]
-    cmds:
-      - node tools/ts/dist/cli.js build
-
   check:
-    desc: Full CI gate (validate + lint + build + git-clean).
+    desc: Validate the marketplace and each plugin (the merge gate).
     cmds:
-      - npm --prefix tools/ts run typecheck
-      - npm --prefix tools/ts run lint
-      - npm --prefix tools/ts test
-      - npm --prefix tools/ts run build
-      - cd tools/py && uv run ruff check
-      - cd tools/py && uv run mypy
-      - cd tools/py && uv run pytest
-      - node tools/ts/dist/cli.js check
+      - claude plugin validate --strict .
+      - for: [reasoning-framework, reasoning-swarm]
+        cmd: claude plugin validate --strict plugins/{{.ITEM}}
 
   eval:
-    desc: Run evals (network calls; gated by LLM_SKILLS_RUN_EVALS=1).
-    preconditions:
-      - sh: '[ "$LLM_SKILLS_RUN_EVALS" = "1" ]'
-        msg: 'eval is gated; set LLM_SKILLS_RUN_EVALS=1 to run'
+    desc: "Run one skill's evals (uses your plan limits). Usage: task eval SKILL=reasoning-framework"
+    requires:
+      vars: [SKILL]
     cmds:
-      - cd tools/py && uv run llm-skills eval --all
-
-  clean:
-    desc: Remove built outputs.
-    cmds:
-      - rm -rf dist tools/ts/dist
+      - claude plugin eval plugins/{{.SKILL}} --model sonnet --judge-model opus --scaffold --threshold 0 --no-publish {{.CLI_ARGS}}

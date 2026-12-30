@@ -1,7 +1,0 @@
-{
-  "include": ["tools/py/src", "tools/py/tests"],
-  "exclude": ["**/__pycache__", "**/.venv", "**/node_modules"],
-  "extraPaths": ["tools/py/src"],
-  "pythonPath": "tools/py/.venv/bin/python",
-  "pythonVersion": "3.13"
-}
