@@ -42,9 +42,11 @@ New releases wait 7 days before we take them. Dependabot enforces this for versi
 To take a security fix by hand before 7 days have passed:
 
 ```bash
-npm --prefix tools/ts audit fix --min-release-age=0
+npm --prefix tools/ts update <name> --min-release-age=0
 (cd tools/py && uv --no-config lock --upgrade-package <name>)
 ```
+
+Name the package yourself: `npm audit` can miss an advisory that Dependabot alerts and the weekly audit already report.
 
 `task` runs uv with the lockfile frozen. After you change Python dependencies, run `uv lock` in `tools/py`.
 
