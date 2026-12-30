@@ -10,7 +10,7 @@ updates:
       - dependency-name: typescript
         versions: ['>=7']
     open-pull-requests-limit: 5
-  - package-ecosystem: pip
+  - package-ecosystem: uv
     directory: /tools/py
     schedule: { interval: weekly }
     cooldown:
