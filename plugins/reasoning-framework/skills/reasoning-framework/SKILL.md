@@ -1,6 +1,6 @@
 ---
 name: reasoning-framework
-description: "Use whenever the user asks to stress-test, pressure-test, audit or challenge a conclusion, claim or plan, even if the answer looks obvious, and when mapping a multi-actor system or spotting motivated reasoning. One recursive pass, when rigor matters more than speed. Skip for mechanical tasks and lookups. When anchoring is the risk, the decision is hard to undo, or the user asks for independent takes, use reasoning-swarm instead."
+description: "Use when stress-testing a conclusion, auditing a complex claim, mapping a multi-actor system, or spotting motivated reasoning in a single recursive pass — when rigor matters more than speed. Skip for time-pressured decisions, mechanical tasks and lookups. When anchoring on a first answer is the risk, the decision is hard to undo, or the user asks for independent takes, use reasoning-swarm instead."
 ---
 
 # Reasoning Framework
