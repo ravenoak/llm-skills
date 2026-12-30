@@ -10,10 +10,11 @@ In a Claude Code session:
 /plugin install reasoning-swarm@ravenoak-llm-skills
 ```
 
-Each skill is its own plugin with its own version. To update:
+Each skill is its own plugin with its own version. To update, run these in a shell, once per skill, then start a new session:
 
-```text
-/plugin marketplace update ravenoak-llm-skills
+```bash
+claude plugin marketplace update ravenoak-llm-skills
+claude plugin update reasoning-framework@ravenoak-llm-skills
 ```
 
 To remove: `/plugin uninstall <skill>@ravenoak-llm-skills`, then `/plugin marketplace remove ravenoak-llm-skills`.
