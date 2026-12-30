@@ -46,7 +46,7 @@ jobs:
           tar -czf release-artifacts/claude-plugin.tar.gz .claude-plugin plugins
           tar -czf release-artifacts/openai-bundle.tar.gz -C dist openai 2>/dev/null || tar -czf release-artifacts/openai-bundle.tar.gz --files-from=/dev/null
           tar -czf release-artifacts/portable-bundle.tar.gz -C dist portable 2>/dev/null || tar -czf release-artifacts/portable-bundle.tar.gz --files-from=/dev/null
-      - uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
+      - uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           files: release-artifacts/*.tar.gz
 
