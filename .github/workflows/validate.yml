@@ -76,4 +76,4 @@ jobs:
       - run: cd tools/py && uv sync
       - run: cd tools/py && uv run pip-audit --skip-editable
       - name: semgrep
-        run: uvx semgrep@1.183.0 scan --config auto --error
+        run: uvx semgrep@1.190.0 scan --config auto --error
