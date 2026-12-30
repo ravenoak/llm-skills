@@ -6,6 +6,14 @@ There are no tagged releases. "Version" means each plugin's version in its `.cla
 
 ## [Unreleased]
 
+### Changed
+- `reasoning-swarm` 0.2.0: triggers on anchoring risk, hard-to-undo decisions or a request for independent takes, and no longer skips requests for a recommendation. Every agent gets the same brief and shared rules, claims are checked before synthesis, and the result is one recommendation. Agreement between agents no longer counts as confirmation.
+- `reasoning-framework` 0.4.0: records the answer before and after, checks a self-raised doubt before changing the answer, uses the same meaning of "Known" as the swarm, and has a wider trigger.
+- Both: corrected the Kalama Sutta's test for accepting a claim.
+
+### Removed
+- `reasoning-swarm`: the sequential fallback for hosts without sub-agents, the quota of one cross-report insight, and the Scope section.
+
 ### Removed (breaking for contributors, not for installs)
 - The portable source format and both CLIs (`skill.json`, `body.md`, `spec/`, `tools/`). `SKILL.md` and `plugin.json` are now edited by hand and checked with `claude plugin validate --strict`.
 - The custom GPT and portable build targets. OpenAI retired custom GPTs for most accounts on 2026-12-11, and the portable files did not match their own schema.

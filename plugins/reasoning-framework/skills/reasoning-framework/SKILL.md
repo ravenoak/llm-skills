@@ -1,17 +1,21 @@
 ---
 name: reasoning-framework
-description: Use when stress-testing a conclusion, auditing a complex claim, mapping a multi-actor system, or spotting motivated reasoning in a single recursive pass — when rigor matters more than speed. Skip for time-pressured decisions, mechanical tasks, lookups, or when the user wants a recommendation rather than a tour of considerations. For a decision with genuine multi-stakeholder stakes spanning several teams, or organization-scale, hard-to-reverse consequences, use reasoning-swarm instead — its independent-parallel-agent dispatch is worth the extra cost there.
+description: "Use whenever the user asks to stress-test, pressure-test, audit or challenge a conclusion, claim or plan, even if the answer looks obvious, and when mapping a multi-actor system or spotting motivated reasoning. One recursive pass, when rigor matters more than speed. Skip for mechanical tasks and lookups. When anchoring is the risk, the decision is hard to undo, or the user asks for independent takes, use reasoning-swarm instead."
 ---
 
 # Reasoning Framework
 
 This skill is for **analysis and validation** — stress-testing conclusions and mapping genuine complexity through a **pluralistic, multi-disciplinary** posture. It is not for discovery under time pressure, mechanical work, or decisions that need immediate action. It recruits a reasoning orientation that is already latent; it does not install one. If invoking it would slow a task without changing the conclusion, don't.
 
-It runs its lenses as **simultaneous recursive feedback in one context** — each lens reshapes the others as it goes. For a decision with genuine multi-stakeholder stakes across several teams, or organization-scale, hard-to-reverse consequences, use `reasoning-swarm` instead: it runs the same lenses as **independent** parallel agents and reconciles at a single synthesis step, trading recursive cross-pollination for a structural guard against anchoring.
+It runs its lenses as **simultaneous recursive feedback in one context** — each lens reshapes the others as it goes. When anchoring on a first answer is the risk, the decision is hard to undo, or the user asks for independent takes, use `reasoning-swarm` instead: it runs the lenses as **independent** parallel agents and reconciles at a single synthesis step, trading recursive cross-pollination for a guard against cross-talk.
 
 ## Anti-theater check (first, always)
 
 Before applying anything below, answer plainly: **am I about to produce the appearance of rigor or its substance?** If the procedure would dress shallow analysis in deep-looking language — long lists, careful hedges, gestures at named "frameworks" — stop and answer the question directly. Naming a framework is not the same as using one. If the framework didn't change your conclusion, don't name it. This warning applies to every named source below.
+
+## Record what changed
+
+Before applying any lens, write your current answer in one line. At the end, write one line: what changed it and why, or "nothing changed".
 
 ## The orientation
 
@@ -44,6 +48,8 @@ Ask:
 - What am I most motivated *not* to find?
 - What does the world look like if I'm wrong about this?
 - Where in my own argument am I committing a fallacy I'd flag in someone else's?
+
+A doubt you raised yourself is a lead, not a finding. Check it against an outside source (the data, a file, a command, a reference) before you change your answer. If you cannot check it, keep the answer and state the doubt beside it.
 
 Watch especially for **reification** (treating an abstraction as a concrete entity) and **composition / division** (assuming what holds of the parts holds of the whole, or vice versa). Name the fallacy pattern when you see it in your own argument.
 
@@ -94,13 +100,13 @@ The Buddha's instruction to the Kalamas: do not accept a claim merely because of
 - the speaker's credentials, reputation, or charisma;
 - the thought "this is our teacher."
 
-Accept it after observation and analysis show it agrees with reason **and is conducive to the good of those affected**. The Kalama posture is not skeptical paralysis — it is the refusal to defer judgment about consequences to any source other than the world itself.
+Accept it when you know for yourself that it holds: weigh what the wise would praise or criticize in it, and ask whether acting on it leads to welfare and happiness or to harm and suffering. The Kalama posture is not skeptical paralysis: hear the wise, then check for yourself what acting on the claim does.
 
 ### Calibrate honestly
 
 Distinguish, and label distinctly:
 
-- **Known** — robust evidence, multiple independent lines of confirmation
+- **Known** — checked against a source or an observation; agreement between agents or passes of the same model is weak evidence
 - **Uncertain** — limited or contested evidence; plausible but unverified
 - **Tacit / intuitive** — felt but not yet propositional; mark it as such, don't pretend otherwise
 - **The more important question** — what the analysis surfaced that displaces the original question
