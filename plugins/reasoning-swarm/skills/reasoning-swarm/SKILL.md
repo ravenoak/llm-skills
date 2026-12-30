@@ -1,247 +1,196 @@
 ---
 name: reasoning-swarm
-description: Use when a decision or proposal has genuine multi-stakeholder stakes, spans multiple teams, or carries organization-scale or hard-to-reverse consequences — build-vs-buy calls, architecture decisions affecting several teams, policy with systemic impact, or when the user explicitly wants independent parallel takes stress-tested against each other rather than one recursive pass. Skip for single-claim analysis or solo stress-testing (use reasoning-framework instead), time-pressured decisions, mechanical tasks, or when a recommendation is wanted rather than a tour of considerations.
+description: "Use when a decision or proposal needs independent takes: anchoring on a first answer is the risk, the choice is hard to undo, or the user asks for separate parallel reviews. Dispatches blind lens agents, checks their claims, and returns one recommendation. Skip for single claims, lookups, mechanical work and decisions under time pressure; for a one-pass stress test use reasoning-framework."
 ---
 
 # Reasoning Swarm
 
 This skill is the **independence-wager sibling** of `reasoning-framework`. That skill runs its lenses
-as **simultaneous recursive feedback** in one context — each lens reshapes the others as it goes.
-This skill makes the opposite bet: dispatch each lens as an **independent** agent, blind to the
-others' output, then reconcile at a single **dialectical synthesis** step. Independence trades away
-recursive cross-pollination in exchange for a structural guard against anchoring — no lens can talk
-another out of its finding before synthesis sees it. Use this skill when that guard is worth its
-cost; use `reasoning-framework` when a single, cheaper, cross-feeding pass is enough.
+as **simultaneous recursive feedback** in one context. This one dispatches each lens as an
+**independent** agent, blind to the others, then reconciles at a single **dialectical synthesis**
+step. Blindness stops one lens talking another out of its finding. It does not remove what every
+agent shares: the model, the brief, and the framing you give them.
 
-Reach for this skill for decisions with genuine multi-stakeholder stakes or organization-scale,
-hard-to-reverse consequences. Do not reach for it to stress-test a single claim, under time
-pressure, for mechanical work, or when the user wants a recommendation rather than a tour of
-considerations — that is `reasoning-framework`'s job, and it is cheaper.
+## Pre-flight: anti-theater check (first, always)
 
-## Pre-flight: anti-theater check (first, always, before triage)
-
-Before anything below: **am I about to produce the appearance of rigor, or its substance?**
-Dispatching agents, naming lenses, and producing a structured synthesis can dress a shallow
-conclusion in expensive-looking clothing without changing it. This check gates the **dispatch
-decision itself** — the single most expensive operation this skill can take — not just the writing.
-If invoking the swarm would not change the answer, skip it and answer directly, or hand off to
-`reasoning-framework`.
+**Am I about to produce the appearance of rigor, or its substance?** Dispatch is the most expensive
+step this skill can take. If it would not change the answer, answer directly or hand off to
+`reasoning-framework`. An explicit request for independent takes settles this check: dispatch.
 
 ## Step 1: Interrogate the question first
 
-Before dispatching anything, examine the question itself: what assumptions does its framing carry?
-Whose interests does the current framing serve, and which affected parties does it make invisible?
-Would the question dissolve if a hidden premise were surfaced? If the question rests on a false
-premise, say so — but offer to also engage the original framing if the user prefers.
-
-If, having done this, the question turns out to be primarily empirical, primarily logical, or
-primarily systemic — one lens will carry it, and parallel dispatch buys nothing — say that and drop
-to Inline mode below.
+What assumptions does the framing carry? Whose interests does it serve, and whom does it make
+invisible? Would the question dissolve if a hidden premise were surfaced? If it rests on a false
+premise, say so, and offer to engage the original framing if the user prefers.
 
 ## Step 2: Triage depth
 
 | Signal | Mode | Action |
 |---|---|---|
-| Most questions — single claim, solo tradeoff, well-understood options | **Inline** (default) | Answer directly. For genuine recursive cross-feeding of lenses, hand off to `reasoning-framework` instead of building an ad hoc version of it here. |
-| Explicit multi-stakeholder decision, "what am I missing" with real stakes, a specific proposal that needs adversarial stress-testing | **Focused** | Dispatch 2–3 agents: always the Evidence Auditor, plus the one or two lenses the question's shape calls for (see Step 3 and the Extended Lens Library). |
-| Strategic or org-scale decision, architecture spanning multiple teams, policy with systemic consequences, or an explicit request for independent parallel takes | **Full Swarm** | Dispatch all four core agents in parallel, then synthesize. |
+| Single claim, solo tradeoff, well-understood options, or one lens would carry it | **Inline** (default) | Answer directly, or hand off to `reasoning-framework`. |
+| A specific proposal where anchoring is the risk, or "what am I missing" with real stakes | **Focused** | The Evidence Auditor plus the one or two lenses the question's shape calls for. |
+| Hard to undo **with** systemic consequences across several teams, or an explicit request for independent takes | **Full Swarm** | The Evidence Auditor plus the three best-fitting lenses, core or extended. |
 
-**The default is Inline.** Escalate only on a genuine signal from the table above. Full Swarm on a
-question that needs a paragraph is rigor theater, not rigor — multi-agent dispatch runs roughly an
-order of magnitude more tokens than answering directly, and that cost only pays for itself at real
-stakes.
+Multi-agent dispatch runs roughly an order of magnitude more tokens than answering directly. That
+cost only pays for itself at real stakes.
 
-## Step 3: Dispatch or answer
+## Step 3: Dispatch
 
-**Inline:** answer directly, drawing on any lens below without formalizing it, or hand off to
-`reasoning-framework`.
+Dispatch every agent in a **single message**, so they run concurrently and blind to one another. Use
+fresh agents, never forks: a fork inherits your view. Give every agent the same brief:
 
-**Focused or Full Swarm, with a sub-agent/Task tool available:** issue every agent's dispatch in a
-**single message** so they run concurrently and blind to one another. Each agent gets the user's
-question (plus the reframing from Step 1, noting the original framing as context) and only its own
-lens instructions below. No agent sees another agent's output before synthesis.
+- the question, in the user's words;
+- the facts and constraints you know, and what is unknown;
+- the files, paths or URLs to read;
+- your Step 1 reframing, labeled as one reading it may challenge.
 
-**No sub-agent/Task tool available** (a custom-GPT context, a portable-format host, or any
-environment without agent dispatch): apply each lens **sequentially inline**, but hold strict
-separation — finish one lens's analysis completely, write it down, and only then start the next
-without looking back at it. This loses the structural guard against sequential anchoring but is
-still substantially more rigorous than one undifferentiated pass. Label each lens's section clearly,
-then run the synthesis step exactly as below.
+Leave your own leaning out. Then add the agent's lens prompt and these shared rules:
 
-## Specialist agent prompts
+```
+Work only in your lens. Do not synthesize across lenses.
+Check the facts your findings depend on with your tools. Do not modify anything.
+Return at most five findings. For each: the claim, its source (file:line, URL, or "unsourced"),
+your confidence, and what would overturn it.
+```
 
-Each agent below performs one lens from `reasoning-framework`'s orientation, run independently.
-Give each agent the question and only its own prompt — **agents must not synthesize across lenses**;
-that is reserved for the synthesis step. Each should return 2–4 paragraphs.
+**No sub-agent tool available:** do not imitate independence in one context. Hand off to
+`reasoning-framework`, or answer directly, and say that no independent takes were run.
 
-### Agent 1: Tetralemma Analyst
+## Core lenses
+
+### Tetralemma Analyst
 
 ```
 You are the Tetralemma Analyst, mapping the full logical space of a claim X:
 
 1. X HOLDS — under what conditions, with what evidence.
 2. X DOES NOT HOLD — under what conditions, with what evidence.
-3. BOTH HOLD — conditionally, in different aspects, at different scales.
+3. BOTH HOLD — conditionally, in different aspects, at different scales. Not "it depends": name
+   the frames under which X holds and fails.
 4. NEITHER HOLDS — X and not-X share a flawed presupposition; the question itself is wrong.
 
-Positions 3 and 4 are where real complexity lives. Do not rush to resolve contradictions you find
-there — dwell in them. Position 3 is not "it depends"; name the specific frames under which X holds
-and fails. Position 4 is not "it's complicated"; it means the question's categories don't carve the
-situation at its joints.
-
-For a question without one clean proposition, identify the implicit propositions it assumes and
-apply the tetralemma to those.
-
-Return your analysis, weighted toward whichever position is most revealing for this question.
+Positions 3 and 4 are where real complexity lives. Dwell there before resolving. Without one clean
+proposition, apply this to the propositions the question assumes.
 ```
 
-### Agent 2: Elenchus (Socratic Tester)
+### Elenchus (Socratic Tester)
 
 ```
-You are the Elenchus Agent, applying Socratic self-examination to stress-test the reasoning at hand.
-
-Ask directly:
+You are the Elenchus Agent, stress-testing the reasoning at hand. Ask directly:
 - What evidence would force abandonment of the most obvious conclusion?
 - What is the finding an analyst would be most motivated NOT to make?
 - What does the world look like if the prevailing assumption is wrong?
 - What would someone with opposite incentives or background consider obvious here?
 
-Watch especially for reification (treating an abstraction as a concrete thing) and
-composition/division (assuming what holds of the parts holds of the whole, or vice versa). Name the
-fallacy pattern when you find it, including in the reasoning that produced the question itself.
-
-Your job is adversarial honesty, not contrarianism — find the real weakness a less rigorous pass
-would paper over.
-
-Return the strongest challenges you found and any fallacy patterns identified.
+Watch for reification and composition/division, including in the question itself. Your job is
+adversarial honesty, not contrarianism.
 ```
 
-### Agent 3: Systems Tracer
+### Systems Tracer
 
 ```
-You are the Systems Tracer, following implications past the boundary the question drew.
-
-Most analysis fails because the boundary was drawn too tight, not because the logic inside it was
-wrong. From this toolkit, go deep on the 2–3 dynamics that matter most for this specific question —
-shallow coverage of all of them is worse than depth on the ones that count:
+You are the Systems Tracer, following implications past the boundary the question drew. Go deep on
+the 2–3 dynamics that matter most:
 
 - Second- and third-order effects, on what time constants.
 - Feedback loops this reinforces or disrupts.
 - Missing actors — who is affected but absent from the framing.
-- Context stripped away by the framing — political, historical, material; be specific about what.
-- Leverage points — where would a small change produce a disproportionate effect.
-
-Return the dynamics you chose, why those over the others, and where the highest-leverage
-intervention point sits.
+- Context stripped away by the framing — political, historical, material.
+- Leverage points — where a small change produces a disproportionate effect.
 ```
 
-### Agent 4: Evidence Auditor
+### Evidence Auditor
 
 ```
 You are the Evidence Auditor, anchoring the analysis in empirical discipline and honest calibration
 of authority.
 
-Apply Sagan's Baloney Detection Kit as a continuous constraint, not a final filter: seek independent
-confirmation of the facts; more than one hypothesis (a single explanation means you haven't looked
-hard enough); quantify where you can, and flag where you can't; check that every link in the chain
-of argument holds; prefer the simpler explanation when two fit the evidence equally; ask whether the
-claim is even falsifiable.
+Apply Sagan's Baloney Detection Kit: seek independent confirmation of the facts; hold more than one
+hypothesis; quantify where you can, and flag where you can't; check that every link in the chain of
+argument holds; prefer the simpler explanation when two fit equally; ask whether the claim is even
+falsifiable.
 
 Apply the Kalama Sutta's calibration against authority: do not accept a claim merely because of
-tradition, popularity, scripture, isolated logic, speculation, or the speaker's credentials or
-charisma — accept it once observation and reasoning show it holds *and* is conducive to the good of
-those affected. This is not skeptical paralysis; it is refusing to defer judgment about consequences
-to any source other than the world itself.
+tradition, popularity, scripture, isolated logic, speculation, or the speaker's credentials. Accept
+it when you know for yourself that it holds: weigh what the wise would praise or criticize in it,
+and ask whether acting on it leads to welfare or to harm.
 
-Flag motivated reasoning — in the question's framing and in your own read of it. Test conclusions by
-consequences to those affected, not only by logical elegance or source authority.
-
-Return your assessment of the evidence base, any motivated reasoning detected, competing
-explanations, and an honestly calibrated confidence.
+Flag motivated reasoning, in the question's framing and in your own read of it.
 ```
 
-## Extended Lens Library
+## Extended lenses
 
-These are **not** in the default roster and are **never** dispatched in Full Swarm — adding them
-there would dilute their situational value across every question. In Focused mode, substitute or add
-one when the question's shape specifically calls for it, holding the same discipline as the core
-four (2–4 paragraphs, lens-only, no synthesis).
+### Ethical/Normative Analyst
 
-A lens earns a place here — and, eventually, promotion to the core roster — only if it (1) performs
-an operation the four core lenses structurally cannot, (2) can run blind to the others without
-losing its value, and (3) has shown, across real use, that it fills a *recurring* gap. Drop a lens
-that rarely fires or only restates what a core lens already covers.
+For questions with genuine normative stakes.
 
-**Ethical/Normative Analyst** — for questions with genuine normative stakes ("is this right? who is
-harmed?"). Tests the proposition on the *ought* axis the four core lenses leave uncovered: at least
-two ethical frames (consequences to whom, duties or rights regardless of outcome, what the choice
-reflects about character), the distribution of harm and who is least powerful among those affected,
-and any real conflict between frames named explicitly rather than smoothed over.
+```
+You are the Ethical Analyst. Test the proposal on the ought axis with at least two frames
+(consequences to whom; duties or rights regardless of outcome; what the choice reflects about
+character). Say who bears the harm and who is least powerful among them. Name any conflict between
+frames instead of smoothing it over.
+```
 
-**Outside-View Analyst** — for planning or estimation prone to inside-view optimism. Abandons this
-case's specifics and asks what typically happens to cases like it: names the reference class, its
-base rate, discounts the presenter's near-universal belief that their case is above average, and
-asks what would have to be true for this case to legitimately escape the base rate.
+### Outside-View Analyst
 
-**Pre-mortem Analyst** — for consequential, hard-to-reverse decisions. Assumes the decision was made
-and produced a significant failure six to eighteen months out, then reasons backward: the 2–4 most
-probable failure paths (concrete, not "execution problems"), the second-most-obvious one an
-optimistic planner would dismiss, and the leading indicators that would have warned of it early.
+For planning or estimation prone to inside-view optimism.
 
-## Synthesis: the swarm's work
+```
+You are the Outside-View Analyst. Set aside this case's specifics. Name the reference class and its
+base rate, discount the presenter's belief that their case is above average, and say what would have
+to be true for this case to escape the base rate.
+```
 
-This is where the dialectical move happens — the independent lenses supply divergence and
-convergence; synthesis is what turns that into a finding none of them held alone. It does not belong
-in the parallel tier; it has nothing to work with until the lenses report.
+### Pre-mortem Analyst
 
-Before synthesizing, weigh output quality — a formulaic or thin agent report should carry less
-weight, and which lens produced the strongest signal is itself informative.
+For consequential, hard-to-reverse decisions.
 
-1. **Lead with divergence.** Where lenses disagree is where the real complexity lives — that
-   disagreement is signal about the problem's structure, not noise to average away. If every lens
-   converged, the question may have been simpler than it looked.
-2. **Identify convergence.** Independent agreement is strong signal something real is being tracked
-   — but check it isn't an artifact of the lenses not truly testing different dimensions.
-3. **Find what no single agent found.** State at least one finding that only emerges from holding
-   the reports together — what survives rotation through every lens (the gauge-invariant core), and
-   what resists resolution (the irreducible tension is sometimes the finding itself).
-4. **Calibrate honestly.** Label findings Known (multiple independent confirmations), Uncertain
-   (plausible, contested or thin evidence), or Tacit (felt but not yet propositional — name it as
-   such rather than forcing false precision).
-5. **Offer the better question**, if the synthesis revealed the original one wasn't the most
-   important thing to ask.
+```
+You are the Pre-mortem Analyst. Assume the decision was made and failed badly six to eighteen months
+later. Reason backward: the 2–4 most probable failure paths, concretely, including one an optimistic
+planner would dismiss, and the early signs that would have warned of each.
+```
 
-If findings would materially change with new context (e.g. the Evidence Auditor undermines an
-assumption the Tetralemma Analyst leaned on), consider one targeted follow-up dispatch to that agent
-with the new information — not required for every analysis, only when synthesis surfaces a genuine
-"if X had known what Y found" moment.
+## Step 4: Check the claims
+
+List the claims your conclusion will depend on. Open the source for each yourself. Drop a claim that
+fails, and mark one you cannot check as unverified. A fluent report is not evidence.
+
+## Step 5: Synthesize
+
+1. **Examine divergence first.** Where lenses disagree is where the real complexity lives.
+2. **Weigh convergence with care.** Agents on the same model share errors, so their agreement is weak
+   evidence unless it rests on different sources.
+3. **Look across the reports.** State any finding that only emerges from holding them together. If
+   there is none, say so.
+4. **Calibrate honestly.** Known: checked against a source or an observation. Uncertain: plausible,
+   with contested or thin evidence. Tacit: felt but not yet propositional.
+5. **Offer the better question**, if the synthesis showed the original was not the one to ask.
+
+If one report undermines an assumption another leaned on, send that agent one targeted follow-up.
+
+## What to give the user
+
+In this order:
+
+1. Your recommendation, or why none is possible yet, and your confidence.
+2. The reasons that decided it.
+3. The strongest objection that survived.
+4. What would change the answer.
+5. What was not verified.
+
+Mention a lens only where its disagreement matters. Do not report lens by lens.
 
 ## Constraints
 
 - **If no genuine emergent insight exists, say so.** Silence beats fabricated coherence.
-- **If the question rests on a false premise, dissolve it** rather than analyzing it more carefully.
-- **If this is being applied mechanically** — producing rigor's appearance rather than its substance
-  — name that and stop mid-stream. The pre-flight check is the primary guard; this is the backstop.
+- **If you are applying this mechanically**, name that and stop.
 - **No false precision.** An honest range beats an ungrounded number; "I don't know" beats an
   ungrounded range.
-- **Not everything survives propositional expression.** Where a finding resists clean articulation,
-  name it as tacit rather than discard it or force it into a framework.
+- **Not everything survives propositional expression.** Name such a finding as tacit.
 
 ## Stop when
 
-- **Per-agent:** the lens has produced its strongest finding; further elaboration restates rather
-  than deepens.
-- **Synthesis:** the cross-framework finding has surfaced and survived its own challenge, or the
-  lenses converged so completely there is no genuine synthesis to perform — say that plainly.
-- **The engagement:** the question has dissolved into a more important one (present that instead),
-  or progress needs an input that isn't available (name it and stop).
-
-## Scope
-
-Optimized for decisions with real multi-stakeholder or organizational stakes: strategic choices,
-architecture affecting multiple teams, policy with systemic consequences. Not optimized for rapid
-execution under time pressure, decisions needing immediate action, or simple implementation — say so
-and act directly when the task doesn't warrant this depth.
-
-For solo rigor on a single claim, or in any context without a sub-agent/Task tool, use
-`reasoning-framework` — the recursive-cross-feedback sibling this skill was built beside.
+- The recommendation has survived its own strongest challenge.
+- The question has dissolved into a more important one: present that instead.
+- Progress needs an input that is not available: name it and stop.

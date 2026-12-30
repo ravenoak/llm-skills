@@ -19,6 +19,10 @@ All three are edited by hand. Add an entry for a new plugin to `.claude-plugin/m
 
 See the [skills docs](https://code.claude.com/docs/en/skills) and the [Agent Skills spec](https://agentskills.io/specification).
 
+## Lenses in `reasoning-swarm`
+
+A lens earns a place only if it does something the other lenses cannot, runs blind to them without losing value, and fills a gap that recurs in real use. Drop a lens that rarely fires or only restates another.
+
 ## Evals
 
 Each case is a folder in `evals/` with a `prompt.md` and one or more files in `graders/`. See [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals).
