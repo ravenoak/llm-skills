@@ -28,3 +28,6 @@ dist/reports/
 
 # Local git worktrees
 .worktrees/
+
+# Plugin eval output
+plugins/*/evals/results/
