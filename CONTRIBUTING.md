@@ -35,6 +35,23 @@ git commit -m "feat(my-skill): add my-skill"
 - Root `.claude-plugin/marketplace.json` and each `plugins/<id>/.claude-plugin/plugin.json` are regenerated and identical to the committed copies
 - Security: Semgrep, npm audit, pip-audit
 
+## Dependencies and the 7-day cooldown
+
+New releases wait 7 days before we take them. Dependabot enforces this for version updates, and `tools/ts/.npmrc` enforces it for npm on your machine. Dependabot security updates skip the wait.
+
+To take a security fix by hand before 7 days have passed:
+
+```bash
+npm --prefix tools/ts update <name> --min-release-age=0
+(cd tools/py && uv --no-config lock --upgrade-package <name>)
+```
+
+Name the package yourself: `npm audit` can miss an advisory that Dependabot alerts and the weekly audit already report.
+
+`task` runs uv with the lockfile frozen. After you change Python dependencies, run `uv lock` in `tools/py`.
+
+`pyproject.toml` has no `exclude-newer` on purpose: it makes Dependabot security updates fail ([dependabot-core#16984](https://github.com/dependabot/dependabot-core/issues/16984)).
+
 ## Conventions
 
 - Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`, `ci:`).

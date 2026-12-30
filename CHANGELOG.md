@@ -7,6 +7,7 @@ Until the first tagged release, "version" refers to the marketplace's layout/sch
 ## [Unreleased]
 
 ### Added
+- A 7-day cooldown for new dependency releases (`tools/ts/.npmrc`, Dependabot). Security updates are not delayed; see `CONTRIBUTING.md`.
 - `reasoning-framework` skill (v0.3.0) — pluralistic, multi-disciplinary reasoning lens.
 - `reasoning-swarm` skill (v0.1.0) — parallel independent-agent dispatch with dialectical synthesis; the independence-wager sibling of `reasoning-framework` (which instead runs lenses as simultaneous recursive feedback in one context). For multi-stakeholder or organization-scale decisions where the cost of independent parallel takes is worth it.
 - `docs/installing.md` covering every install target (Claude Code marketplace, single SKILL.md copy, OpenAI custom GPTs, portable format).
@@ -38,5 +39,6 @@ Until the first tagged release, "version" refers to the marketplace's layout/sch
 - The `openai-gpt` and `portable` build targets emit artifacts under `dist/` but have not been independently confirmed against a real OpenAI custom GPT or a downstream portable-format consumer. Mark as **untested** in docs.
 
 ### Dependency bumps
+- 2026-12-29: refreshed both lockfiles, including `anthropic` 2.3.0→2.25.0; `osv-scanner-action` 2.8.1 and `semgrep` 1.190.0 in CI.
 - GitHub Actions: `setup-uv` 3→7, `action-gh-release` 2→3, `setup-node` 4→6, `create-issue-from-file` 5→6, `checkout` 4→6.
 - npm: `@types/node` 24→25, `commander` 12→14, `typescript` 5→6, `vitest` 2→4, `eslint` 9→10.

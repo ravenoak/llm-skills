@@ -1,5 +1,9 @@
 version: "3"
 
+env:
+  # A user-level `exclude-newer` makes uv rewrite uv.lock, which fails the dirty-tree check.
+  UV_FROZEN: "1"
+
 tasks:
   setup:
     desc: Install Node and Python tooling.
