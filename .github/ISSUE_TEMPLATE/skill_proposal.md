@@ -8,8 +8,6 @@ labels: skill-proposal
 
 **One-line description (the trigger)**
 
-**Targets you intend to publish to**: claude-skill / claude-plugin / openai-gpt / portable
-
 **Why this is worth shipping**
 
-**Example invocations / fixtures you'd add to `examples[]`**
+**A prompt where the skill should help, and one where it should stay out of the way**

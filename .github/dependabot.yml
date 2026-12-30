@@ -1,21 +1,5 @@
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /tools/ts
-    schedule: { interval: weekly }
-    cooldown:
-      default-days: 7
-    ignore:
-      # typescript-eslint peer-requires typescript <6.1
-      - dependency-name: typescript
-        versions: ['>=7']
-    open-pull-requests-limit: 5
-  - package-ecosystem: uv
-    directory: /tools/py
-    schedule: { interval: weekly }
-    cooldown:
-      default-days: 7
-    open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }

@@ -8,4 +8,4 @@ Do not file public issues for suspected vulnerabilities.
 
 ## Supported versions
 
-Only the latest tagged release receives security updates.
+Only the current `main` branch receives security updates.

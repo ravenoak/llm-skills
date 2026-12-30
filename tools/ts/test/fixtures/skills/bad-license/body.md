@@ -1,3 +1,0 @@
-# Bad License
-
-Fixture body.

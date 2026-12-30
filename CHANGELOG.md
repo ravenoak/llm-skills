@@ -2,9 +2,17 @@
 
 All notable changes to this project will be documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Until the first tagged release, "version" refers to the marketplace's layout/schema contract observed by external consumers (the path of `.claude-plugin/marketplace.json`, the shape of its plugin entries, and the install-time directory layout). Per-skill versions live in each `plugins/<id>/skill.json`.
+There are no tagged releases. "Version" means each plugin's version in its `.claude-plugin/plugin.json`.
 
 ## [Unreleased]
+
+### Removed (breaking for contributors, not for installs)
+- The portable source format and both CLIs (`skill.json`, `body.md`, `spec/`, `tools/`). `SKILL.md` and `plugin.json` are now edited by hand and checked with `claude plugin validate --strict`.
+- The custom GPT and portable build targets. OpenAI retired custom GPTs for most accounts on 2026-12-11, and the portable files did not match their own schema.
+- The release and weekly audit workflows. No release was ever tagged, and there are no dependencies left to audit.
+- `version` in `marketplace.json` entries. `plugin.json` is the one source.
+
+The entries below describe the repository as it was before this change.
 
 ### Added
 - A 7-day cooldown for new dependency releases (`tools/ts/.npmrc`, Dependabot). Security updates are not delayed; see `CONTRIBUTING.md`.

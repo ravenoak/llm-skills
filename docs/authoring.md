@@ -1,45 +1,35 @@
 # Authoring a skill
 
-A skill is a directory under `plugins/` that doubles as a standalone Claude Code plugin. It contains source files (and, after `task build`, committed Claude Code artifacts).
+A skill is a Claude Code plugin under `plugins/<id>/`:
 
-## Scaffold
+```
+plugins/<id>/
+├── .claude-plugin/plugin.json   # name, description, version
+├── skills/<id>/SKILL.md         # frontmatter (name, description) and the instructions
+└── evals/                       # cases that show whether the skill helps
+```
+
+All three are edited by hand. Add an entry for a new plugin to `.claude-plugin/marketplace.json`.
+
+## Writing the skill
+
+- The `description` is what Claude reads to decide whether to load the skill. Say when to use it and when not to, in at most 1024 characters.
+- Keep the description the same in `SKILL.md`, `plugin.json` and `marketplace.json`.
+- Every line should change what the model does. Put notes for maintainers here, not in the skill.
+
+See the [skills docs](https://code.claude.com/docs/en/skills) and the [Agent Skills spec](https://agentskills.io/specification).
+
+## Evals
+
+Each case is a folder in `evals/` with a `prompt.md` and one or more files in `graders/`. See [Test plugins with evals](https://code.claude.com/docs/en/plugin-evals).
 
 ```bash
-npx --prefix tools/ts skillsmith new my-skill
+task eval SKILL=<id>
+task eval SKILL=<id> -- --case false-premise --runs 1    # while writing a case
 ```
 
-This creates:
-
-```
-plugins/my-skill/
-├── skill.json    # source; validates against spec/skill.schema.json
-└── body.md       # canonical body
-```
-
-Edit `skill.json` to set a real `description` (this is the trigger phrase Claude reads). Edit `body.md` to write the actual instructions.
-
-## Targets
-
-Each skill opts in to the targets it supports via the `targets` block. The scaffold turns on `claude-skill`, `claude-plugin`, and `portable`; `openai-gpt` is off by default.
-
-## Overrides
-
-If a target needs a different body, drop a file at `plugins/my-skill/overrides/<target>.md` and reference it in `skill.json#overrides`:
-
-```jsonc
-"overrides": {
-  "openai-gpt": { "path": "overrides/openai-gpt.md" }
-}
-```
-
-Overrides are whole-file replacements. No patch syntax.
-
-## Build and commit
-
-```bash
-task check       # validate + lint + build + git-clean
-git add plugins/my-skill
-git commit -m "feat(my-skill): add my-skill"
-```
-
-`task check` runs the builder and asserts that the committed Claude artifacts under `plugins/my-skill/` (`.claude-plugin/plugin.json` and `skills/my-skill/SKILL.md`) match what the builder would produce, and that the root `.claude-plugin/marketplace.json` lists the new plugin. CI will fail PRs where any of these drift.
+- A case that needs files creates them in a `context.scaffold_script`. `task eval` passes `--scaffold`, which runs that script on your machine, so read scripts you did not write before running them.
+- Grade the outcome. A rubric that rewards naming a method will always favor the skill.
+- Include a case where the skill should stay out of the way.
+- A case that scores full marks without the plugin measures nothing.
+- Never paste real conversation text into a case. This repository is public.

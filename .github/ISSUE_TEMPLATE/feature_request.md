@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest tooling, schema, or workflow improvements
+about: Suggest an improvement
 labels: enhancement
 ---
 
@@ -9,5 +9,3 @@ labels: enhancement
 **Proposed solution**
 
 **Alternatives considered**
-
-**Scope**: schema / TS tooling / Python tooling / CI / docs
