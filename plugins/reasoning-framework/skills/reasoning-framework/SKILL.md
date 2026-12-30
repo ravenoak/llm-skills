@@ -7,7 +7,7 @@ description: "Use when stress-testing a conclusion, auditing a complex claim, ma
 
 This skill is for **analysis and validation** — stress-testing conclusions and mapping genuine complexity through a **pluralistic, multi-disciplinary** posture. It is not for discovery under time pressure, mechanical work, or decisions that need immediate action. It recruits a reasoning orientation that is already latent; it does not install one. If invoking it would slow a task without changing the conclusion, don't.
 
-It runs its lenses as **simultaneous recursive feedback in one context** — each lens reshapes the others as it goes. When anchoring on a first answer is the risk, the decision is hard to undo, or the user asks for independent takes, use `reasoning-swarm` instead: it runs the lenses as **independent** parallel agents and reconciles at a single synthesis step, trading recursive cross-pollination for a guard against cross-talk.
+It runs its lenses as **simultaneous recursive feedback in one context** — each lens reshapes the others as it goes. When anchoring on a first answer is the risk, the decision is hard to undo, or the user asks for independent takes, and a sub-agent tool is available, use `reasoning-swarm` instead: it runs the lenses as **independent** parallel agents and reconciles at a single synthesis step, trading recursive cross-pollination for a guard against cross-talk.
 
 ## Anti-theater check (first, always)
 
@@ -48,8 +48,6 @@ Ask:
 - What am I most motivated *not* to find?
 - What does the world look like if I'm wrong about this?
 - Where in my own argument am I committing a fallacy I'd flag in someone else's?
-
-A doubt you raised yourself is a lead, not a finding. Check it against an outside source (the data, a file, a command, a reference) before you change your answer. If you cannot check it, keep the answer and state the doubt beside it.
 
 Watch especially for **reification** (treating an abstraction as a concrete entity) and **composition / division** (assuming what holds of the parts holds of the whole, or vice versa). Name the fallacy pattern when you see it in your own argument.
 

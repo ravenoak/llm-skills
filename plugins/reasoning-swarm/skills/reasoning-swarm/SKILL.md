@@ -29,7 +29,7 @@ premise, say so, and offer to engage the original framing if the user prefers.
 |---|---|---|
 | Single claim, solo tradeoff, well-understood options, or one lens would carry it | **Inline** (default) | Answer directly, or hand off to `reasoning-framework`. |
 | A specific proposal where anchoring is the risk, or "what am I missing" with real stakes | **Focused** | The Evidence Auditor plus the one or two lenses the question's shape calls for. |
-| Hard to undo, systemic consequences across several teams, or an explicit request for independent takes | **Full Swarm** | The Evidence Auditor plus the three best-fitting lenses, core or extended. |
+| Hard to undo **with** systemic consequences across several teams, or an explicit request for independent takes | **Full Swarm** | The Evidence Auditor plus the three best-fitting lenses, core or extended. |
 
 Multi-agent dispatch runs roughly an order of magnitude more tokens than answering directly. That
 cost only pays for itself at real stakes.

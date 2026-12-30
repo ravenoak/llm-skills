@@ -8,7 +8,7 @@ There are no tagged releases. "Version" means each plugin's version in its `.cla
 
 ### Changed
 - `reasoning-swarm` 0.2.0: triggers on anchoring risk, hard-to-undo decisions or a request for independent takes, and no longer skips requests for a recommendation. Every agent gets the same brief and shared rules, claims are checked before synthesis, and the result is one recommendation. Agreement between agents no longer counts as confirmation.
-- `reasoning-framework` 0.4.0: records the answer before and after, checks a self-raised doubt before changing the answer, uses the same meaning of "Known" as the swarm, and no longer skips requests for a recommendation.
+- `reasoning-framework` 0.4.0: records the answer before and after, uses the same meaning of "Known" as the swarm, and no longer skips requests for a recommendation.
 - Both: corrected the Kalama Sutta's test for accepting a claim.
 
 ### Removed
