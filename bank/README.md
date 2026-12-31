@@ -154,3 +154,17 @@ A review then added these limits.
 - **The harm line is close.** `none` had fewer defects on the two lockers tasks only, and those share most files. The other two tasks tie, so one more shipped defect on either would cross the line. The shipped text was not an arm when the rule was fixed.
 - **Seconds are not comparable.** The shipped text ran four at a time beside the regression cases; the others ran three at a time.
 - **The text changed after these runs.** Two routing sentences were restored to the body. The regression cases were rerun on it: 49 of 50, and loaded 55 of 55. The miss gave a conditional rule on `real-tradeoff` instead of choosing. The four-task run was not repeated.
+
+### Rerun of `none` and the final text (rule fixed 2026-12-30, before the runs)
+
+The owner asked for it, because the shipped text came one task short of the harm line. Both arms run together, at the same concurrency, and are audited together with the same prompt. The text is the final one, with the two routing sentences. Same four tasks, 3 runs each: 24 answers.
+
+The harm test is the same as before: `none` has half as many defects or fewer, at least 4 fewer, and fewer on at least 3 of 4 tasks.
+
+| Result | What follows |
+|---|---|
+| The harm test passes on this batch | Do not merge. Recommend retiring the framework |
+| It fails on this batch, but passes on both batches added together (24 answers an arm) | Do not merge |
+| It fails on both | The gap did not hold. Merging is supported as "no harm seen", which is not proof of benefit |
+
+The pooled count mixes two texts that differ by two routing sentences, and two audit prompts that differ by one sentence. The delivery points D14 and P6 are reported as well.
