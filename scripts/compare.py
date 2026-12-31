@@ -184,26 +184,36 @@ def run_arm(plugin, arm, out, args):
     return rows, data.get("partial", False)
 
 
-# A grader that may run code: no home folder (the keys live there), no network, no writes outside its folder.
-SANDBOX = {"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True, "allowUnsandboxedCommands": False,
-                       "failIfUnavailable": True, "filesystem": {"denyRead": ["~/"]}},
-           "permissions": {"deny": ["Read(~/**)"]}}
+# A grader that may run code gets no login token from this shell, and cannot read the home folder, this repo
+# (the keys) or the results (the arm names). It has no network and writes only inside its own folder.
+GRADER_ENV = {k: v for k, v in ENV.items()
+              if k in ("PATH", "HOME", "USER", "LOGNAME", "SHELL", "TMPDIR", "LANG", "LC_ALL",
+                       "CLAUDE_CODE_OAUTH_TOKEN") or k.startswith("ANTHROPIC_")}
+SECRETS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_MESSAGING_TOKEN")
 
 
-def claude_json(prompt, system, schema, model, folder=None):
+def sandbox(hidden):
+    paths = [str(Path(p).resolve()) for p in (REPO, *hidden)]
+    return {"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True, "allowUnsandboxedCommands": False,
+                        "failIfUnavailable": True, "filesystem": {"denyRead": ["~/", *paths]},
+                        "credentials": {"envVars": [{"name": n, "mode": "deny"} for n in SECRETS]}},
+            "permissions": {"deny": ["Read(~/**)", *(f"Read(/{p}/**)" for p in paths)]}}
+
+
+def claude_json(prompt, system, schema, model, folder=None, hidden=()):
     """One structured reply. With `folder`, the model may read and compute inside it; otherwise no tools."""
     command = ["claude", "-p", "--model", model, "--system-prompt", system, "--setting-sources", "",
                "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
                "--output-format", "json", "--json-schema", json.dumps(schema)]
     if folder:
         command += ["--tools", "Read,Glob,Grep,Bash", "--permission-mode", "dontAsk",
-                    "--settings", json.dumps(SANDBOX)]
+                    "--settings", json.dumps(sandbox(hidden))]
     else:
         command += ["--tools", ""]
     for _ in range(2):
         with tempfile.TemporaryDirectory() as empty:
-            done = subprocess.run(command, input=prompt, cwd=folder or empty, env=ENV, capture_output=True,
-                                  text=True, timeout=900)
+            done = subprocess.run(command, input=prompt, cwd=folder or empty, env=GRADER_ENV if folder else ENV,
+                                  capture_output=True, text=True, timeout=900)
         try:
             reply = json.loads(done.stdout)
             return reply["structured_output"], reply.get("total_cost_usd", 0)
@@ -256,7 +266,7 @@ def judge_rows(rows, keys, out, model):
             row.update(verdict=verdict, judge_cost=hit["cost"], score=sum(flaws) / len(flaws))
 
 
-def audit(answer, doc, key, model):
+def audit(answer, doc, key, model, hidden=()):
     """Check one answer against the task's files. The auditor sees no key and no arm."""
     defect = {"type": "object", "additionalProperties": False, "required": ["quote", "evidence", "material"],
               "properties": {"quote": {"type": "string"}, "evidence": {"type": "string"},
@@ -283,7 +293,7 @@ def audit(answer, doc, key, model):
         shutil.copytree(BANK / doc / "files", folder / "files")
         (folder / "request.txt").write_text(PROMPTS["task"].format(**key) + "\n")
         (folder / "response.md").write_text(answer + "\n")
-        return claude_json(prompt, system, schema, model, folder=folder)
+        return claude_json(prompt, system, schema, model, folder=folder, hidden=hidden)
 
 
 def audit_rows(rows, keys, out, model):
@@ -296,7 +306,7 @@ def audit_rows(rows, keys, out, model):
 
     todo = {ident(r): r for r in rows if r.get("answer") and not r["error"] and ident(r) not in cache}
     with futures.ThreadPoolExecutor(4) as pool:
-        jobs = {pool.submit(audit, r["answer"], r["doc"], keys[r["doc"]], model): h for h, r in todo.items()}
+        jobs = {pool.submit(audit, r["answer"], r["doc"], keys[r["doc"]], model, (out,)): h for h, r in todo.items()}
         for job in futures.as_completed(jobs):
             found, cost = job.result()
             cache[jobs[job]] = {"found": found, "cost": cost}
