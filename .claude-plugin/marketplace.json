@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "reasoning-framework",
-      "description": "Stress-test a conclusion: check what would overturn it, then look through a few reasoning lenses.",
+      "description": "Use when stress-testing a conclusion, auditing a complex claim, mapping a multi-actor system, or spotting motivated reasoning in a single recursive pass — when rigor matters more than speed. Skip for time-pressured decisions, mechanical tasks and lookups. When anchoring on a first answer is the risk, the decision is hard to undo, or the user asks for independent takes, use reasoning-swarm instead.",
       "source": "./plugins/reasoning-framework",
       "author": {
         "name": "ravenoak"
@@ -25,7 +25,7 @@
     },
     {
       "name": "reasoning-swarm",
-      "description": "Independent takes on a decision from parallel agents, then one checked recommendation.",
+      "description": "Use when a decision or proposal needs independent takes: anchoring on a first answer is the risk, the choice is hard to undo, or the user asks for separate parallel reviews. Dispatches blind lens agents, checks their claims, and returns one recommendation. Skip for single claims, lookups, mechanical work and decisions under time pressure; for a one-pass stress test use reasoning-framework.",
       "source": "./plugins/reasoning-swarm",
       "author": {
         "name": "ravenoak"

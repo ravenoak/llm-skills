@@ -1,6 +1,6 @@
 {
   "name": "reasoning-framework",
-  "description": "Stress-test a conclusion: check what would overturn it, then look through a few reasoning lenses.",
+  "description": "Use when stress-testing a conclusion, auditing a complex claim, mapping a multi-actor system, or spotting motivated reasoning in a single recursive pass — when rigor matters more than speed. Skip for time-pressured decisions, mechanical tasks and lookups. When anchoring on a first answer is the risk, the decision is hard to undo, or the user asks for independent takes, use reasoning-swarm instead.",
   "version": "0.5.0",
   "author": {
     "name": "ravenoak"

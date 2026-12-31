@@ -1,34 +1,21 @@
 ---
 name: reasoning-framework
-description: "Use when stress-testing a conclusion, auditing a complex claim, mapping a multi-actor system, or spotting motivated reasoning — when rigor matters more than speed. Skip for time-pressured decisions, mechanical tasks and lookups. For a new decision where anchoring is the risk, the choice is hard to undo, or the user asks for independent takes, run reasoning-swarm first, then this once on its draft. Use this directly when the swarm hands off, or to re-check an answer you already gave."
+description: "Use when stress-testing a conclusion, auditing a complex claim, mapping a multi-actor system, or spotting motivated reasoning in a single recursive pass — when rigor matters more than speed. Skip for time-pressured decisions, mechanical tasks and lookups. When anchoring on a first answer is the risk, the decision is hard to undo, or the user asks for independent takes, use reasoning-swarm instead."
 ---
 
 # Reasoning Framework
 
 Find what would overturn the conclusion, check it, then look from as many angles as the question needs. If a step would only dress up the answer you already have, skip it. Name a method only when it changed the result.
 
-## 1. Choose the context
-
-If the conclusion under test is one you reached earlier in this conversation, you are its author and likely to go easy on it. With a sub-agent tool, give one fresh agent (not a fork):
-
-- the bare claim, without saying who made it;
-- the user's question, constraints and known unknowns, in their words;
-- the raw evidence: file paths, commands and quoted facts, not your summary;
-- the task: use the `reasoning-framework` skill on the claim in its own context, dispatch no further agents, modify nothing, and report what would overturn the claim and what it found.
-
-Check what it reports against its sources, then deliver as in step 5.
-
-Work here instead when the claim came from someone else, when it is the draft of a `reasoning-swarm` run, or when there is no sub-agent tool. In the last case, say the review was not independent.
-
-## 2. Commit
+## 1. Commit
 
 Write your current answer in one line. Under it, write the observation that would prove it wrong, and the assumption in the question that matters most.
 
-## 3. Look for that observation first
+## 2. Look for that observation first
 
-Open the file, run the command, do the sum, search. A claim you cannot check stays unverified. If the check settles the question and nothing else is open, go to step 5.
+Open the file, run the command, do the sum, search. A claim you cannot check stays unverified. If the check settles the question and nothing else is open, go to step 4.
 
-## 4. Lenses
+## 3. Lenses
 
 Use the two or three the question needs, and let each reshape the others.
 
@@ -60,7 +47,7 @@ A sublation counts only if it changes what you would do and loses nothing either
 - Prefer the simpler explanation when two fit equally.
 - Do not accept a claim for its authority, tradition, popularity or neat logic. Check it, weigh what the wise would praise or blame in it, and ask whether acting on it leads to welfare or to harm.
 
-## 5. Deliver
+## 4. Deliver
 
 In this order, as short as the question allows:
 
