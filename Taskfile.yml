@@ -13,4 +13,4 @@ tasks:
     requires:
       vars: [SKILL]
     cmds:
-      - claude plugin eval plugins/{{.SKILL}} --model sonnet --judge-model opus --scaffold --threshold 0 --no-publish {{.CLI_ARGS}}
+      - claude plugin eval plugins/{{.SKILL}} --ablation with-without --model sonnet --judge-model opus --scaffold --threshold 0 --no-publish {{.CLI_ARGS}}

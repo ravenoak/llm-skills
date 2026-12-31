@@ -35,5 +35,13 @@ task eval SKILL=<id> -- --case false-premise --runs 1    # while writing a case
 - A case that needs files creates them in a `context.scaffold_script`. `task eval` passes `--scaffold`, which runs that script on your machine, so read scripts you did not write before running them.
 - Grade the outcome. A rubric that rewards naming a method will always favor the skill.
 - Include a case where the skill should stay out of the way.
-- A case that scores full marks without the plugin measures nothing.
+- A case that scores full marks without the plugin measures no benefit. Keep one only as a guard against harm, as `real-tradeoff` is.
 - Never paste real conversation text into a case. This repository is public.
+
+### Cases with an earlier turn
+
+To test how Claude reviews its own answer, give the case that answer as history (`context.history_file`).
+
+- Let the tested model write the earlier turns. A handwritten answer is not its own.
+- Never commit a raw session transcript. It holds your account email and ids, even with `--setting-sources ""`. Rebuild it from the user text and reply text only.
+- Six such cases were tried on 2026-12-30 and none qualified. When new evidence arrived in files, Sonnet reversed its own earlier "yes" in 20 of 20 runs.
