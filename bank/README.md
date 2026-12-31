@@ -146,4 +146,11 @@ The owner chose to ship the shorter framework without the fresh-agent step, leav
 | Words | 526 | 571 | 621 |
 | Cost a run | $0.152 | $0.183 | $0.181 |
 
-`none` had fewer defects than the shipped text by half and by 7, but on only 2 of the 4 tasks, so the harm line is not crossed. The rule needs 3. The audit prompt gained one sentence about files a run writes between the two batches. The six regression cases passed: the right outcome in 45 of 45 runs, and the skill loaded in 55 of 55.
+`none` had fewer defects than the shipped text by half and by 7, but on only 2 of the 4 tasks, so the harm line is not crossed. The rule needs 3. The audit prompt gained one sentence about files a run writes between the two batches. The regression cases passed: the right outcome in 50 of 50 runs, and the skill loaded in 55 of 55.
+
+A review then added these limits.
+
+- **A loss the average hides.** On `proto-delivery`, the shipped text mentioned 85% of points, against 90% for `none` and 96.7% for `old`. All three shipped runs missed the delivery gap (D14) and the partner drop days (P6). `old` missed neither.
+- **The harm line is close.** `none` had fewer defects on the two lockers tasks only, and those share most files. The other two tasks tie, so one more shipped defect on either would cross the line. The shipped text was not an arm when the rule was fixed.
+- **Seconds are not comparable.** The shipped text ran four at a time beside the regression cases; the others ran three at a time.
+- **The text changed after these runs.** Two routing sentences were restored to the body. The regression cases were rerun on it: 49 of 50, and loaded 55 of 55. The miss gave a conditional rule on `real-tradeoff` instead of choosing. The four-task run was not repeated.

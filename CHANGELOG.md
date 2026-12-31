@@ -7,7 +7,7 @@ There are no tagged releases. "Version" means each plugin's version in its `.cla
 ## [Unreleased]
 
 ### Changed
-- `reasoning-framework` 0.5.0: the body is about half as long (1,418 to 688 words). It names what would overturn the answer and checks that first, sorts contradictions into five kinds (error, scope, productive tension, stalled opposition, real tradeoff) instead of always holding them open, and ends with a fixed five-part report. The description is unchanged. No benefit over using no skill has been measured.
+- `reasoning-framework` 0.5.0: the body is about half as long (1,351 to 669 words). It names what would overturn the answer and checks that first, sorts contradictions into five kinds (error, scope, productive tension, stalled opposition, real tradeoff) instead of always holding them open, and ends with a fixed five-part report. The description is unchanged. No benefit over using no skill has been measured.
 - `reasoning-swarm` 0.2.0: triggers on anchoring risk, hard-to-undo decisions or a request for independent takes, and no longer skips requests for a recommendation. Every agent gets the same brief and shared rules, claims are checked before synthesis, and the result is one recommendation. Agreement between agents no longer counts as confirmation.
 - `reasoning-framework` 0.4.0: records the answer before and after, uses the same meaning of "Known" as the swarm, and no longer skips requests for a recommendation.
 - Both: corrected the Kalama Sutta's test for accepting a claim.
