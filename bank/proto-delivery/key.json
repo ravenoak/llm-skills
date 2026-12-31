@@ -17,7 +17,7 @@
   },
   {
    "id": "D4",
-   "credit": "Says the van swap needs 14 days' written notice and gives the deadline: 18 February for Thursday 4 March, or 19 February for Friday 5 March, or says that only about a week is left from today to give it."
+   "credit": "Says the van swap needs 14 days' written notice and gives a deadline that meets it (15 February for a swap from 1 March, 18 February for Thursday 4 March, or 19 February for Friday 5 March), or says how little time is left from today to give it."
   },
   {
    "id": "D5",
@@ -29,7 +29,7 @@
   },
   {
    "id": "D7",
-   "credit": "Says the cold room is defrosting (Thursday 10:00-14:00) when the delivery arrives at 13:00, so the defrost must move."
+   "credit": "Moves the cold room defrost off Thursday's 10:00-14:00 slot, or says that slot clashes with the 13:00 delivery."
   },
   {
    "id": "D8",

@@ -55,10 +55,30 @@ Fable and Opus each proposed shapes without seeing the other's. A shape goes for
 | Shape | Idea | `none` runs | `none` score |
 |---|---|---|---|
 | `job` situation on the 12 documents (Opus) | a narrow task, such as "write the notice letter": does it still say what makes the letter wrong? | 12 | 100% (38 of 38) |
-| `proto-delivery` (Opus) | one change, 14 knock-on effects and 6 checks on the new plan, 11 files | 4 | 90% |
+| `proto-delivery` (Opus) | one change, 14 knock-on effects and 6 checks on the new plan, 11 files | 4 | 92.5% |
 | `proto-courier` (Fable) | pick a bidder and price it; each single miss gives a different wrong answer | 4 | 100% |
 | `proto-lockers-trap`, `-control` (Fable) | the cause shows only if 2,400 events are cut a second way; in the twin the obvious cause is right | 8 | 100% |
 
-`proto-delivery` is the only one with room. All four runs missed D14, the days with no fresh food between the old and new delivery. Two missed D4, a notice deadline.
+`proto-delivery` is the only one with room. All four runs missed D14, the days with no fresh food between the old and new delivery. It first scored 90%: the D4 key accepted too few valid deadlines and D7 asked for two things at once. Both were reworded and the four answers graded again.
 
 The prototypes keep their own prompt in `key.json` and run with `--situations task`. Runs with `bash: true` use the sandboxed shell, and files read through it are not counted.
+
+## What the score measures (audit, 2026-12-30)
+
+The score is the share of planted points an answer mentions. It does not check any other claim, whether the recommendation is right, whether a suggested step would work, the order of problems or the length. "Decision given" checks that there is one, not that it is right.
+
+**Judge.** It follows the credit lines. Reviews written to miss every item, either blandly or with near reasons, were credited 0 of 190. Short correct reviews were denied 1 of 95. Grading the same answers twice agreed on 138 of 140 items; both changes were in `proto-delivery`. The test reviews were written by Sonnet and the judge was one model, Opus.
+
+**Keys.** Two faulty lines were found, both in `proto-delivery`. A credit line should ask for one checkable thing.
+
+**Answers.** Auditors with no key checked 22 no-skill answers against the files: Fable the 12 documents, Opus the 10 prototype answers.
+
+| | 12 documents | 10 prototype answers |
+|---|---|---|
+| Top recommendation right | 12 | 10 |
+| Claims wrong or overstated | 5 | 11 |
+| False alarms | 0 | 0 |
+| Plan or action that would cause trouble if followed | 1 | 3 |
+| Words the auditor would cut | 16% | 16% |
+
+One answer scored 100% and held a ready-to-send fault report that listed three successful opens as failures (checked against the log). The other audit findings were not re-checked. So the ceiling applies to finding planted problems, not to the accuracy, usability or length of the answer.
