@@ -13,8 +13,8 @@ All three are edited by hand. Add an entry for a new plugin to `.claude-plugin/m
 
 ## Writing the skill
 
-- The `description` is what Claude reads to decide whether to load the skill. Say when to use it and when not to, in at most 1024 characters.
-- Keep the description the same in `SKILL.md`, `plugin.json` and `marketplace.json`.
+- The `description` in `SKILL.md` is what Claude reads to decide whether to load the skill. Say when to use it and when not to, in at most 1024 characters.
+- In `plugin.json` and `marketplace.json`, write one short sentence for the person choosing a plugin.
 - Every line should change what the model does. Put notes for maintainers here, not in the skill.
 
 See the [skills docs](https://code.claude.com/docs/en/skills) and the [Agent Skills spec](https://agentskills.io/specification).

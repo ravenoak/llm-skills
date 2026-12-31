@@ -7,6 +7,10 @@ There are no tagged releases. "Version" means each plugin's version in its `.cla
 ## [Unreleased]
 
 ### Changed
+- `reasoning-framework` 0.5.0: about half as long. A conclusion Claude reached in the same conversation goes to one fresh agent. It names what would overturn the answer and checks that first, and it ends with a fixed five-part report. With `reasoning-swarm`, the swarm now runs first.
+- `reasoning-swarm` 0.3.0: sorts disagreements between lenses into five kinds, varies the model across lenses where it can, and recommends even when the question rests on a false premise. The Ethical lens is folded into the Systems Tracer.
+- Both: a contradiction is now sorted (error, scope, productive tension, stalled opposition, real tradeoff) instead of always held open.
+- Marketplace and plugin descriptions are one short sentence. The trigger text lives in `SKILL.md`.
 - `reasoning-swarm` 0.2.0: triggers on anchoring risk, hard-to-undo decisions or a request for independent takes, and no longer skips requests for a recommendation. Every agent gets the same brief and shared rules, claims are checked before synthesis, and the result is one recommendation. Agreement between agents no longer counts as confirmation.
 - `reasoning-framework` 0.4.0: records the answer before and after, uses the same meaning of "Known" as the swarm, and no longer skips requests for a recommendation.
 - Both: corrected the Kalama Sutta's test for accepting a claim.

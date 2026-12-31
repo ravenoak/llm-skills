@@ -6,7 +6,7 @@ Two reasoning skills for Claude Code, shipped as a plugin marketplace.
 
 | Skill | Use when |
 |---|---|
-| [`reasoning-framework`](./plugins/reasoning-framework) | Stress-testing a conclusion or claim in one pass, with lenses that feed each other. |
+| [`reasoning-framework`](./plugins/reasoning-framework) | Stress-testing a conclusion: check what would overturn it, then look from a few angles. |
 | [`reasoning-swarm`](./plugins/reasoning-swarm) | A decision where you want independent takes from parallel agents, then one synthesis. |
 
 Each plugin's version is in its `.claude-plugin/plugin.json`.
@@ -24,7 +24,16 @@ Other ways, and how to update or remove, are in [`docs/installing.md`](./docs/in
 
 ## Do they work?
 
-That is measured with the eval cases in each plugin's `evals/` folder. Each case runs with and without the plugin:
+No benefit has been measured. On 2026-12-30, with Sonnet under test and Opus as judge:
+
+| Skill and cases | With the skill | Without |
+|---|---|---|
+| `reasoning-framework` 0.5.0, five quality cases | 50/50 | 50/50 |
+| `reasoning-swarm` 0.3.0, one quality case | 5/5 | 5/5 |
+
+Plain Sonnet solves every case, so the cases can catch a regression but cannot show a gain.
+
+The cases are in each plugin's `evals/` folder. Each one runs with and without the plugin:
 
 ```bash
 task eval SKILL=reasoning-framework

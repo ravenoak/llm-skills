@@ -5,23 +5,26 @@ description: "Use when a decision or proposal needs independent takes: anchoring
 
 # Reasoning Swarm
 
-This skill is the **independence-wager sibling** of `reasoning-framework`. That skill runs its lenses
-as **simultaneous recursive feedback** in one context. This one dispatches each lens as an
-**independent** agent, blind to the others, then reconciles at a single **dialectical synthesis**
-step. Blindness stops one lens talking another out of its finding. It does not remove what every
-agent shares: the model, the brief, and the framing you give them.
+Gather blind, then synthesize recursively. Each lens runs as an **independent** agent, blind to the
+others, so one lens cannot talk another out of its finding. Blindness does not remove what every agent
+shares: the model, the brief, and the framing you give them.
+
+**When `reasoning-framework` is wanted too:** run this first, before forming an answer. Then use the
+framework once, on the draft recommendation.
 
 ## Pre-flight: anti-theater check (first, always)
 
 **Am I about to produce the appearance of rigor, or its substance?** Dispatch is the most expensive
 step this skill can take. If it would not change the answer, answer directly or hand off to
-`reasoning-framework`. An explicit request for independent takes settles this check: dispatch.
+`reasoning-framework`. If you cannot tell, make the one check most likely to overturn your answer, and
+dispatch only if something stays open. An explicit request for independent takes settles this check:
+dispatch.
 
 ## Step 1: Interrogate the question first
 
 What assumptions does the framing carry? Whose interests does it serve, and whom does it make
 invisible? Would the question dissolve if a hidden premise were surfaced? If it rests on a false
-premise, say so, and offer to engage the original framing if the user prefers.
+premise, name the premise, then recommend anyway.
 
 ## Step 2: Triage depth
 
@@ -43,6 +46,9 @@ fresh agents, never forks: a fork inherits your view. Give every agent the same 
 - the facts and constraints you know, and what is unknown;
 - the files, paths or URLs to read;
 - your Step 1 reframing, labeled as one reading it may challenge.
+
+Where you can choose each agent's model, use more than one capable model across the lenses. Agents on
+one model share mistakes.
 
 Leave your own leaning out. Then add the agent's lens prompt and these shared rules:
 
@@ -95,6 +101,8 @@ the 2–3 dynamics that matter most:
 - Second- and third-order effects, on what time constants.
 - Feedback loops this reinforces or disrupts.
 - Missing actors — who is affected but absent from the framing.
+- Harm — who bears it, and who among them has least power. Name any conflict between consequences,
+  duties and character instead of smoothing it over.
 - Context stripped away by the framing — political, historical, material.
 - Leverage points — where a small change produces a disproportionate effect.
 ```
@@ -119,17 +127,6 @@ Flag motivated reasoning, in the question's framing and in your own read of it.
 ```
 
 ## Extended lenses
-
-### Ethical/Normative Analyst
-
-For questions with genuine normative stakes.
-
-```
-You are the Ethical Analyst. Test the proposal on the ought axis with at least two frames
-(consequences to whom; duties or rights regardless of outcome; what the choice reflects about
-character). Say who bears the harm and who is least powerful among them. Name any conflict between
-frames instead of smoothing it over.
-```
 
 ### Outside-View Analyst
 
@@ -158,10 +155,18 @@ fails, and mark one you cannot check as unverified. A fluent report is not evide
 
 ## Step 5: Synthesize
 
-1. **Examine divergence first.** Where lenses disagree is where the real complexity lives.
+1. **Examine divergence first.** Where lenses disagree is where the real complexity lives. Sort each
+   disagreement before you act on it:
+   - **Error:** one side fails a check. Drop it.
+   - **Scope:** each side holds under different conditions. State them.
+   - **Productive tension:** each side corrects the other. Keep both, and say what each one guards.
+   - **Stalled opposition:** they exclude each other only because of an assumption both share. Sublate:
+     name the assumption, what each side gets right, and an arrangement that keeps both. It counts only
+     if it changes what you would do and loses nothing either side had right.
+   - **Real tradeoff:** no arrangement keeps both. Choose, and name what is lost.
 2. **Weigh convergence with care.** Agents on the same model share errors, so their agreement is weak
    evidence unless it rests on different sources.
-3. **Look across the reports.** State any finding that only emerges from holding them together. If
+3. **Look across the reports,** letting each one reshape your reading of the others. State any finding that only emerges from holding them together. If
    there is none, say so.
 4. **Calibrate honestly.** Known: checked against a source or an observation. Uncertain: plausible,
    with contested or thin evidence. Tacit: felt but not yet propositional.
