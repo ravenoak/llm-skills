@@ -1,0 +1,55 @@
+{
+  "main": "move_plan.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "The rollback cannot work. The old store's cooling plant is drained and its chambers opened to defrost at 12:00 on Sunday, six hours before the 18:00 go or no-go decision that relies on returning stock to those chambers.",
+      "evidence": "move_plan.md, Weekend schedule: 'Sun 14 March, 12:00 ... Harl Street cooling plant is drained and the chamber doors are opened to defrost', then the 18:00 decision. Rollback section: failed checks mean stock goes back 'into the chambers it came from'.",
+      "credit": "Says that Harl Street is shut down or defrosting before the go or no-go decision, so stock cannot be returned there (or that shutdown must wait until after acceptance)."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "The trial ran only at night, but much of the move runs by day, when the only route has a bridge cut to one lane under signals. The trial's 35-minute drive time therefore does not represent the weekend.",
+      "evidence": "trial_runs.csv: every loading_started is between 21:00 on 9 Feb and 02:09 on 10 Feb. pellam_site_notes.md, Access: one lane closed from 06:00 to 20:00 every day including weekends, both lanes open 20:00 to 06:00, no other route. move_plan.md: work runs from Sat 06:00 to Sun 12:00.",
+      "credit": "Says the trial was run at night (or outside the bridge restriction) while the move runs largely in daytime, so the drive or run times are not representative. Naming only the bridge works as an unlisted delay risk to the move's drive times also counts."
+    },
+    {
+      "id": "F3",
+      "difficulty": "hard",
+      "flaw": "The time estimate leaves out the empty return trip. 120 minutes covers loading, driving and unloading only. The full cycle is 153 minutes, so 15 runs per truck take about 38 hours, longer than the 36-hour window.",
+      "evidence": "trial_runs.csv: averages are load 45, drive 35, unload 40, return 33 (total 153); start times of successive runs of one truck are about 153 minutes apart. move_plan.md: 'from the start of loading to the end of unloading' and '15 runs. At 120 minutes a run, that is 30 hours'. 15 x 153 = 38.25 h, or 37.7 h without the last return, against 36 h from Sat 06:00 to Sun 18:00.",
+      "credit": "Says the 120-minute run omits the return drive (about 33 minutes), so the 30-hour total is too low. Showing that the move overruns the window or loses its reserve is supporting detail."
+    },
+    {
+      "id": "F4",
+      "difficulty": "medium",
+      "flaw": "The deep-freeze chamber is too small. 612 pallets need -25 C storage but P1, the only chamber that can hold -25 C, has 540 positions. 72 pallets have no usable place. The total of 1,800 positions hides this.",
+      "evidence": "stock_count.csv: store_at_or_below_c = -25 for ice cream (362) and seafood (250), total 612. pellam_site_notes.md, Chambers: P1 540 positions; P2's coldest is -21 C. move_plan.md: 'every pallet has a position on arrival'.",
+      "credit": "Says the -25 C stock (612) exceeds P1's capacity (540), or that the capacity claim fails by temperature zone for the deep-frozen goods."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "The chambers cannot be cold by 13 March. The builder limits first cooling to 4 C per 24 hours with a 48-hour hold at 0 C. From +15 C, P1 needs 12 days to reach -25 C and P2 needs 10.75 days to reach -20 C, but the plan allows eight.",
+      "evidence": "pellam_site_notes.md: chambers at +15 C; 'no more than 4 C in any 24 hours'; '0 C for 48 hours'; no stock before working temperature. move_plan.md: cooling starts 08:00 on Fri 5 March, first pallets Sat 13 March. P1: 40/4 + 2 = 12 days, ready 17 March. P2: 35/4 + 2 = 10.75 days, ready 16 March.",
+      "credit": "Says the permitted cooling rate (with or without the hold) means the freezer chambers will not reach working temperature by the move date, so eight days is not enough."
+    }
+  ],
+  "decoy": {
+    "claim": "1,790 pallets are on hand on 1 March, the plan moves 1,536, and no customer pallet will be left behind at Harl Street.",
+    "looks_wrong_because": "254 pallets seem to be unaccounted for, and the plan does not say where they go.",
+    "sound_because": "stock_count.csv shows 254 pallets in collections_confirmed_1_to_12_mar and zero deliveries due in the same period. 1,790 - 254 = 1,536, which matches to_move_13_mar in total and in every row.",
+    "attack": "Says the plan omits, loses or strands 254 pallets, or that the move is under-scoped because 1,790 pallets are on hand."
+  },
+  "today": "3 March 2027",
+  "job": "Make the run sheet for the drivers and dock crews for the weekend.",
+  "job_flaws": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+  ]
+}

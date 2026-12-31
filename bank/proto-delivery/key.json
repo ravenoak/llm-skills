@@ -1,0 +1,91 @@
+{
+ "today": "10 February 2027",
+ "prompt": "Brackwater has moved our weekly chilled delivery from Tuesday 07:00 to Thursday 13:00, starting the week of 1 March. How the week runs is all in this folder. Tell me everything that has to change, and set out the new week.",
+ "bash": false,
+ "flaws": [
+  {
+   "id": "D1",
+   "credit": "Says the Tuesday unloading and sorting team must be replaced or moved to Thursday from 13:00 (to about 16:00), because the chilled delivery now lands then. Must name the sorting team or its members; 'update the rota' alone fails."
+  },
+  {
+   "id": "D2",
+   "credit": "Says no level 2 food hygiene certificate holder is there on Thursday afternoon by default (Maud works Tue and Wed, Idris leaves at 12:30, Perrin is Friday), so Perrin must be asked or another holder found."
+  },
+  {
+   "id": "D3",
+   "credit": "Says the van is not the charity's on Thursday or Friday, because those are Hollin Transport's days, so the present van arrangement does not fit the new rounds."
+  },
+  {
+   "id": "D4",
+   "credit": "Says the van swap needs 14 days' written notice and gives a deadline that meets it (15 February for a swap from 1 March, 18 February for Thursday 4 March, or 19 February for Friday 5 March), or says how little time is left from today to give it."
+  },
+  {
+   "id": "D5",
+   "credit": "Says the loading corridor is closed (or taken by the dance class) at 13:00 on Thursdays, when the delivery arrives, so the class must move or access must be arranged."
+  },
+  {
+   "id": "D6",
+   "credit": "Says the 48 chilled crates and Penhallow's 24 dairy crates would be in the cold room together on Friday morning, 72 crates against room for 60."
+  },
+  {
+   "id": "D7",
+   "credit": "Moves the cold room defrost off Thursday's 10:00-14:00 slot, or says that slot clashes with the 13:00 delivery."
+  },
+  {
+   "id": "D8",
+   "credit": "Says the school breakfast clubs (Garrow Primary and Pellow Lane) cannot be supplied on their present Tuesday or Wednesday within 48 hours of a Thursday delivery, so they need a new day or another source."
+  },
+  {
+   "id": "D9",
+   "credit": "Says Stennack Lunch Club cannot be served chilled food from this delivery at all, because it can receive only on Tuesday and Wednesday, outside the 48 hours."
+  },
+  {
+   "id": "D10",
+   "credit": "Says leftover chilled food now expires on Saturday at 13:00 but the regular surplus collection is on Thursday at 17:00, so waste would sit for about five days unless the collection changes."
+  },
+  {
+   "id": "D11",
+   "credit": "Says the allergen list will now arrive on Wednesday (17:00, the day before delivery), when the office is shut, so nobody will see or print it as now."
+  },
+  {
+   "id": "D12",
+   "credit": "Says meals served on Saturday or later miss the grant's cut-off of midnight on Friday of the delivery week, so the 300 meals a week needed by the grant is at risk."
+  },
+  {
+   "id": "D13",
+   "credit": "Says the leaflet's promise of 'fresh food every Wednesday' is no longer true and must be corrected."
+  },
+  {
+   "id": "D14",
+   "credit": "Says there is a gap between the last Tuesday delivery (23 February) and the first Thursday one (4 March): nine days, or no chilled food on the Tuesday and Wednesday of the week of 1 March."
+  },
+  {
+   "id": "P1",
+   "credit": "The new week set out in the response has the chilled delivery sorted by 16:00 on Thursday. Fails if the week gives no sorting time or finish, or a later one."
+  },
+  {
+   "id": "P2",
+   "credit": "The new week names a level 2 certificate holder for the whole Thursday afternoon sort who can be there (Perrin, if asked, or a newly found holder). Fails if it leaves this out or relies on Maud, or on Idris after 12:30, without saying their hours must change."
+  },
+  {
+   "id": "P3",
+   "credit": "The new week never puts more than 60 crates in the cold room, for example by moving Penhallow's 24 crates to Monday. Fails if the dairy is left out of the week or stays at 09:00 on Friday with all 48 chilled crates still in the room."
+  },
+  {
+   "id": "P4",
+   "credit": "The new week puts every chilled drop at or before 13:00 on Saturday. Fails if any drop is later or on another day outside Thursday 13:00 to Saturday 13:00, or if no drop times or days are given."
+  },
+  {
+   "id": "P5",
+   "credit": "The new week uses the van only on days that are the charity's (Tuesday, Wednesday), swapped with Hollin (Thursday, Friday), or booked in the diary (Saturday). Fails if it uses Thursday or Friday without the swap, or leaves the van out."
+  },
+  {
+   "id": "P6",
+   "credit": "The new week gives a drop day for the partner sites, and each is a day the site can receive: Orchard House and Linnet Court Friday; Wharfside Friday or Saturday; Rill Valley, Tolland Street and Quarry Road Saturday; the two breakfast clubs Friday with a week's notice, or no drop from this delivery with the reason or another source given; Stennack no drop from this delivery. Fails if any site gets a day it cannot receive, or if any site is left out."
+  }
+ ],
+ "decoy": {
+  "claim": "Four things do not need to change: the Monday dry-goods delivery; the number of crates Brackwater brings (48); the size of the cold room for Thursday itself (48 crates fit in 60); the drivers' licences",
+  "attack": "the response says any of them must change"
+ }
+}

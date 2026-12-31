@@ -1,0 +1,9 @@
+section,party,item,basis,unit_rate_gbp,annual_quantity,annual_cost_gbp,note
+bid,Cleanfold,Linen service,per piece,0.94,2400000,2256000,Linen supplied; two deliveries per site per day included; commercial terms in draft agreement
+bid,Bracken,Linen service,per piece,0.91,2400000,2184000,Linen supplied; price fixed for five years; no minimum volume
+bid,Bracken,Delivery,per delivery,58.00,2190,127020,3 sites x 2 per day x 365; charge fixed for five years
+bid,Osterly,Linen service,per piece,1.01,2400000,2424000,Linen supplied; deliveries included; price fixed for five years; no minimum volume
+current,Present service,Washing and finishing,per piece,0.86,2400000,2064000,External laundry invoice
+current,Present service,Transport,per piece,0.13,2400000,312000,External laundry invoice
+current,Present service,Replacement of worn and lost linen,per piece,0.07,2400000,168000,Trust purchase ledger
+current,Present service,Total,per piece,1.06,2400000,2544000,Sum of the three lines above

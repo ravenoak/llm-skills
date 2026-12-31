@@ -1,0 +1,4 @@
+supplier,reference_museum,period,annual_visits,baskets_created,payment_pages_opened,orders_completed,completion_rate_reported,rate_basis
+Gatewright,Brackwater Gallery,2025-07 to 2026-06,340000,96000,68000,48960,72%,orders / payment pages opened
+Passerel,Stennet Hall,2025-07 to 2026-06,372000,104000,74880,56160,54%,orders / baskets created
+Tillmark,Corran Mill Museum,2025-07 to 2026-06,318000,90000,61000,44100,49%,orders / baskets created

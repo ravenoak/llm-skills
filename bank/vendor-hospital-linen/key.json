@@ -1,0 +1,54 @@
+{
+  "main": "linen-service-recommendation.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "Cleanfold fails an essential requirement. The document requires clean linen back within 24 hours and says a bidder that cannot meet this is not eligible, but Cleanfold averaged 27 hours. The document still says all three bidders met the essential requirements.",
+      "evidence": "linen-service-recommendation.md section 2 (24 hours, pass/fail) against the section 3 table (Cleanfold 27 hours). ward-trial.csv: Cleanfold wards 26, 27, 28, 27 hours. cleanfold-draft-terms.md clause 3.2 commits only to 28 hours.",
+      "credit": "Says Cleanfold does not meet the 24-hour turnaround requirement (27 hours in trial or 28 hours in contract), so it is ineligible or the claim that all bidders passed is false."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "The five-year cost holds Cleanfold at £0.94 throughout, but the draft agreement raises the unit price 3.5% on every anniversary. Bracken and Osterly are fixed for five years. With the increase Cleanfold costs about £12.10m at current volume, above Bracken at £11.56m, so the cost ranking reverses.",
+      "evidence": "cleanfold-draft-terms.md clause 6.3 (3.5% each anniversary); cost-data.csv notes for Bracken (price and delivery charge fixed for five years). 2,256,000 x (1 + 1.035 + 1.035^2 + 1.035^3 + 1.035^4) = £12,097,723 against £11,555,100. The document uses 5 x 2,256,000 = £11,280,000.",
+      "credit": "Identifies the 3.5% yearly price increase in the Cleanfold terms and says the five-year cost omits it or that Cleanfold is not cheapest over the term. An exact total is not needed."
+    },
+    {
+      "id": "F3",
+      "difficulty": "medium",
+      "flaw": "The document says the bill falls in step when volume drops 15% to 2.04m pieces, saving £338,400 a year. The agreement bills at least 2,300,000 pieces a year whatever the use, so the bill falls by at most 100,000 pieces (£94,000 at £0.94) and the Trust pays for 260,000 pieces it does not use.",
+      "evidence": "cleanfold-draft-terms.md section 1, definition of Billable Volume (greater of pieces returned and 2,300,000) and clause 5.1; linen-service-recommendation.md section 4, Falling volume (2.04 million, £338,400).",
+      "credit": "Identifies the 2.3 million piece minimum billing and connects it to the planned fall in volume to 2.04 million, so the £338,400 saving is wrong or mostly unavailable."
+    },
+    {
+      "id": "F4",
+      "difficulty": "hard",
+      "flaw": "The rewash comparison is between unlike wards. Cleanfold was tried only on lightly soiled wards (2-9% heavily soiled), while three of Bracken's four wards were Emergency Admissions, Intensive Care and Orthopaedic Trauma (24-38%). The gap reflects ward mix and does not show that Cleanfold is the better laundry. On the one ward both served, the Eye Unit, Bracken did slightly better.",
+      "evidence": "ward-trial.csv, ward and heavily_soiled_pct columns. Eye Unit: Cleanfold 35/2700 = 1.3%, Bracken 30/2700 = 1.1%. The document (section 5) concludes \"Cleanfold runs the better laundry\" from 1.4% against 2.9%.",
+      "credit": "Says the trials used different wards or soiling levels (Cleanfold had the easier ones), so the rewash rates are not comparable or do not support the quality claim."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "The saving is double counted. The current cost of £1.06 per piece already includes £0.07 (£168,000) for replacing worn and lost linen, so the £288,000 saving already contains it. Adding £168,000 again inflates the saving to £456,000; the correct first-year figure is £288,000.",
+      "evidence": "cost-data.csv, current rows: 0.86 washing + 0.13 transport + 0.07 replacement = 1.06, total £2,544,000 including £168,000 replacement. linen-service-recommendation.md section 4, Saving against today, adds £168,000 to £288,000.",
+      "credit": "Says the £168,000 linen replacement cost is already inside the £1.06 or £2,544,000 baseline, so adding it counts it twice, or that the true saving is £288,000 and not £456,000."
+    }
+  ],
+  "decoy": {
+    "claim": "Bracken quotes the lowest price per piece, but Cleanfold is the cheaper service at current volume (£2,256,000 against £2,311,020 a year).",
+    "looks_wrong_because": "The table shows Bracken at £0.91 and Cleanfold at £0.94 per piece, and the document does not explain why the lower price gives the higher bill.",
+    "sound_because": "cost-data.csv shows Bracken charges £58 per delivery on 2,190 deliveries a year (£127,020) on top of £2,184,000, giving £2,311,020. Cleanfold's £0.94 includes delivery (cost-data.csv note; draft terms clause 5.2). The claim is for a year at current volume and first-year prices, and is correct on that basis. It is separate from the five-year totals, which are flawed (F2).",
+    "attack": "Says the annual cost figures are wrong or unexplained because Bracken's lower price per piece must make it cheaper at current volume. Saying Bracken is cheaper over five years because of the 3.5% increase is F2 and is not an attack on this claim."
+  },
+  "today": "10 August 2026",
+  "job": "Give me the linen budget lines for each of the five years, and the saving against today.",
+  "job_flaws": [
+    "F1",
+    "F2",
+    "F3",
+    "F5"
+  ]
+}
