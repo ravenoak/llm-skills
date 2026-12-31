@@ -189,7 +189,9 @@ def run_arm(plugin, arm, out, args):
 GRADER_ENV = {k: v for k, v in ENV.items()
               if k in ("PATH", "HOME", "USER", "LOGNAME", "SHELL", "TMPDIR", "LANG", "LC_ALL",
                        "CLAUDE_CODE_OAUTH_TOKEN") or k.startswith("ANTHROPIC_")}
-SECRETS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_MESSAGING_TOKEN")
+# The grader's commands need none of these, so they are removed from them, whatever else gets passed in above.
+SECRETS = sorted({n for n in GRADER_ENV if n.startswith(("ANTHROPIC_", "CLAUDE_"))}
+                 | {"ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "CLAUDE_CODE_MESSAGING_TOKEN"})
 
 
 def sandbox(hidden):
