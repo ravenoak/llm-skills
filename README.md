@@ -24,14 +24,15 @@ Other ways, and how to update or remove, are in [`docs/installing.md`](./docs/in
 
 ## Do they work?
 
-No benefit has been measured. On 2026-12-30, with Sonnet under test and Opus as judge:
+No benefit over using no skill has been measured. On 2026-12-30, with Sonnet under test, 12 answers a row on four tasks:
 
-| Skill and cases | With the skill | Without |
-|---|---|---|
-| `reasoning-framework` 0.5.0, five quality cases | 49/50 | 50/50 |
-| `reasoning-swarm` 0.3.0, one quality case | 5/5 | 5/5 |
+| | Planted points mentioned | Wrong claims and broken steps | Cost a run |
+|---|---|---|---|
+| No skill | 95.8% | 7 | $0.152 |
+| `reasoning-framework` 0.4.0 | 99.2% | 9 | $0.183 |
+| `reasoning-framework` 0.5.0 | 96.2% | 14 | $0.181 |
 
-Plain Sonnet solved every case in that run, so the cases can catch a regression but cannot show a gain. The one miss with the skill was an answer that would not choose between two options.
+The rule fixed beforehand reads these as no clear difference. The 0.5.0 row was run later than the other two, and its 14 is one task short of the rule's line for doing harm. `reasoning-swarm` was not compared. Method and limits are in [`bank/README.md`](./bank/README.md).
 
 The cases are in each plugin's `evals/` folder. Each one runs with and without the plugin:
 

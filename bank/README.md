@@ -132,3 +132,18 @@ One answer scored 100% and held a ready-to-send fault report that listed three s
 - **The swarm never ran.**
 
 By the rule, neither version has clearly fewer defects than no skill, so the recommendation is to retire the framework or keep only what costs nothing. No other row applies. Cost: $6.23 runs, $1.31 mention grading, $15.43 audits.
+
+### The text that shipped
+
+The owner chose to ship the shorter framework without the fresh-agent step, leave the swarm as it was and keep the old description. That exact text had not been run, so it was run alone, after the other arms, with the same tasks and counts.
+
+| | `none` | `old` | shipped |
+|---|---|---|---|
+| Planted points mentioned | 95.8% | 99.2% | 96.2% |
+| Defects | 7 | 9 | 14 |
+| of which material | 2 | 5 | 1 |
+| Cuttable words, auditor's estimate | 9% | 11% | 12% |
+| Words | 526 | 571 | 621 |
+| Cost a run | $0.152 | $0.183 | $0.181 |
+
+`none` had fewer defects than the shipped text by half and by 7, but on only 2 of the 4 tasks, so the harm line is not crossed. The rule needs 3. The audit prompt gained one sentence about files a run writes between the two batches. The six regression cases passed: the right outcome in 45 of 45 runs, and the skill loaded in 55 of 55.
