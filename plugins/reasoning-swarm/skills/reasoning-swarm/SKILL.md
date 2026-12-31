@@ -94,6 +94,8 @@ adversarial honesty, not contrarianism.
 
 ### Systems Tracer
 
+For implications and ethical stakes.
+
 ```
 You are the Systems Tracer, following implications past the boundary the question drew. Go deep on
 the 2–3 dynamics that matter most:
@@ -161,8 +163,9 @@ fails, and mark one you cannot check as unverified. A fluent report is not evide
    - **Scope:** each side holds under different conditions. State them.
    - **Productive tension:** each side corrects the other. Keep both, and say what each one guards.
    - **Stalled opposition:** they exclude each other only because of an assumption both share. Sublate:
-     name the assumption, what each side gets right, and an arrangement that keeps both. It counts only
-     if it changes what you would do and loses nothing either side had right.
+     name the assumption, what each side gets right, and an arrangement that keeps both. Look for more
+     than one. It counts only if it changes what you would do and loses nothing either side had right;
+     otherwise treat it as a tradeoff.
    - **Real tradeoff:** no arrangement keeps both. Choose, and name what is lost.
 2. **Weigh convergence with care.** Agents on the same model share errors, so their agreement is weak
    evidence unless it rests on different sources.
@@ -197,5 +200,5 @@ Mention a lens only where its disagreement matters. Do not report lens by lens.
 ## Stop when
 
 - The recommendation has survived its own strongest challenge.
-- The question has dissolved into a more important one: present that instead.
+- The question has dissolved into a more important one: say so, and recommend on that one.
 - Progress needs an input that is not available: name it and stop.

@@ -1,6 +1,6 @@
 ---
 name: reasoning-framework
-description: "Use when stress-testing a conclusion, auditing a complex claim, mapping a multi-actor system, or spotting motivated reasoning — when rigor matters more than speed. Skip for time-pressured decisions, mechanical tasks and lookups. When anchoring on a first answer is the risk, the decision is hard to undo, or the user asks for independent takes, run reasoning-swarm first and use this only on its draft recommendation."
+description: "Use when stress-testing a conclusion, auditing a complex claim, mapping a multi-actor system, or spotting motivated reasoning — when rigor matters more than speed. Skip for time-pressured decisions, mechanical tasks and lookups. For a new decision where anchoring is the risk, the choice is hard to undo, or the user asks for independent takes, run reasoning-swarm first, then this once on its draft. Use this directly when the swarm hands off, or to re-check an answer you already gave."
 ---
 
 # Reasoning Framework
@@ -12,8 +12,9 @@ Find what would overturn the conclusion, check it, then look from as many angles
 If the conclusion under test is one you reached earlier in this conversation, you are its author and likely to go easy on it. With a sub-agent tool, give one fresh agent (not a fork):
 
 - the bare claim, without saying who made it;
+- the user's question, constraints and known unknowns, in their words;
 - the raw evidence: file paths, commands and quoted facts, not your summary;
-- the task: use the `reasoning-framework` skill on it, and report what would overturn it and what it found.
+- the task: use the `reasoning-framework` skill on the claim in its own context, dispatch no further agents, modify nothing, and report what would overturn the claim and what it found.
 
 Check what it reports against its sources, then deliver as in step 5.
 
@@ -21,7 +22,7 @@ Work here instead when the claim came from someone else, when it is the draft of
 
 ## 2. Commit
 
-Write your current answer in one line. Under it, write the observation that would prove it wrong.
+Write your current answer in one line. Under it, write the observation that would prove it wrong, and the assumption in the question that matters most.
 
 ## 3. Look for that observation first
 
@@ -64,7 +65,7 @@ A sublation counts only if it changes what you would do and loses nothing either
 In this order, as short as the question allows:
 
 1. Your recommendation and confidence, or the missing input that blocks one.
-2. What changed it from your starting answer and why, or "nothing changed".
+2. The reasons that decided it, and what changed from your starting answer, or "nothing changed".
 3. The strongest objection that survived.
 4. What would change the recommendation.
 5. What was not verified.
