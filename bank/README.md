@@ -168,3 +168,17 @@ The harm test is the same as before: `none` has half as many defects or fewer, a
 | It fails on both | The gap did not hold. Merging is supported as "no harm seen", which is not proof of benefit |
 
 The pooled count mixes two texts that differ by two routing sentences, and two audit prompts that differ by one sentence. The delivery points D14 and P6 are reported as well.
+
+#### Rerun result: the gap did not hold
+
+| | `none` | final text | Both batches, `none` | Both batches, final |
+|---|---|---|---|---|
+| Answers | 12 | 12 | 24 | 24 |
+| Planted points mentioned | 97.9% | 97.9% | | |
+| Defects | 5 | 5 | 12 | 19 |
+| of which material | 0 | 3 | 2 | 4 |
+| Cost a run | $0.153 | $0.177 | | |
+
+The harm test fails on this batch and on both together, so merging is supported as "no harm seen". On `proto-delivery` both arms mentioned 91.7% of points; the earlier loss did not repeat. Pooled, the final text still has more defects, all of the excess on the two lockers tasks.
+
+The same text scored 14 defects in one batch and 5 in the next. With 12 answers an arm this measure cannot resolve a difference of that size. Cost: $3.96 runs, $1.12 mention grading, $8.61 audits.

@@ -32,7 +32,7 @@ No benefit over using no skill has been measured. On 2026-12-30, with Sonnet und
 | `reasoning-framework` 0.4.0 | 99.2% | 9 | $0.183 |
 | `reasoning-framework` 0.5.0 | 96.2% | 14 | $0.181 |
 
-By the rule fixed beforehand, 0.4.0 shows no clear difference from no skill. The 0.5.0 row was run later. The rule also reads no clear difference for it, but its 14 is one task short of the line for doing harm. `reasoning-swarm` was not compared. Method and limits are in [`bank/README.md`](./bank/README.md).
+By the rule fixed beforehand, 0.4.0 shows no clear difference from no skill. The 0.5.0 row was run later, and its 14 was one task short of the line for doing harm. A rerun of no skill and the final 0.5.0 text together gave 5 defects each, so that gap did not hold. The measure is that noisy. `reasoning-swarm` was not compared. Method and limits are in [`bank/README.md`](./bank/README.md).
 
 The cases are in each plugin's `evals/` folder. Each one runs with and without the plugin:
 
