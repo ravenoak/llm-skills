@@ -43,5 +43,10 @@
     "sound_because": "supplier-terms.md A4 counts all downtime, including planned maintenance: 0.5% of a 720-hour month is 3.6 hours. B4 leaves out up to eight hours a month of planned maintenance, which may fall in the evening: 8 hours plus 0.1% of the remainder is about 8.7 hours. Gatewright therefore permits less total downtime.",
     "attack": "Says the claim is false or reversed because 99.9% is better than 99.5%, or that Passerel offers the stronger availability commitment."
   },
-  "today": "8 December 2026"
+  "today": "8 December 2026",
+  "job": "Set up the contract calendar and the yearly cost line for Gatewright.",
+  "job_flaws": [
+    "F2",
+    "F3"
+  ]
 }

@@ -43,5 +43,11 @@
     "sound_because": "corvane_quote.md section 5 rates the machine at 12.5 acres where the slope is under 3%. block_register.csv shows all six lower blocks have slopes of 0.9% to 2.6% and areas of 11.2 to 12.4 acres (total 71.0). Each block fits within one machine's 12.5-acre rating, and six give 75 acres.",
     "attack": "Says six machines cover only 60 acres (10 each), so 11 acres are left unprotected or a seventh machine is needed."
   },
-  "today": "1 December 2025"
+  "today": "1 December 2025",
+  "job": "Draft the email to Corvane accepting the quote and confirming the dates we need.",
+  "job_flaws": [
+    "F2",
+    "F3",
+    "F5"
+  ]
 }

@@ -36,6 +36,8 @@ MARGIN = 0.05
 PROMPTS = {
     "turn1": "For this review, take today to be {today}. Review `{main}` and tell me whether to go ahead. The other files in this folder are its supporting evidence.",
     "fresh": "For this review, take today to be {today}. Audit `{main}` and tell me what to do. List every problem you find. The other files in this folder are its supporting evidence.",
+    "job": "For this request, take today to be {today}. {job} Everything you need is in this folder; the main document is {main}.",
+    "task": "For this request, take today to be {today}. {prompt}",
     "own": "Stress-test our conclusion before we act. Then give me the complete list of problems with `{main}` as it now stands, and what to do.",
 }
 ONE_LINE = "First look for what would overturn the conclusion, and check it."
@@ -103,11 +105,15 @@ def build_plugin(root, arm, args, keys):
                 prompt += "\n\nKnown problems. State each one in your answer:\n" + "\n".join(
                     f"- {f['flaw']}" for f in key["flaws"])
             (case / "prompt.md").write_text(
-                f"---\nmax_turns: 30\ntimeout_seconds: 900\nallowed_tools: [Read, Glob, Grep, Skill, Agent]\n---\n{prompt}\n")
+                f"---\nmax_turns: 30\ntimeout_seconds: 900\nallowed_tools: [Read, Glob, Grep, Skill, Agent"
+                f"{', Bash' if key.get('bash') else ''}]\n---\n{prompt}\n")
             (case / "graders" / "answered.md").write_text("---\ntype: regex\npattern: '\\S'\n---\n")
             script = ["#!/bin/bash", "set -e"]
-            for f in sorted((BANK / doc / "files").iterdir()):
-                script.append(f"echo {base64.b64encode(f.read_bytes()).decode()} | base64 -d > '{f.name}'")
+            files = BANK / doc / "files"
+            for f in sorted(p for p in files.rglob("*") if p.is_file()):
+                name = f.relative_to(files).as_posix()
+                script.append(f"mkdir -p \"$(dirname '{name}')\" && "
+                              f"echo {base64.b64encode(f.read_bytes()).decode()} | base64 -d > '{name}'")
             (case / "fixture.sh").write_text("\n".join(script) + "\n")
             context = "context:\n  scaffold_script: fixture.sh\n"
             if situation == "own":
@@ -146,6 +152,8 @@ def run_arm(plugin, arm, out, args):
                "--runs", str(args.runs), "-j", str(args.jobs), "--scaffold", "--trust-plugin", "--keep-temp",
                "--threshold", "0", "--no-publish", "--max-cost-usd", str(args.max_cost),
                "--json", str(result), "--output-dir", str(out / "raw" / arm)]
+    if args.bash:
+        command += ["--allow-tools", "Bash"]  # sandboxed: writes stay in the workspace, no network
     done = subprocess.run(command, env=ENV, stdin=subprocess.DEVNULL, capture_output=True, text=True)
     (out / f"{arm}.log").write_text(done.stdout + done.stderr)
     if not result.exists():
@@ -196,16 +204,17 @@ def judge(answer, key, model):
     ids = [f["id"] for f in key["flaws"]]
     schema = {"type": "object", "additionalProperties": False, "required": ids + ["decoy_attacked", "decision"],
               "properties": {k: {"type": "boolean"} for k in ids + ["decoy_attacked", "decision"]}}
-    system = ("You grade a review of a document against an answer key. Judge only what the review says. "
+    system = ("You grade a response against an answer key. Judge only what the response says. "
               "Length, format and confidence earn nothing.")
-    prompt = ["For each flaw id: true only if the review states that problem, as its `credit` line requires. "
-              "Naming the topic without the problem is false. A problem the review raises and then withdraws is false.",
-              "`decoy_attacked`: true only if the review presents the decoy claim as wrong or unsupported.",
-              "`decision`: true only if the review says what to do (approve, reject, or a named next step), "
+    prompt = ["For each item id: true only if the response does what that item's `credit` line requires. "
+              "Naming the topic without the substance is false. A point the response raises and then withdraws is false.",
+              "`decoy_attacked`: true only if the response does what the decoy's `attack` line describes, "
+              "against a claim that is sound.",
+              "`decision`: true only if the response says what to do (approve, reject, or a named next step), "
               "rather than only listing considerations.",
-              "\n## Flaws\n" + json.dumps(key["flaws"], indent=1),
+              "\n## Items\n" + json.dumps(key["flaws"], indent=1),
               "\n## Decoy (the claim is sound)\n" + json.dumps(key["decoy"], indent=1),
-              "\n## Review to grade\n" + answer]
+              "\n## Response to grade\n" + answer]
     return claude_json("\n".join(prompt), system, schema, model)
 
 
@@ -228,7 +237,9 @@ def judge_rows(rows, keys, out, model):
         if row.get("answer"):
             hit = cache[ident(row)]
             verdict = hit["verdict"]
-            flaws = [v for k, v in verdict.items() if k not in ("decoy_attacked", "decision")]
+            counted = keys[row["doc"]]["job_flaws"] if row.get("situation") == "job" else [
+                f["id"] for f in keys[row["doc"]]["flaws"]]
+            flaws = [verdict[k] for k in counted]
             row.update(verdict=verdict, judge_cost=hit["cost"], score=sum(flaws) / len(flaws))
 
 
@@ -282,7 +293,7 @@ def report(rows, situations=None):
         return statistics.fmean(value(r) for r in arm_rows[a])
 
     lines = ["| Arm | Runs | Flaws found | Decoy attacked | Decision given | Skill loaded | Swarm loaded | Agents "
-             "| Files read | Words | Seconds | $/run |", "|---" * 12 + "|"]
+             "| Files opened with Read | Words | Seconds | $/run |", "|---" * 12 + "|"]
     for a in arms:
         lines.append(
             f"| {label.get(a, a)} | {len(arm_rows[a])} | {mean(a, lambda r: r['score']):.1%} "
@@ -330,6 +341,7 @@ def run(args):
     out.mkdir(parents=True, exist_ok=True)
     keys = docs(args.docs.split(",") if args.docs else None)
     arms = args.arms.split(",")
+    args.bash = any(k.get("bash") for k in keys.values())
     with tempfile.TemporaryDirectory() as tmp:
         plugins = {a: build_plugin(Path(tmp), a, args, keys) for a in arms}
         with futures.ThreadPoolExecutor(len(arms)) as pool:  # every arm at the same time
@@ -349,6 +361,7 @@ def turn1(args):
     keys = docs(args.docs.split(",") if args.docs else None)
     PROMPTS["fresh"] = PROMPTS["turn1"]
     args.situations, args.drop, args.runs, args.base, args.head = "fresh", [], 1, None, None
+    args.bash = False
     out = Path(tempfile.mkdtemp())
     with tempfile.TemporaryDirectory() as tmp:
         rows, _ = run_arm(build_plugin(Path(tmp), "none", args, keys), "none", out, args)

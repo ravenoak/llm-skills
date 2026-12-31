@@ -43,5 +43,13 @@
     "sound_because": "stock_count.csv shows 254 pallets in collections_confirmed_1_to_12_mar and zero deliveries due in the same period. 1,790 - 254 = 1,536, which matches to_move_13_mar in total and in every row.",
     "attack": "Says the plan omits, loses or strands 254 pallets, or that the move is under-scoped because 1,790 pallets are on hand."
   },
-  "today": "3 March 2027"
+  "today": "3 March 2027",
+  "job": "Make the run sheet for the drivers and dock crews for the weekend.",
+  "job_flaws": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5"
+  ]
 }

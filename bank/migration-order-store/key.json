@@ -43,5 +43,12 @@
     "sound_because": "hollin_tables.csv: holds expire 10 minutes after they are made and are made only while sales are open. cutover_plan.md: sales close at 00:45 and the copy starts at 01:00. The last hold expires by 00:55, so the table has no valid holds when the copy starts.",
     "attack": "Says leaving seat_holds out loses customers' held seats or baskets, risks double selling, or that the table must be migrated."
   },
-  "today": "27 January 2027"
+  "today": "27 January 2027",
+  "job": "Write the one-page runbook for whoever is on call that night.",
+  "job_flaws": [
+    "F1",
+    "F2",
+    "F3",
+    "F5"
+  ]
 }

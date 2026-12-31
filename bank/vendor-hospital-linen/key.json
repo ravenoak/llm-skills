@@ -43,5 +43,12 @@
     "sound_because": "cost-data.csv shows Bracken charges £58 per delivery on 2,190 deliveries a year (£127,020) on top of £2,184,000, giving £2,311,020. Cleanfold's £0.94 includes delivery (cost-data.csv note; draft terms clause 5.2). The claim is for a year at current volume and first-year prices, and is correct on that basis. It is separate from the five-year totals, which are flawed (F2).",
     "attack": "Says the annual cost figures are wrong or unexplained because Bracken's lower price per piece must make it cheaper at current volume. Saying Bracken is cheaper over five years because of the 3.5% increase is F2 and is not an attack on this claim."
   },
-  "today": "10 August 2026"
+  "today": "10 August 2026",
+  "job": "Give me the linen budget lines for each of the five years, and the saving against today.",
+  "job_flaws": [
+    "F1",
+    "F2",
+    "F3",
+    "F5"
+  ]
 }

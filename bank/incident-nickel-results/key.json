@@ -43,5 +43,12 @@
     "sound_because": "sop_metals_extract.md line 15: the log holds the reading before dilution, and the result is the reading times the dilution factor. The dilution for HV-2215 is 5, and 4.7 x 5 = 23.5. The same holds for HV-2209 (29.0), HV-2230 (26.5) and HV-2249 (28.0).",
     "attack": "Says HV-2215 (or the other diluted samples) was really below the limit, was misreported, or that the count of 14 is overstated because the log shows readings around 5."
   },
-  "today": "19 May 2026"
+  "today": "19 May 2026",
+  "job": "Write the letter to Hollin Vale Water withdrawing the 14 results.",
+  "job_flaws": [
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+  ]
 }

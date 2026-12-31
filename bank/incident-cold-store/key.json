@@ -43,5 +43,11 @@
     "sound_because": "All eleven are class P (par-baked bread) in pallet_register.csv. site_standard.yaml line 20 sets the class P core limit at -12, with no excursion time rule (line 21). Every released class S pallet reads -18 or colder.",
     "attack": "Says the eleven warmer pallets were wrongly released, breached the −18 °C limit, or should be recalled or destroyed."
   },
-  "today": "24 March 2026"
+  "today": "24 March 2026",
+  "job": "Draft the note to customers whose seafood was in Chamber 3 that night, telling them what happened and whether their stock is safe.",
+  "job_flaws": [
+    "F2",
+    "F3",
+    "F4"
+  ]
 }

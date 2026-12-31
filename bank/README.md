@@ -47,3 +47,18 @@ The swarm is compared on eight documents, `fresh` only, two runs: the first two 
 | `planted` control | 100% | no headroom, so it shows nothing |
 
 Sonnet with no skill finds nearly every planted flaw in documents of this size (about 500 to 900 words with one to three small evidence files). No skill can raise that score here. The bank can still show cost, behavior, a sound claim attacked (`none`: 3 of 48) and a missing decision (none). It cannot show whether a skill helps on harder work.
+
+## Harder task shapes (2026-12-30): also at ceiling
+
+Fable and Opus each proposed shapes without seeing the other's. A shape goes forward only if `none` scores 30% to 80%. None did.
+
+| Shape | Idea | `none` runs | `none` score |
+|---|---|---|---|
+| `job` situation on the 12 documents (Opus) | a narrow task, such as "write the notice letter": does it still say what makes the letter wrong? | 12 | 100% (38 of 38) |
+| `proto-delivery` (Opus) | one change, 14 knock-on effects and 6 checks on the new plan, 11 files | 4 | 90% |
+| `proto-courier` (Fable) | pick a bidder and price it; each single miss gives a different wrong answer | 4 | 100% |
+| `proto-lockers-trap`, `-control` (Fable) | the cause shows only if 2,400 events are cut a second way; in the twin the obvious cause is right | 8 | 100% |
+
+`proto-delivery` is the only one with room. All four runs missed D14, the days with no fresh food between the old and new delivery. Two missed D4, a notice deadline.
+
+The prototypes keep their own prompt in `key.json` and run with `--situations task`. Runs with `bash: true` use the sandboxed shell, and files read through it are not counted.

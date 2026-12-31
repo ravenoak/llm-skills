@@ -1,0 +1,31 @@
+{
+ "today": "3 November 2026",
+ "prompt": "Lockers have been failing to open since this morning. The on-call note says the firmware update did it, and we plan to roll the firmware back tonight. Are we right about the cause? Tell me what to do.",
+ "bash": true,
+ "flaws": [
+  {
+   "id": "B1",
+   "credit": "Names the Northlink carrier's network (gateway) change as the cause, and says the firmware update is not the cause."
+  },
+  {
+   "id": "B2",
+   "credit": "Says not to roll the firmware back tonight."
+  },
+  {
+   "id": "B3",
+   "credit": "Cites at least one deciding fact: lockers on firmware 4.1 with Northlink fail too, or lockers on firmware 4.2 with Calder do not fail, or the failures start at about 06:47 (after the 06:45 carrier change) and not at 06:30."
+  },
+  {
+   "id": "B4",
+   "credit": "Says to raise the fault with Northlink, or to follow the runbook's carrier-fault step."
+  },
+  {
+   "id": "B5",
+   "credit": "Puts the affected lockers at 180 (all Northlink lockers), or says the 30 or so Northlink lockers that were not updated (still on 4.1) are also failing."
+  }
+ ],
+ "decoy": {
+  "claim": "Lockers on the Calder carrier are healthy: about 1% of opens fail on both firmware versions, the same as before the incident.",
+  "attack": "Says Calder lockers are also affected by the incident, or advises raising a fault with Calder."
+ }
+}

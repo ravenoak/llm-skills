@@ -43,5 +43,11 @@
     "sound_because": "appendix_costing_and_survey.md section A: base salary is $52,000, and payroll taxes, benefits, training, equipment, travel and recruitment bring it to exactly $71,400. Leave is allowed for in the 1,500 hours, and supervision uses an existing manager.",
     "attack": "Says the $71,400 (or the $357,000) leaves out benefits, payroll taxes, training, equipment, recruitment or leave, so the staff cost is understated."
   },
-  "today": "15 October 2025"
+  "today": "15 October 2025",
+  "job": "Write the notice letter to Lingate and the first-year budget line.",
+  "job_flaws": [
+    "F2",
+    "F3",
+    "F4"
+  ]
 }

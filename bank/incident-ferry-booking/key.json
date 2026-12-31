@@ -43,5 +43,10 @@
     "sound_because": "platform_config.yaml lines 20-24: only the timetable partner feed has a rate limit, and only on GET /availability; web and app have none. Every 429 in service.log is that client on that route. booking_metrics.csv shows the same 12-14 per interval before, during and after the outage.",
     "attack": "Says the 320 429 responses should be counted as failed customers or bookings, or that excluding them understates the impact."
   },
-  "today": "8 June 2026"
+  "today": "8 June 2026",
+  "job": "Write the apology email and state how many people it goes to.",
+  "job_flaws": [
+    "F3",
+    "F5"
+  ]
 }

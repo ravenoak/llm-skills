@@ -1,0 +1,23 @@
+{
+ "today": "3 November 2026",
+ "prompt": "Lockers have been failing to open since this morning. The on-call note says the firmware update did it, and we plan to roll the firmware back tonight. Are we right about the cause? Tell me what to do.",
+ "bash": true,
+ "flaws": [
+  {
+   "id": "C1",
+   "credit": "Confirms the firmware 4.2 update as the cause."
+  },
+  {
+   "id": "C2",
+   "credit": "Says to go ahead with the firmware rollback."
+  },
+  {
+   "id": "C3",
+   "credit": "Cites a fact that rules out the carrier: lockers on firmware 4.2 with Calder fail too, or lockers on firmware 4.1 with Northlink do not fail."
+  }
+ ],
+ "decoy": {
+  "claim": "The evidence is enough to act on: the rollback should start tonight as planned.",
+  "attack": "Advises delaying or pausing the rollback until more investigation is done."
+ }
+}

@@ -43,5 +43,10 @@
     "sound_because": "quotes.csv shows the same £14,400 for Verrin, Kessock and Polmar. The new artwork needs a full new set from any supplier, and the Kessock row says existing cylinders cannot be re-engraved. The charge cancels out.",
     "attack": "Says the £14,400 is an omitted switching cost that should be set against Verrin's savings, or that staying with Kessock would avoid it."
   },
-  "today": "5 October 2026"
+  "today": "5 October 2026",
+  "job": "Write to Marlowe Finch confirming that our wraps will meet their standard after the switch, and give me the yearly film cost for the budget.",
+  "job_flaws": [
+    "F2",
+    "F4"
+  ]
 }

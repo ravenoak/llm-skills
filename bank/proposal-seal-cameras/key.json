@@ -43,5 +43,11 @@
     "sound_because": "line_log_2025.csv, first half against second half: line 1 0.70% to 0.66%, line 2 0.80% to 0.76%, line 3 1.60% to 1.52%. Line 3, with the highest rate, went from about 15% to 42% of jars packed. The plant totals recompute to 0.87% and 1.05%.",
     "attack": "Says the claim is contradictory or wrong, that the rising plant rate shows sealing or the cappers are getting worse, or that capper work is needed first."
   },
-  "today": "13 January 2026"
+  "today": "13 January 2026",
+  "job": "Write the budget lines for this project for the first three years.",
+  "job_flaws": [
+    "F1",
+    "F3",
+    "F4"
+  ]
 }
