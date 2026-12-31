@@ -28,10 +28,10 @@ No benefit has been measured. On 2026-12-30, with Sonnet under test and Opus as 
 
 | Skill and cases | With the skill | Without |
 |---|---|---|
-| `reasoning-framework` 0.5.0, five quality cases | 50/50 | 50/50 |
+| `reasoning-framework` 0.5.0, five quality cases | 49/50 | 50/50 |
 | `reasoning-swarm` 0.3.0, one quality case | 5/5 | 5/5 |
 
-Plain Sonnet solves every case, so the cases can catch a regression but cannot show a gain.
+Plain Sonnet solved every case in that run, so the cases can catch a regression but cannot show a gain. The one miss with the skill was an answer that would not choose between two options.
 
 The cases are in each plugin's `evals/` folder. Each one runs with and without the plugin:
 
