@@ -132,3 +132,53 @@ One answer scored 100% and held a ready-to-send fault report that listed three s
 - **The swarm never ran.**
 
 By the rule, neither version has clearly fewer defects than no skill, so the recommendation is to retire the framework or keep only what costs nothing. No other row applies. Cost: $6.23 runs, $1.31 mention grading, $15.43 audits.
+
+### The text that shipped
+
+The owner chose to ship the shorter framework without the fresh-agent step, leave the swarm as it was and keep the old description. That exact text had not been run, so it was run alone, after the other arms, with the same tasks and counts.
+
+| | `none` | `old` | shipped |
+|---|---|---|---|
+| Planted points mentioned | 95.8% | 99.2% | 96.2% |
+| Defects | 7 | 9 | 14 |
+| of which material | 2 | 5 | 1 |
+| Cuttable words, auditor's estimate | 9% | 11% | 12% |
+| Words | 526 | 571 | 621 |
+| Cost a run | $0.152 | $0.183 | $0.181 |
+
+`none` had fewer defects than the shipped text by half and by 7, but on only 2 of the 4 tasks, so the harm line is not crossed. The rule needs 3. The audit prompt gained one sentence about files a run writes between the two batches. The regression cases passed: the right outcome in 50 of 50 runs, and the skill loaded in 55 of 55.
+
+A review then added these limits.
+
+- **A loss the average hides.** On `proto-delivery`, the shipped text mentioned 85% of points, against 90% for `none` and 96.7% for `old`. All three shipped runs missed the delivery gap (D14) and the partner drop days (P6). `old` missed neither.
+- **The harm line is close.** `none` had fewer defects on the two lockers tasks only, and those share most files. The other two tasks tie, so one more shipped defect on either would cross the line. The shipped text was not an arm when the rule was fixed.
+- **Seconds are not comparable.** The shipped text ran four at a time beside the regression cases; the others ran three at a time.
+- **The text changed after these runs.** Two routing sentences were restored to the body. The regression cases were rerun on it: 49 of 50, and loaded 55 of 55. The miss gave a conditional rule on `real-tradeoff` instead of choosing. The four-task run was not repeated.
+
+### Rerun of `none` and the final text (rule fixed 2026-12-30, before the runs)
+
+The owner asked for it, because the shipped text came one task short of the harm line. Both arms run together, at the same concurrency, and are audited together with the same prompt. The text is the final one, with the two routing sentences. Same four tasks, 3 runs each: 24 answers.
+
+The harm test is the same as before: `none` has half as many defects or fewer, at least 4 fewer, and fewer on at least 3 of 4 tasks.
+
+| Result | What follows |
+|---|---|
+| The harm test passes on this batch | Do not merge. Recommend retiring the framework |
+| It fails on this batch, but passes on both batches added together (24 answers an arm) | Do not merge |
+| It fails on both | The gap did not hold. Merging is supported as "no harm seen", which is not proof of benefit |
+
+The pooled count mixes two texts that differ by two routing sentences, and two audit prompts that differ by one sentence. The delivery points D14 and P6 are reported as well.
+
+#### Rerun result: the gap did not hold
+
+| | `none` | final text | Both batches, `none` | Both batches, final |
+|---|---|---|---|---|
+| Answers | 12 | 12 | 24 | 24 |
+| Planted points mentioned | 97.9% | 97.9% | | |
+| Defects | 5 | 5 | 12 | 19 |
+| of which material | 0 | 3 | 2 | 4 |
+| Cost a run | $0.153 | $0.177 | | |
+
+The harm test fails on this batch and on both together, so merging is supported as "no harm seen". On `proto-delivery` both arms mentioned 91.7% of points; the earlier loss did not repeat. Pooled, the final text still has more defects, all of the excess on the two lockers tasks.
+
+The same text scored 14 defects in one batch and 5 in the next. With 12 answers an arm this measure cannot resolve a difference of that size. Cost: $3.96 runs, $1.12 mention grading, $8.61 audits.
