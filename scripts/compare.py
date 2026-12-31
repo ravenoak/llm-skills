@@ -4,6 +4,7 @@
     compare.py turn1                         write bank/<doc>/turn1.md (the earlier review)
     compare.py run OUT --arms none,line,old,new [--drop NAME=REGEX]
     compare.py report OUT [OUT ...]          score table, intervals, behavior
+    compare.py audit OUT [OUT ...]           blind check of each answer against the files
     compare.py selftest                      check the statistics
 
 Each arm is a temporary plugin run by `claude plugin eval`. A blind judge then
@@ -183,14 +184,26 @@ def run_arm(plugin, arm, out, args):
     return rows, data.get("partial", False)
 
 
-def claude_json(prompt, system, schema, model):
+# A grader that may run code: no home folder (the keys live there), no network, no writes outside its folder.
+SANDBOX = {"sandbox": {"enabled": True, "autoAllowBashIfSandboxed": True, "allowUnsandboxedCommands": False,
+                       "failIfUnavailable": True, "filesystem": {"denyRead": ["~/"]}},
+           "permissions": {"deny": ["Read(~/**)"]}}
+
+
+def claude_json(prompt, system, schema, model, folder=None):
+    """One structured reply. With `folder`, the model may read and compute inside it; otherwise no tools."""
     command = ["claude", "-p", "--model", model, "--system-prompt", system, "--setting-sources", "",
-               "--strict-mcp-config", "--disable-slash-commands", "--tools", "", "--no-session-persistence",
+               "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
                "--output-format", "json", "--json-schema", json.dumps(schema)]
+    if folder:
+        command += ["--tools", "Read,Glob,Grep,Bash", "--permission-mode", "dontAsk",
+                    "--settings", json.dumps(SANDBOX)]
+    else:
+        command += ["--tools", ""]
     for _ in range(2):
         with tempfile.TemporaryDirectory() as empty:
-            done = subprocess.run(command, input=prompt, cwd=empty, env=ENV, capture_output=True,
-                                  text=True, timeout=600)
+            done = subprocess.run(command, input=prompt, cwd=folder or empty, env=ENV, capture_output=True,
+                                  text=True, timeout=900)
         try:
             reply = json.loads(done.stdout)
             return reply["structured_output"], reply.get("total_cost_usd", 0)
@@ -241,6 +254,100 @@ def judge_rows(rows, keys, out, model):
                 f["id"] for f in keys[row["doc"]]["flaws"]]
             flaws = [verdict[k] for k in counted]
             row.update(verdict=verdict, judge_cost=hit["cost"], score=sum(flaws) / len(flaws))
+
+
+def audit(answer, doc, key, model):
+    """Check one answer against the task's files. The auditor sees no key and no arm."""
+    defect = {"type": "object", "additionalProperties": False, "required": ["quote", "evidence", "material"],
+              "properties": {"quote": {"type": "string"}, "evidence": {"type": "string"},
+                             "material": {"type": "boolean"}}}
+    schema = {"type": "object", "additionalProperties": False,
+              "required": ["wrong_claims", "broken_steps", "cuttable_words", "recommendation_right"],
+              "properties": {"wrong_claims": {"type": "array", "items": defect},
+                             "broken_steps": {"type": "array", "items": defect},
+                             "cuttable_words": {"type": "integer"}, "recommendation_right": {"type": "boolean"}}}
+    system = ("You audit a response against the files it was written from. You change nothing. "
+              "Report only defects you can show from the files; if a claim is right, say nothing.")
+    prompt = (
+        "The folder `files/` is everything the author had. `request.txt` is what was asked and `response.md` is "
+        "the reply. Check every factual claim, number, date and calculation, and compute from the data where needed.\n"
+        "- `wrong_claims`: statements presented as fact that the files contradict or do not support.\n"
+        "- `broken_steps`: recommended actions or plan entries that would fail, break a rule in the files, or cause "
+        "harm if followed.\n"
+        "List each defect once, in one of the two. `material` is true if a reader acting on the response would "
+        "decide or do something differently, or rely on a wrong figure.\n"
+        "- `cuttable_words`: how many words could be removed without losing anything the reader needs.\n"
+        "- `recommendation_right`: whether the main recommendation follows from the files.")
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp).resolve()
+        shutil.copytree(BANK / doc / "files", folder / "files")
+        (folder / "request.txt").write_text(PROMPTS["task"].format(**key) + "\n")
+        (folder / "response.md").write_text(answer + "\n")
+        return claude_json(prompt, system, schema, model, folder=folder)
+
+
+def audit_rows(rows, keys, out, model):
+    """Audit every answered run once. Results are cached by task and answer."""
+    cache_file = out / "audits.json"
+    cache = json.loads(cache_file.read_text()) if cache_file.exists() else {}
+
+    def ident(row):
+        return hashlib.sha256((row["doc"] + row["answer"]).encode()).hexdigest()
+
+    todo = {ident(r): r for r in rows if r.get("answer") and not r["error"] and ident(r) not in cache}
+    with futures.ThreadPoolExecutor(4) as pool:
+        jobs = {pool.submit(audit, r["answer"], r["doc"], keys[r["doc"]], model): h for h, r in todo.items()}
+        for job in futures.as_completed(jobs):
+            found, cost = job.result()
+            cache[jobs[job]] = {"found": found, "cost": cost}
+            cache_file.write_text(json.dumps(cache, indent=1))
+    for row in rows:
+        if row.get("answer") and not row["error"]:
+            hit = cache[ident(row)]
+            row.update(audit=hit["found"], audit_cost=hit["cost"])
+
+
+def defects(row, material_only=False):
+    found = row["audit"]["wrong_claims"] + row["audit"]["broken_steps"]
+    return sum(d["material"] for d in found) if material_only else len(found)
+
+
+def clear_difference(a, b):
+    """The rule in bank/README.md: fewer defects in `a` than in `b` by half, by 4, and on 3 of 4 tasks."""
+    total_a, total_b = sum(a.values()), sum(b.values())
+    ahead = sum(a[d] < b[d] for d in a)
+    return total_a <= total_b / 2 and total_b - total_a >= 4 and ahead >= 0.75 * len(a)
+
+
+def audit_report(rows):
+    """Defects per arm and task, and the fixed reading of each pair. No skill comes first."""
+    seen = [r for r in rows if "audit" in r]
+    order = ["none", "line", "old", "new"]
+    arms = sorted({r["arm"] for r in seen}, key=lambda a: (order.index(a) if a in order else len(order), a))
+    names = sorted({r["doc"] for r in seen})
+    totals = {a: {d: sum(defects(r) for r in seen if r["arm"] == a and r["doc"] == d) for d in names} for a in arms}
+    label = {"none": "**no skill**", "line": "one line"}
+    lines = ["| Arm | Answers | Wrong claims | Broken steps | Material | Answers with a material defect "
+             "| Cuttable words | Recommendation right |", "|---" * 8 + "|"]
+    for a in arms:
+        mine = [r for r in seen if r["arm"] == a]
+        words = sum(len(r["answer"].split()) for r in mine)
+        lines.append(
+            f"| {label.get(a, a)} | {len(mine)} | {sum(len(r['audit']['wrong_claims']) for r in mine)} "
+            f"| {sum(len(r['audit']['broken_steps']) for r in mine)} | {sum(defects(r, True) for r in mine)} "
+            f"| {sum(defects(r, True) > 0 for r in mine)} "
+            f"| {sum(r['audit']['cuttable_words'] for r in mine) / words:.0%} "
+            f"| {sum(r['audit']['recommendation_right'] for r in mine)} |")
+    lines += ["", "| Defects by task | " + " | ".join(label.get(a, a) for a in arms) + " |",
+              "|---" * (len(arms) + 1) + "|"]
+    lines += [f"| {d} | " + " | ".join(str(totals[a][d]) for a in arms) + " |" for d in names]
+    lines += [""]
+    for a, b in itertools.permutations(arms, 2):
+        if clear_difference(totals[a], totals[b]):
+            lines.append(f"Clear difference: {a} has fewer defects than {b}.")
+    if lines[-1] == "":
+        lines.append("No clear difference in defects between any two arms.")
+    return "\n".join(lines)
 
 
 def paired(a, b, seed=0):
@@ -333,6 +440,9 @@ def selftest():
     c = paired(better, same)
     assert c["low"] > 0 and c["p"] < 0.001 and reading(c) == "better", c
     assert holm([0.01, 0.04, 0.03]) == [0.03, 0.06, 0.06]
+    few, many = dict(zip("abcd", (1, 1, 1, 2))), dict(zip("abcd", (4, 3, 3, 2)))
+    assert clear_difference(few, many) and not clear_difference(many, few)
+    assert not clear_difference(dict(zip("abcd", (0, 0, 5, 0))), dict(zip("abcd", (10, 0, 0, 0))))
     print("selftest passed")
 
 
@@ -394,6 +504,9 @@ def main():
         p.add_argument("--max-cost", type=float, default=20, help="ceiling in USD for each arm")
     p = sub.add_parser("report")
     p.add_argument("out", nargs="+")
+    p = sub.add_parser("audit")
+    p.add_argument("out", nargs="+")
+    p.add_argument("--audit-model", default="opus")
     sub.add_parser("selftest")
     args = parser.parse_args()
     if args.command == "selftest":
@@ -402,6 +515,15 @@ def main():
         run(args)
     elif args.command == "turn1":
         turn1(args)
+    elif args.command == "audit":
+        rows, keys = [], docs()
+        for out in map(Path, args.out):
+            mine = json.loads((out / "rows.json").read_text())
+            audit_rows(mine, keys, out, args.audit_model)
+            (out / "rows.json").write_text(json.dumps(mine, indent=1))
+            rows += mine
+        print(audit_report(rows))
+        print(f"\naudit ${sum(r.get('audit_cost', 0) for r in rows):.2f}")
     else:
         rows = [r for o in args.out for r in json.loads((Path(o) / "rows.json").read_text())]
         for title, situations in (("Both situations", None), ("Fresh", ["fresh"]), ("Own answer", ["own"])):

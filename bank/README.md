@@ -82,3 +82,32 @@ The score is the share of planted points an answer mentions. It does not check a
 | Words the auditor would cut | 16% | 16% |
 
 One answer scored 100% and held a ready-to-send fault report that listed three successful opens as failures (checked against the log). The other audit findings were not re-checked. So the ceiling applies to finding planted problems, not to the accuracy, usability or length of the answer.
+
+## Prototype comparison (preregistered 2026-12-30, before any skill run on these tasks)
+
+**Arms.** `none`; `old`, the skill text on `main` at `06c9710` (framework 0.4.0, swarm 0.2.0); `new`, `feat/shorter-framework` at `db9d2f8` (0.5.0, 0.3.0). Both skill arms are told to use `reasoning-framework`.
+
+**Runs.** The four `proto-*` tasks, `--situations task`, 3 runs each: 36 answers, all new.
+
+**Measures.** A second Opus pass reads each answer beside the task's files, with no key and no arm name, sandboxed away from the home folder.
+
+- Primary: defects, meaning wrong claims plus recommended steps that would fail or cause harm.
+- Secondary: material defects, and words that could be cut.
+- Guards: planted points mentioned, and whether the main recommendation is right.
+- Behavior: cost, time, words, agents started, skills loaded.
+
+**Rule.** One arm has clearly fewer defects than another when its total is half or less, at least 4 lower, and lower on at least 3 of the 4 tasks. Four tasks cannot reach p < 0.05 (the smallest exact value is 0.125), so this is a threshold for acting, not a proof.
+
+| Result | What follows |
+|---|---|
+| `new` clearly fewer than `old` and `none` | Merge the new framework text |
+| Either version clearly more than `none` | That version does harm. Do not ship it |
+| No clear difference between `new` and `old`, and `new` costs 25% more or more | Drop the fresh-agent step before merging |
+| Neither version clearly fewer than `none` | Recommend retiring the framework, or keeping only what costs nothing. The owner decides |
+| `new` mentions 5 points fewer, or gets fewer recommendations right | Do not merge until explained |
+
+**Audit noise.** Eight answers, picked by the lowest hash of their text, are audited a second time, and the two counts are reported.
+
+**Not covered.** The swarm, unless the framework starts it; long sessions; other models. Answer style may hint at the arm to the auditor. The two lockers tasks share most files.
+
+**Controls.** On a known answer the auditor found the three false sample failures. From inside its sandbox a script could not open a key.
