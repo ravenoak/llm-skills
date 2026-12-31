@@ -111,3 +111,24 @@ One answer scored 100% and held a ready-to-send fault report that listed three s
 **Not covered.** The swarm, unless the framework starts it; long sessions; other models. Answer style may hint at the arm to the auditor. The two lockers tasks share most files.
 
 **Controls.** On a known answer the auditor found the three false sample failures. From inside its sandbox a script could not open a key.
+
+### Result (2026-12-30): no clear difference
+
+12 answers per arm. All 36 had the right main recommendation.
+
+| | `none` | `old` | `new` |
+|---|---|---|---|
+| Planted points mentioned | 95.8% | 99.2% | 98.8% |
+| Defects (wrong claims + broken steps) | 7 | 9 | 11 |
+| of which material | 2 | 5 | 2 |
+| Cuttable words, auditor's estimate | 9% | 11% | 12% |
+| Words | 526 | 571 | 632 |
+| Cost a run | $0.152 | $0.183 | $0.185 |
+| Seconds | 41 | 49 | 53 |
+
+- **One `new` defect is false**, so its counts are 10 and 1. The auditor called a saved file nonexistent. The run did write it, and the auditor is not given files a run writes. The prompt now says so. The other defects were not re-checked. No other run wrote that way, and no task asked for a file.
+- **Audit noise:** the eight re-audited answers had 4 defects the first time and 2 the second. Six of eight had the same count. That is about as large as the gaps between arms.
+- **The fresh-agent step never ran.** No skill run started an agent. All four tasks judge someone else's document, and the step is for conclusions Claude reached itself. These runs say nothing about it.
+- **The swarm never ran.**
+
+By the rule, neither version has clearly fewer defects than no skill, so the recommendation is to retire the framework or keep only what costs nothing. No other row applies. Cost: $6.23 runs, $1.31 mention grading, $15.43 audits.

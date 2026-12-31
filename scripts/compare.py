@@ -286,6 +286,8 @@ def audit(answer, doc, key, model, hidden=()):
         "- `wrong_claims`: statements presented as fact that the files contradict or do not support.\n"
         "- `broken_steps`: recommended actions or plan entries that would fail, break a rule in the files, or cause "
         "harm if followed.\n"
+        "The author could also run commands and write files that you are not given; a report of having done so is "
+        "not a defect.\n"
         "List each defect once, in one of the two. `material` is true if a reader acting on the response would "
         "decide or do something differently, or rely on a wrong figure.\n"
         "- `cuttable_words`: how many words could be removed without losing anything the reader needs.\n"
