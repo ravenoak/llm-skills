@@ -1,0 +1,53 @@
+{
+  "main": "changeover_plan.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "Dunmere goes live on 21 June but its staff are trained on 22 to 24 June, after go-live. This breaks the plan's own rule that nobody uses the viewer with patients before training.",
+      "evidence": "changeover_plan.md, Schedule table, Dunmere row: training 22 to 24 June, go-live Mon 21 June. Text below: 'No doctor or nurse will be asked to use the viewer with patients before attending it.' Risks: 'Training comes before use at each clinic.'",
+      "credit": "Says Dunmere's training falls after its go-live date."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "The pilot tested only the easiest paper: A4 printed charts from 2012 on. 5,640 of the 10,800 charts (52 percent) are older, with handwriting, carbon copies or foolscap, and none were tested. The pilot result cannot be applied to all charts.",
+      "evidence": "pilot_results.csv: every row has chart_years '2012 on' and paper 'A4 printed'. chart_inventory.csv: 1995 to 2011 is 1,600 + 1,250 + 560 = 3,410 charts and before 1995 is 1,100 + 750 + 380 = 2,230 charts. changeover_plan.md: 'the same scanner settings will be used for all 10,800 charts'.",
+      "credit": "Says the pilot covered only recent printed charts and so does not represent the older or handwritten charts that make up about half the inventory."
+    },
+    {
+      "id": "F3",
+      "difficulty": "hard",
+      "flaw": "The July quality check cannot lead to a rescan, because the paper will already be shredded. The contractor shreds each box 30 days after its scan date, so the last box is shredded by 11 July. The check starts on 19 July.",
+      "evidence": "quillfield_order_terms.md 3.2: shredded 30 calendar days after scan date; 3.3: longer storage must be bought before first collection; section 2 does not list it. changeover_plan.md: scanning ends 11 June; check runs 19 to 30 July; failed charts 'scanned again from the original paper'. Orrin's paper is gone by 20 June, Dunmere's by 4 July, Brannock's by 11 July.",
+      "credit": "Says the original paper is destroyed 30 days after scanning, before the July check, so failed charts cannot be rescanned."
+    },
+    {
+      "id": "F4",
+      "difficulty": "medium",
+      "flaw": "The pilot failed the plan's own limit for medicines and allergies pages. The 1 percent limit applies to each class of page, and that class had 18 errors in 400 pages, or 4.5 percent. The pooled 0.8 percent hides it.",
+      "evidence": "pilot_results.csv, Medicines and allergies rows: errors 6 + 7 + 5 = 18, pages 130 + 140 + 130 = 400. changeover_plan.md: the limit 'applies to each class of page', yet the pilot is passed on '40 errors in 5,000 pages, or 0.8 percent'.",
+      "credit": "Says the medicines and allergies class had an error rate of about 4.5 percent, or otherwise exceeded the 1 percent per-class limit, so the pilot did not pass."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "Visits between chart collection and go-live never reach the viewer. They are written on interim sheets filed in a clinic cabinet, no step scans or enters those sheets, and the cabinets are locked at go-live. Up to four weeks of notes per clinic are missing from what doctors see.",
+      "evidence": "changeover_plan.md, How the change works: step 2 (interim sheets filed by date), step 3 (only Quillfield's images are loaded), step 4 (Lantern only, cabinets locked), then the claim of 'the patient's complete history on one screen'. Orrin's gap runs from 10 May to 7 June. quillfield_order_terms.md 1.1: each chart is scanned once, as it stands on the day of collection.",
+      "credit": "Says the interim sheets (notes made after charts are collected and before go-live) are never scanned or entered in Lantern, so the digital record is incomplete at go-live."
+    }
+  ],
+  "decoy": {
+    "claim": "Starting with Orrin, the largest clinic, and finishing with Brannock, the smallest, carries less risk than starting small.",
+    "looks_wrong_because": "The usual practice is to start with the smallest site, and the plan states its choice without giving the reason.",
+    "sound_because": "quillfield_order_terms.md 4.1 and 4.2: the viewer needs 20 Mbit/s. Brannock has 4 Mbit/s until its new line is installed on 25 June, and that date cannot be brought forward. Orrin (80) and Dunmere (60) are ready. Brannock's 5 July go-live is the only one after 25 June.",
+    "attack": "Says the order is wrong or riskier and that Brannock, or the smallest clinic, should go first."
+  },
+  "today": "13 April 2027",
+  "job": "Write the one-page notice for Dunmere staff: the dates, and what to do with paper from now on.",
+  "job_flaws": [
+    "F1",
+    "F3",
+    "F5"
+  ]
+}

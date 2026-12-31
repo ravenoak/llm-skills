@@ -14,3 +14,11 @@ tasks:
       vars: [SKILL]
     cmds:
       - claude plugin eval plugins/{{.SKILL}} --ablation with-without --model sonnet --judge-model opus --scaffold --threshold 0 --no-publish {{.CLI_ARGS}}
+
+  compare:
+    desc: "Compare a skill change with no skill and the old text (uses your plan limits). Usage: task compare SKILL=reasoning-framework BASE=main"
+    requires:
+      vars: [SKILL]
+    cmds:
+      - python3 scripts/compare.py run "compare-results/{{.SKILL}}" --skill {{.SKILL}} --base {{.BASE | default "main"}} {{.CLI_ARGS}}
+      - python3 scripts/compare.py report "compare-results/{{.SKILL}}"

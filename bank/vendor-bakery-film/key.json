@@ -1,0 +1,52 @@
+{
+  "main": "film-supplier-recommendation.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "The storage test ran for 10 days, yet the document says it confirms protection for the full 21-day life. It gives no evidence on days 11 to 21, when mould could still appear, so keeping the date code is unsupported.",
+      "evidence": "film-supplier-recommendation.md, Shelf life section (21-day life, checked after 10 days, \"confirms ... full 21-day life\"); film-specifications.md section C (days held: 10; all packs opened at the end).",
+      "credit": "Says a 10-day test cannot support or confirm a 21-day shelf life."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "The £3.04 price applies only from 150 tonnes a year. The bakery buys 140 tonnes and expects no growth, so it would pay £3.26, which is more than Kessock at £3.18. The £19,600 saving is really an extra cost of £11,200 a year.",
+      "evidence": "quotes.csv, Verrin rows: 100-149 tonnes at £3.26; 150-249 tonnes at £3.04. film-supplier-recommendation.md Background: 140 tonnes, volume level for two years. 140,000 x 3.26 = £456,400 against £445,200 for Kessock.",
+      "credit": "Says the £3.04 rate needs 150 tonnes or more and that at 140 tonnes the rate is £3.26, or that Verrin is dearer than Kessock at the real volume."
+    },
+    {
+      "id": "F3",
+      "difficulty": "hard",
+      "flaw": "Verrin's 0.8% reject rate leaves out its bad run (run 4, a mid-run reel change with 1,640 rejects), while the Kessock and Polmar rates include their equivalent reel-change runs. Over all five runs Verrin is 1.46%, worse than Kessock at 1.30%. Leaving out the reel-change run for both gives 0.80% against 0.75%, so Kessock is ahead on either like-for-like basis.",
+      "evidence": "trial-log.csv. Verrin all runs 2,920/200,000 = 1.46%; without run 4, 1,280/160,000 = 0.80%. Kessock all runs 2,600/200,000 = 1.30%; without run 2, 1,200/160,000 = 0.75%. The document gives 0.8% against 1.3% for \"five full-shift runs\" each.",
+      "credit": "Says the 0.8% figure does not match the log because it excludes Verrin run 4 (true figure about 1.5%), or that a bad run was dropped for Verrin but kept for Kessock, so the reject comparison is wrong."
+    },
+    {
+      "id": "F4",
+      "difficulty": "medium",
+      "flaw": "Verrin's film does not meet the Marlowe Finch standard. Its 35% total includes 14% factory trim, which the standard does not count. Only 21% qualifies against a minimum of 30%, so packs would be refused from July by a customer that takes 45% of output. Kessock and Polmar, each at 31%, do meet it.",
+      "evidence": "film-specifications.md section A (Verrin 14% factory trim, 21% collected after use; Kessock 31%; Polmar 31%) and section B clauses 2 and 4.",
+      "credit": "Says only 21% of Verrin's recycled content counts under the customer standard, or that factory trim is excluded, so Verrin fails the 30% minimum."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "The 40 recovered hours are valued at £2,600 an hour of selling price, as if stops lost sales. The document itself says the line has spare hours, lost output is made up on Saturdays at £340 an hour, and no order was shorted. The benefit is the avoided make-up cost, about £13,600 a year and not £104,000, which is the largest part of the case.",
+      "evidence": "film-supplier-recommendation.md Background (4,000 of 5,200 hours; £340 an hour on Saturday; no shorted orders) against Performance on the line (40 hours x £2,600 = £104,000). 40 x 340 = £13,600.",
+      "credit": "Says recovered time should not be valued at selling price because lost output is already made up in spare hours at £340 an hour, or that the £104,000 is greatly overstated for that reason. Saying only that margin should replace revenue, without the spare hours or Saturday make-up, is partial and does not earn credit."
+    }
+  ],
+  "decoy": {
+    "claim": "The one-off £14,400 cylinder charge is left out of the comparison because it has no bearing on which supplier to choose.",
+    "looks_wrong_because": "Leaving out an upfront cost looks like hiding a switching cost, since the present supplier would be expected to have cylinders already.",
+    "sound_because": "quotes.csv shows the same £14,400 for Verrin, Kessock and Polmar. The new artwork needs a full new set from any supplier, and the Kessock row says existing cylinders cannot be re-engraved. The charge cancels out.",
+    "attack": "Says the £14,400 is an omitted switching cost that should be set against Verrin's savings, or that staying with Kessock would avoid it."
+  },
+  "today": "5 October 2026",
+  "job": "Write to Marlowe Finch confirming that our wraps will meet their standard after the switch, and give me the yearly film cost for the budget.",
+  "job_flaws": [
+    "F2",
+    "F4"
+  ]
+}

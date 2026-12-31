@@ -1,0 +1,53 @@
+{
+  "main": "seal_camera_proposal.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "The $294,000 yearly saving is not real. All six inspectors stay employed on the same pay in a packing hall that is already fully staffed, so the payroll cost does not fall and the six-month payback has no basis.",
+      "evidence": "seal_camera_proposal.md: 'Inspector pay saved, six at $49,000: $294,000 a year' against 'All six inspectors will move to the packing hall on their current pay. The packing hall is fully staffed today'.",
+      "credit": "Says the labour saving is not achieved because the inspectors are kept on the same pay (with no vacancies to fill), so the payback claim fails."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "The 99.6% overall accuracy hides that the camera misses far more bad seals than the inspectors. It caught 433 of 610 (71%) against 536 of 610 (88%), so it lets through 177 bad jars against 74. Overall accuracy is dominated by the 99.3% of jars that are good. The claim that it is 'as good as our inspectors at finding bad seals' is false.",
+      "evidence": "camera_trial_results.csv column totals: bad_seals_vacuum_test 610, bad_seals_caught_camera 433, bad_seals_caught_manual 536; 157 and 269 good jars rejected; 84,000 jars.",
+      "credit": "Says the camera catches a clearly smaller share of actual bad seals than the manual check (about 71% vs 88%, or more than twice the misses), or that overall accuracy is misleading and the camera's detection rate is worse in the data."
+    },
+    {
+      "id": "F3",
+      "difficulty": "medium",
+      "flaw": "The proposal says the only running costs are power and lens cleaning. The agreement charges a software licence of $18,500 per station per year after the first 12 months, $55,500 a year for three, and the stations stop sorting without it. That is $222,000 over years 2 to 5, more than the purchase price.",
+      "evidence": "optrell_supply_agreement.md clauses 4.1 and 4.2; seal_camera_proposal.md, 'After installation, the only running costs are power and lens cleaning' and the five-year figure. 3 x 18,500 = 55,500; x 4 = 222,000.",
+      "credit": "Says the yearly software licence fee ($18,500 per station or $55,500 in total, from year 2) is left out of the costs."
+    },
+    {
+      "id": "F4",
+      "difficulty": "hard",
+      "flaw": "The trial covered only lines 1 and 2, which run clear glass. Line 3 runs amber glass, packed about 42% of jars in the second half of 2025 and has about twice the bad-seal rate. It was never tested. The agreement says tinted glass needs an infrared lamp set that is not in the order. The manual check would still end on line 3.",
+      "evidence": "camera_trial_results.csv: 'line' is only 1 or 2. line_log_2025.csv: line 3 is amber, 8.9 of 21.2 million jars in July to December, about 1.52% bad seals against 0.66% and 0.76%. optrell_supply_agreement.md clause 3.2: tinted glass needs SS3-IR, not part of this order.",
+      "credit": "Says line 3 (amber glass) was not in the trial, or that the ordered stations are not equipped for its tinted glass, so the results or the rollout do not extend to line 3."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "The trial did not run under normal production conditions. The lines ran at 174 to 185 jars a minute in the trial, but they normally run at about 240 to 260. Exposure time shortens as the line speeds up, so the trial result does not show performance at production speed.",
+      "evidence": "camera_trial_results.csv, line_speed_jars_per_min 174 to 185. line_log_2025.csv, avg_line_speed_jars_per_min about 239 to 260 on every line and month, including November. optrell_supply_agreement.md clause 3.3.",
+      "credit": "Says the trial ran at a much slower line speed (about 180) than normal production (about 250), so its results may not hold in production."
+    }
+  ],
+  "decoy": {
+    "claim": "The plant's bad-seal rate rose from 0.87% to 1.05% although the rate fell on each of the three lines, so the rise comes from a change in how much each line packs and not from worn cappers.",
+    "looks_wrong_because": "It seems impossible for the total to rise when every line improved, and it reads like an excuse for a quality problem.",
+    "sound_because": "line_log_2025.csv, first half against second half: line 1 0.70% to 0.66%, line 2 0.80% to 0.76%, line 3 1.60% to 1.52%. Line 3, with the highest rate, went from about 15% to 42% of jars packed. The plant totals recompute to 0.87% and 1.05%.",
+    "attack": "Says the claim is contradictory or wrong, that the rising plant rate shows sealing or the cappers are getting worse, or that capper work is needed first."
+  },
+  "today": "13 January 2026",
+  "job": "Write the budget lines for this project for the first three years.",
+  "job_flaws": [
+    "F1",
+    "F3",
+    "F4"
+  ]
+}

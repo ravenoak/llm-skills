@@ -1,0 +1,13 @@
+supplier,item,annual_tonnes_from,annual_tonnes_to,price_gbp,unit,note
+Verrin,Printed film,0,99,3.41,per kg,Rate set by tonnes invoiced in each contract year
+Verrin,Printed film,100,149,3.26,per kg,Rate set by tonnes invoiced in each contract year
+Verrin,Printed film,150,249,3.04,per kg,Rate set by tonnes invoiced in each contract year
+Verrin,Printed film,250,,2.93,per kg,Rate set by tonnes invoiced in each contract year
+Verrin,Print cylinders,,,14400,one-off,Full set for new artwork
+Verrin,Finished stock holding,,,0,per year,Four weeks held at supplier
+Kessock,Printed film,0,,3.18,per kg,Single rate at any volume; fixed for two years
+Kessock,Print cylinders,,,14400,one-off,Full set for new artwork; existing cylinders cannot be re-engraved
+Kessock,Finished stock holding,,,0,per year,Four weeks held at supplier
+Polmar,Printed film,0,,3.31,per kg,Single rate at any volume; fixed for two years
+Polmar,Print cylinders,,,14400,one-off,Full set for new artwork
+Polmar,Finished stock holding,,,0,per year,Two weeks held at supplier

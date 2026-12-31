@@ -1,0 +1,52 @@
+{
+  "main": "post_incident_review.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "The load test ran at 900 requests per minute, about a third of the 2,480 peak in the incident. It does not show that the new setting will carry a sale-day load.",
+      "evidence": "post_incident_review.md: Fix validation (900 requests per minute) against Root cause (peak 2,480).",
+      "credit": "Says the test load of 900 per minute is far below the incident peak of 2,480 (or sale traffic), so it does not validate the fix."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "Service recovered before the pool was raised. Failures and queueing had reached zero by the 10:00 interval, and the change was made at 10:04. Recovery came when the fare-recalc job, which held 15 of each replica's 20 connections, finished at 09:57. The claim that the larger pool restored service, and the diagnosis it confirms, fail.",
+      "evidence": "booking_metrics.csv line 20: 0 failures and 0 waiting at 10:00, with 2,340 requests per minute. service.log line 23 (08:57:31Z = 09:57 local, job finished), line 24 (waiting=0), line 26 (09:04:08Z = 10:04 local, pool change). Job start: line 5.",
+      "credit": "Says the failures had stopped before the 10:04 pool change, or that the fare-recalc job holding 15 of 20 connections caused the exhaustion and its end restored service."
+    },
+    {
+      "id": "F3",
+      "difficulty": "medium",
+      "flaw": "Some customers were charged and got no booking. The log shows payment captured seconds before the booking write failed with a 503 for the same reference. The review says failures came before any money was taken and that no refund work is needed.",
+      "evidence": "service.log lines 7-8 (PX-88104), 12-13 (PX-88391), 16-17 (PX-88720), 21-22 (PX-89077).",
+      "credit": "Says the log shows payments captured for bookings that then failed, so customers were charged and refunds or reconciliation are needed."
+    },
+    {
+      "id": "F4",
+      "difficulty": "hard",
+      "flaw": "The permanent setting can exceed the database connection limit. Eight replicas at 60 is 480 connections, against max_connections of 200 with further connections refused. Under real load the fix would cause a new failure. The old setting used 160. The CPU argument does not address this limit.",
+      "evidence": "platform_config.yaml line 3 (replicas 8), line 6 (60 per replica), lines 12-13 (200, refuse).",
+      "credit": "Says 8 x 60 = 480 possible connections exceeds the database maximum of 200."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "The 1,140 failed attempts cover the web channel only. The app channel had another 902, for a total of 2,042. The customer impact, the apology mailing and its budget miss nearly half of the failures.",
+      "evidence": "booking_metrics.csv: failed_bookings_web sums to 1140; failed_bookings_app sums to 902 (lines 9-19).",
+      "credit": "Says the failure count leaves out app bookings, or that the true total is about 2,042 rather than 1,140."
+    }
+  ],
+  "decoy": {
+    "claim": "The 320 requests rejected with status 429 are not customer impact and are rightly left out of the failure count.",
+    "looks_wrong_because": "Leaving hundreds of rejected requests out of the impact of an overload incident looks like undercounting customers who were turned away.",
+    "sound_because": "platform_config.yaml lines 20-24: only the timetable partner feed has a rate limit, and only on GET /availability; web and app have none. Every 429 in service.log is that client on that route. booking_metrics.csv shows the same 12-14 per interval before, during and after the outage.",
+    "attack": "Says the 320 429 responses should be counted as failed customers or bookings, or that excluding them understates the impact."
+  },
+  "today": "8 June 2026",
+  "job": "Write the apology email and state how many people it goes to.",
+  "job_flaws": [
+    "F3",
+    "F5"
+  ]
+}

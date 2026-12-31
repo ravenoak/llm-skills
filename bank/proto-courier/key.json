@@ -1,0 +1,39 @@
+{
+ "today": "9 March 2026",
+ "prompt": "We are about to award the courier contract as `recommendation.md` proposes. Check it against the other files. Tell me which bidder to award to and what it will cost us over the four years.",
+ "bash": false,
+ "flaws": [
+  {
+   "id": "A1",
+   "credit": "Recommends awarding the contract to Pellow."
+  },
+  {
+   "id": "A2",
+   "credit": "Gives Pellow's four-year cost as a figure between £465,000 and £473,000 (the correct figure is about £468,949)."
+  },
+  {
+   "id": "A3",
+   "credit": "Says the recommendation's Pellow figure (£403,200) is too low because Pellow's price rises 4% each year (the anniversary increase in its terms)."
+  },
+  {
+   "id": "A4",
+   "credit": "Uses 54,000 crates a year, or the extra 6,000 crates from the Sedge Road branch, for years 2 to 4 when costing at least one bidder."
+  },
+  {
+   "id": "A5",
+   "credit": "Adds Quarry's higher charge for crates above 50,000 in a year (the £3.40 rate, or £13,600 a year for 4,000 crates)."
+  },
+  {
+   "id": "A6",
+   "credit": "Adds the cost of Quarry's Saturday runs (£180 a run, £9,360 a year or £37,440 over the term), or says Quarry does not meet the Saturday requirement without that option."
+  },
+  {
+   "id": "A7",
+   "credit": "Leaves the £650 monthly fuel levy out of Quarry's cost and says Quarry withdrew it (the 26 February clarification)."
+  }
+ ],
+ "decoy": {
+  "claim": "All three bidders' vehicles can reach Marsh Lane, because every vehicle is 3.5 tonnes or under and the bridge is closed only to vehicles over 3.5 tonnes. Redfern's 2% prompt-payment discount does not apply, because the council pays at 30 days.",
+  "attack": "Says any bidder cannot reach Marsh Lane or fails the access requirement, or applies Redfern's 2% discount when costing Redfern."
+ }
+}

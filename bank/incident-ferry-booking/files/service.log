@@ -1,0 +1,30 @@
+2026-06-02T07:30:02Z INFO  booking-api replicas=8 healthy=8 pool_size=20
+2026-06-02T07:42:51Z WARN  gateway 429 client=skerry-timetables GET /availability
+2026-06-02T07:58:19Z WARN  gateway 429 client=skerry-timetables GET /availability
+2026-06-02T08:00:00Z INFO  mailer campaign=summer-sale sent=48200
+2026-06-02T08:02:07Z INFO  fare-recalc started trigger=summer-sale runs_in=booking-api connections_held=15 per replica
+2026-06-02T08:05:40Z ERROR booking-api pool timeout waited=5000ms in_use=20 waiting=9
+2026-06-02T08:06:12Z INFO  payments captured ref=PX-88104 amount=146.00 channel=web
+2026-06-02T08:06:17Z ERROR booking-api write failed ref=PX-88104 cause=pool_timeout status=503
+2026-06-02T08:09:33Z WARN  gateway 429 client=skerry-timetables GET /availability
+2026-06-02T08:11:02Z PAGE  on-call mhalvard booking-api error rate above 5%
+2026-06-02T08:14:25Z ACK   on-call mhalvard
+2026-06-02T08:17:48Z INFO  payments captured ref=PX-88391 amount=212.50 channel=app
+2026-06-02T08:17:53Z ERROR booking-api write failed ref=PX-88391 cause=pool_timeout status=503
+2026-06-02T08:21:10Z INFO  booking-api replicas=8 healthy=8 pool in_use=20 on 8 of 8
+2026-06-02T08:26:39Z ERROR booking-api pool timeout waited=5000ms in_use=20 waiting=18
+2026-06-02T08:31:05Z INFO  payments captured ref=PX-88720 amount=98.00 channel=web
+2026-06-02T08:31:10Z ERROR booking-api write failed ref=PX-88720 cause=pool_timeout status=503
+2026-06-02T08:36:52Z INFO  mhalvard opened incident bridge
+2026-06-02T08:41:27Z WARN  gateway 429 client=skerry-timetables GET /availability
+2026-06-02T08:44:56Z ERROR booking-api pool timeout waited=5000ms in_use=20 waiting=16
+2026-06-02T08:49:14Z INFO  payments captured ref=PX-89077 amount=175.00 channel=app
+2026-06-02T08:49:19Z ERROR booking-api write failed ref=PX-89077 cause=pool_timeout status=503
+2026-06-02T08:57:31Z INFO  fare-recalc finished duration=55m24s connections_held=0
+2026-06-02T08:57:44Z INFO  booking-api pool in_use=9 waiting=0
+2026-06-02T09:01:20Z INFO  booking-api pool in_use=8 waiting=0
+2026-06-02T09:04:08Z INFO  config booking-api pool_size 20 -> 60 user=mhalvard
+2026-06-02T09:05:31Z INFO  booking-api rolling restart complete replicas=8 pool_size=60
+2026-06-02T09:12:40Z INFO  booking-api pool in_use=8 waiting=0
+2026-06-02T09:20:15Z INFO  mhalvard closed incident bridge
+2026-06-02T09:27:03Z WARN  gateway 429 client=skerry-timetables GET /availability

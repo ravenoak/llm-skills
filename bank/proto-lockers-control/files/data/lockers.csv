@@ -1,0 +1,401 @@
+locker_id,site,firmware,carrier,install_batch
+KL-0001,Gorse Lane,4.2,Calder,2024-A
+KL-0002,Westholme,4.2,Calder,2022-B
+KL-0003,Larkfield,4.2,Northlink,2022-B
+KL-0004,Coldwater,4.1,Calder,2024-A
+KL-0005,Thornley,4.1,Calder,2024-A
+KL-0006,Cinder Hill,4.1,Northlink,2025-A
+KL-0007,Barrow Quay,4.1,Calder,2022-B
+KL-0008,Hazelmere,4.1,Calder,2023-A
+KL-0009,Mallow Green,4.2,Northlink,2023-A
+KL-0010,Tidewell,4.1,Calder,2025-A
+KL-0011,Harrow Bank,4.1,Calder,2024-B
+KL-0012,Whinfield,4.2,Northlink,2022-B
+KL-0013,Barrow Quay,4.1,Calder,2022-B
+KL-0014,Greywell,4.1,Calder,2023-B
+KL-0015,Barrow Quay,4.1,Calder,2022-B
+KL-0016,Cinder Hill,4.1,Northlink,2025-A
+KL-0017,Quarry Bank,4.1,Calder,2023-B
+KL-0018,Elmstead,4.1,Calder,2024-A
+KL-0019,Saltmarsh,4.1,Calder,2024-A
+KL-0020,Brackenhall,4.1,Calder,2024-A
+KL-0021,Ironbridge Yard,4.1,Calder,2024-B
+KL-0022,Brackenhall,4.1,Calder,2024-A
+KL-0023,Barrow Quay,4.1,Calder,2022-B
+KL-0024,Thornley,4.1,Calder,2024-A
+KL-0025,Quarry Bank,4.1,Calder,2023-B
+KL-0026,Elmstead,4.1,Calder,2024-A
+KL-0027,Birchfold,4.2,Northlink,2025-A
+KL-0028,Alder Row,4.1,Calder,2023-B
+KL-0029,Pennywell,4.1,Calder,2022-B
+KL-0030,Tidewell,4.1,Calder,2025-A
+KL-0031,Orchard Halt,4.2,Northlink,2025-A
+KL-0032,Cinder Hill,4.1,Northlink,2025-A
+KL-0033,Millrace,4.2,Northlink,2023-B
+KL-0034,Westholme,4.2,Calder,2022-B
+KL-0035,Greywell,4.1,Calder,2023-B
+KL-0036,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0037,Ironbridge Yard,4.1,Calder,2024-B
+KL-0038,Copperfield,4.1,Northlink,2023-B
+KL-0039,Copperfield,4.1,Northlink,2023-B
+KL-0040,Coldwater,4.1,Calder,2024-A
+KL-0041,Ravensgate,4.1,Calder,2025-A
+KL-0042,Quarry Bank,4.1,Calder,2023-B
+KL-0043,Ironbridge Yard,4.1,Calder,2024-B
+KL-0044,Hollin Park,4.2,Northlink,2024-A
+KL-0045,Juniper Court,4.2,Northlink,2024-B
+KL-0046,Millrace,4.2,Northlink,2023-B
+KL-0047,Saltmarsh,4.1,Calder,2024-A
+KL-0048,Ravensgate,4.1,Calder,2025-A
+KL-0049,Elmstead,4.1,Calder,2024-A
+KL-0050,Greywell,4.1,Calder,2023-B
+KL-0051,Ironbridge Yard,4.1,Calder,2024-B
+KL-0052,Birchfold,4.2,Northlink,2025-A
+KL-0053,Gorse Lane,4.2,Calder,2024-A
+KL-0054,Fenwick Cross,4.1,Calder,2025-A
+KL-0055,Orchard Halt,4.2,Northlink,2025-A
+KL-0056,Stonebeck,4.2,Calder,2022-B
+KL-0057,Harrow Bank,4.1,Calder,2024-B
+KL-0058,Netherby,4.1,Calder,2022-B
+KL-0059,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0060,Elmstead,4.1,Calder,2024-A
+KL-0061,Thornley,4.1,Calder,2024-A
+KL-0062,Elmstead,4.1,Calder,2024-A
+KL-0063,Coldwater,4.1,Calder,2024-A
+KL-0064,Dunmere,4.2,Northlink,2023-A
+KL-0065,Larkfield,4.2,Northlink,2022-B
+KL-0066,Alder Row,4.1,Calder,2023-B
+KL-0067,Pennywell,4.1,Calder,2022-B
+KL-0068,Orchard Halt,4.2,Northlink,2025-A
+KL-0069,Fenwick Cross,4.1,Calder,2025-A
+KL-0070,Hazelmere,4.1,Calder,2023-A
+KL-0071,Larkfield,4.2,Northlink,2022-B
+KL-0072,Mallow Green,4.2,Northlink,2023-A
+KL-0073,Oakham Rise,4.2,Northlink,2022-B
+KL-0074,Kiln Street,4.2,Northlink,2022-B
+KL-0075,Whinfield,4.2,Northlink,2022-B
+KL-0076,Saltmarsh,4.1,Calder,2024-A
+KL-0077,Ravensgate,4.1,Calder,2025-A
+KL-0078,Hazelmere,4.1,Calder,2023-A
+KL-0079,Mallow Green,4.2,Northlink,2023-A
+KL-0080,Birchfold,4.2,Northlink,2025-A
+KL-0081,Dunmere,4.2,Northlink,2023-A
+KL-0082,Greywell,4.1,Calder,2023-B
+KL-0083,Quarry Bank,4.1,Calder,2023-B
+KL-0084,Larkfield,4.2,Northlink,2022-B
+KL-0085,Yarrowby,4.2,Northlink,2022-B
+KL-0086,Yarrowby,4.2,Northlink,2022-B
+KL-0087,Orchard Halt,4.2,Northlink,2025-A
+KL-0088,Lowmoor,4.1,Calder,2025-A
+KL-0089,Juniper Court,4.2,Northlink,2024-B
+KL-0090,Kiln Street,4.2,Northlink,2022-B
+KL-0091,Tidewell,4.1,Calder,2025-A
+KL-0092,Netherby,4.1,Calder,2022-B
+KL-0093,Thornley,4.1,Calder,2024-A
+KL-0094,Yarrowby,4.2,Northlink,2022-B
+KL-0095,Upper Ashby,4.2,Northlink,2024-A
+KL-0096,Gorse Lane,4.2,Calder,2024-A
+KL-0097,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0098,Gorse Lane,4.2,Calder,2024-A
+KL-0099,Coldwater,4.1,Calder,2024-A
+KL-0100,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0101,Whinfield,4.2,Northlink,2022-B
+KL-0102,Yarrowby,4.2,Northlink,2022-B
+KL-0103,Dunmere,4.2,Northlink,2023-A
+KL-0104,Gorse Lane,4.2,Calder,2024-A
+KL-0105,Yarrowby,4.2,Northlink,2022-B
+KL-0106,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0107,Saltmarsh,4.1,Calder,2024-A
+KL-0108,Hollin Park,4.2,Northlink,2024-A
+KL-0109,Birchfold,4.2,Northlink,2025-A
+KL-0110,Brackenhall,4.1,Calder,2024-A
+KL-0111,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0112,Cinder Hill,4.1,Northlink,2025-A
+KL-0113,Hazelmere,4.1,Calder,2023-A
+KL-0114,Copperfield,4.1,Northlink,2023-B
+KL-0115,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0116,Juniper Court,4.2,Northlink,2024-B
+KL-0117,Copperfield,4.1,Northlink,2023-B
+KL-0118,Copperfield,4.1,Northlink,2023-B
+KL-0119,Kiln Street,4.2,Northlink,2022-B
+KL-0120,Gorse Lane,4.2,Calder,2024-A
+KL-0121,Harrow Bank,4.1,Calder,2024-B
+KL-0122,Quarry Bank,4.1,Calder,2023-B
+KL-0123,Ironbridge Yard,4.1,Calder,2024-B
+KL-0124,Greywell,4.1,Calder,2023-B
+KL-0125,Lowmoor,4.1,Calder,2025-A
+KL-0126,Thornley,4.1,Calder,2024-A
+KL-0127,Coldwater,4.1,Calder,2024-A
+KL-0128,Copperfield,4.1,Northlink,2023-B
+KL-0129,Stonebeck,4.2,Calder,2022-B
+KL-0130,Brackenhall,4.1,Calder,2024-A
+KL-0131,Alder Row,4.1,Calder,2023-B
+KL-0132,Tidewell,4.1,Calder,2025-A
+KL-0133,Ironbridge Yard,4.1,Calder,2024-B
+KL-0134,Alder Row,4.1,Calder,2023-B
+KL-0135,Elmstead,4.1,Calder,2024-A
+KL-0136,Whinfield,4.2,Northlink,2022-B
+KL-0137,Canal Wharf,4.2,Northlink,2024-B
+KL-0138,Brackenhall,4.1,Calder,2024-A
+KL-0139,Fenwick Cross,4.1,Calder,2025-A
+KL-0140,Millrace,4.2,Northlink,2023-B
+KL-0141,Oakham Rise,4.2,Northlink,2022-B
+KL-0142,Ravensgate,4.1,Calder,2025-A
+KL-0143,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0144,Mallow Green,4.2,Northlink,2023-A
+KL-0145,Brackenhall,4.1,Calder,2024-A
+KL-0146,Fenwick Cross,4.1,Calder,2025-A
+KL-0147,Elmstead,4.1,Calder,2024-A
+KL-0148,Canal Wharf,4.2,Northlink,2024-B
+KL-0149,Yarrowby,4.2,Northlink,2022-B
+KL-0150,Netherby,4.1,Calder,2022-B
+KL-0151,Oakham Rise,4.2,Northlink,2022-B
+KL-0152,Saltmarsh,4.1,Calder,2024-A
+KL-0153,Whinfield,4.2,Northlink,2022-B
+KL-0154,Copperfield,4.1,Northlink,2023-B
+KL-0155,Westholme,4.2,Calder,2022-B
+KL-0156,Canal Wharf,4.2,Northlink,2024-B
+KL-0157,Upper Ashby,4.2,Northlink,2024-A
+KL-0158,Hollin Park,4.2,Northlink,2024-A
+KL-0159,Upper Ashby,4.2,Northlink,2024-A
+KL-0160,Ravensgate,4.1,Calder,2025-A
+KL-0161,Yarrowby,4.2,Northlink,2022-B
+KL-0162,Upper Ashby,4.2,Northlink,2024-A
+KL-0163,Ravensgate,4.1,Calder,2025-A
+KL-0164,Hazelmere,4.1,Calder,2023-A
+KL-0165,Juniper Court,4.2,Northlink,2024-B
+KL-0166,Kiln Street,4.2,Northlink,2022-B
+KL-0167,Lowmoor,4.1,Calder,2025-A
+KL-0168,Harrow Bank,4.1,Calder,2024-B
+KL-0169,Cinder Hill,4.1,Northlink,2025-A
+KL-0170,Westholme,4.2,Calder,2022-B
+KL-0171,Hollin Park,4.2,Northlink,2024-A
+KL-0172,Pennywell,4.1,Calder,2022-B
+KL-0173,Kiln Street,4.2,Northlink,2022-B
+KL-0174,Westholme,4.2,Calder,2022-B
+KL-0175,Saltmarsh,4.1,Calder,2024-A
+KL-0176,Dunmere,4.2,Northlink,2023-A
+KL-0177,Stonebeck,4.2,Calder,2022-B
+KL-0178,Millrace,4.2,Northlink,2023-B
+KL-0179,Harrow Bank,4.1,Calder,2024-B
+KL-0180,Foxhollow,4.1,Northlink,2024-B
+KL-0181,Mallow Green,4.2,Northlink,2023-A
+KL-0182,Upper Ashby,4.2,Northlink,2024-A
+KL-0183,Fenwick Cross,4.1,Calder,2025-A
+KL-0184,Tidewell,4.1,Calder,2025-A
+KL-0185,Whinfield,4.2,Northlink,2022-B
+KL-0186,Saltmarsh,4.1,Calder,2024-A
+KL-0187,Hollin Park,4.2,Northlink,2024-A
+KL-0188,Tidewell,4.1,Calder,2025-A
+KL-0189,Stonebeck,4.2,Calder,2022-B
+KL-0190,Dunmere,4.2,Northlink,2023-A
+KL-0191,Orchard Halt,4.2,Northlink,2025-A
+KL-0192,Cinder Hill,4.1,Northlink,2025-A
+KL-0193,Thornley,4.1,Calder,2024-A
+KL-0194,Netherby,4.1,Calder,2022-B
+KL-0195,Mallow Green,4.2,Northlink,2023-A
+KL-0196,Hazelmere,4.1,Calder,2023-A
+KL-0197,Whinfield,4.2,Northlink,2022-B
+KL-0198,Lowmoor,4.1,Calder,2025-A
+KL-0199,Millrace,4.2,Northlink,2023-B
+KL-0200,Hollin Park,4.2,Northlink,2024-A
+KL-0201,Barrow Quay,4.1,Calder,2022-B
+KL-0202,Millrace,4.2,Northlink,2023-B
+KL-0203,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0204,Millrace,4.2,Northlink,2023-B
+KL-0205,Kiln Street,4.2,Northlink,2022-B
+KL-0206,Gorse Lane,4.2,Calder,2024-A
+KL-0207,Tidewell,4.1,Calder,2025-A
+KL-0208,Quarry Bank,4.1,Calder,2023-B
+KL-0209,Coldwater,4.1,Calder,2024-A
+KL-0210,Kiln Street,4.2,Northlink,2022-B
+KL-0211,Barrow Quay,4.1,Calder,2022-B
+KL-0212,Orchard Halt,4.2,Northlink,2025-A
+KL-0213,Whinfield,4.2,Northlink,2022-B
+KL-0214,Lowmoor,4.1,Calder,2025-A
+KL-0215,Tidewell,4.1,Calder,2025-A
+KL-0216,Pennywell,4.1,Calder,2022-B
+KL-0217,Copperfield,4.1,Northlink,2023-B
+KL-0218,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0219,Larkfield,4.2,Northlink,2022-B
+KL-0220,Dunmere,4.2,Northlink,2023-A
+KL-0221,Kiln Street,4.2,Northlink,2022-B
+KL-0222,Saltmarsh,4.1,Calder,2024-A
+KL-0223,Orchard Halt,4.2,Northlink,2025-A
+KL-0224,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0225,Coldwater,4.1,Calder,2024-A
+KL-0226,Greywell,4.1,Calder,2023-B
+KL-0227,Canal Wharf,4.2,Northlink,2024-B
+KL-0228,Coldwater,4.1,Calder,2024-A
+KL-0229,Brackenhall,4.1,Calder,2024-A
+KL-0230,Hollin Park,4.2,Northlink,2024-A
+KL-0231,Canal Wharf,4.2,Northlink,2024-B
+KL-0232,Thornley,4.1,Calder,2024-A
+KL-0233,Oakham Rise,4.2,Northlink,2022-B
+KL-0234,Pennywell,4.1,Calder,2022-B
+KL-0235,Gorse Lane,4.2,Calder,2024-A
+KL-0236,Juniper Court,4.2,Northlink,2024-B
+KL-0237,Stonebeck,4.2,Calder,2022-B
+KL-0238,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0239,Dunmere,4.2,Northlink,2023-A
+KL-0240,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0241,Netherby,4.1,Calder,2022-B
+KL-0242,Upper Ashby,4.2,Northlink,2024-A
+KL-0243,Cinder Hill,4.1,Northlink,2025-A
+KL-0244,Foxhollow,4.1,Northlink,2024-B
+KL-0245,Juniper Court,4.2,Northlink,2024-B
+KL-0246,Oakham Rise,4.2,Northlink,2022-B
+KL-0247,Upper Ashby,4.2,Northlink,2024-A
+KL-0248,Quarry Bank,4.1,Calder,2023-B
+KL-0249,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0250,Oakham Rise,4.2,Northlink,2022-B
+KL-0251,Ironbridge Yard,4.1,Calder,2024-B
+KL-0252,Millrace,4.2,Northlink,2023-B
+KL-0253,Pennywell,4.1,Calder,2022-B
+KL-0254,Alder Row,4.1,Calder,2023-B
+KL-0255,Alder Row,4.1,Calder,2023-B
+KL-0256,Netherby,4.1,Calder,2022-B
+KL-0257,Hollin Park,4.2,Northlink,2024-A
+KL-0258,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0259,Kiln Street,4.2,Northlink,2022-B
+KL-0260,Lowmoor,4.1,Calder,2025-A
+KL-0261,Ironbridge Yard,4.1,Calder,2024-B
+KL-0262,Cinder Hill,4.1,Northlink,2025-A
+KL-0263,Stonebeck,4.2,Calder,2022-B
+KL-0264,Millrace,4.2,Northlink,2023-B
+KL-0265,Canal Wharf,4.2,Northlink,2024-B
+KL-0266,Harrow Bank,4.1,Calder,2024-B
+KL-0267,Lowmoor,4.1,Calder,2025-A
+KL-0268,Oakham Rise,4.2,Northlink,2022-B
+KL-0269,Stonebeck,4.2,Calder,2022-B
+KL-0270,Birchfold,4.2,Northlink,2025-A
+KL-0271,Larkfield,4.2,Northlink,2022-B
+KL-0272,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0273,Brackenhall,4.1,Calder,2024-A
+KL-0274,Quarry Bank,4.1,Calder,2023-B
+KL-0275,Canal Wharf,4.2,Northlink,2024-B
+KL-0276,Foxhollow,4.1,Northlink,2024-B
+KL-0277,Yarrowby,4.2,Northlink,2022-B
+KL-0278,Oakham Rise,4.2,Northlink,2022-B
+KL-0279,Ironbridge Yard,4.1,Calder,2024-B
+KL-0280,Ravensgate,4.1,Calder,2025-A
+KL-0281,Greywell,4.1,Calder,2023-B
+KL-0282,Tidewell,4.1,Calder,2025-A
+KL-0283,Elmstead,4.1,Calder,2024-A
+KL-0284,Elmstead,4.1,Calder,2024-A
+KL-0285,Alder Row,4.1,Calder,2023-B
+KL-0286,Oakham Rise,4.2,Northlink,2022-B
+KL-0287,Dunmere,4.2,Northlink,2023-A
+KL-0288,Juniper Court,4.2,Northlink,2024-B
+KL-0289,Orchard Halt,4.2,Northlink,2025-A
+KL-0290,Lowmoor,4.1,Calder,2025-A
+KL-0291,Barrow Quay,4.1,Calder,2022-B
+KL-0292,Hollin Park,4.2,Northlink,2024-A
+KL-0293,Mallow Green,4.2,Northlink,2023-A
+KL-0294,Larkfield,4.2,Northlink,2022-B
+KL-0295,Barrow Quay,4.1,Calder,2022-B
+KL-0296,Greywell,4.1,Calder,2023-B
+KL-0297,Thornley,4.1,Calder,2024-A
+KL-0298,Orchard Halt,4.2,Northlink,2025-A
+KL-0299,Foxhollow,4.1,Northlink,2024-B
+KL-0300,Kiln Street,4.2,Northlink,2022-B
+KL-0301,Westholme,4.2,Calder,2022-B
+KL-0302,Stonebeck,4.2,Calder,2022-B
+KL-0303,Pennywell,4.1,Calder,2022-B
+KL-0304,Copperfield,4.1,Northlink,2023-B
+KL-0305,Hazelmere,4.1,Calder,2023-A
+KL-0306,Westholme,4.2,Calder,2022-B
+KL-0307,Foxhollow,4.1,Northlink,2024-B
+KL-0308,Fenwick Cross,4.1,Calder,2025-A
+KL-0309,Westholme,4.2,Calder,2022-B
+KL-0310,Cinder Hill,4.1,Northlink,2025-A
+KL-0311,Orchard Halt,4.2,Northlink,2025-A
+KL-0312,Hazelmere,4.1,Calder,2023-A
+KL-0313,Saltmarsh,4.1,Calder,2024-A
+KL-0314,Canal Wharf,4.2,Northlink,2024-B
+KL-0315,Oakham Rise,4.2,Northlink,2022-B
+KL-0316,Hazelmere,4.1,Calder,2023-A
+KL-0317,Fenwick Cross,4.1,Calder,2025-A
+KL-0318,Mallow Green,4.2,Northlink,2023-A
+KL-0319,Hazelmere,4.1,Calder,2023-A
+KL-0320,Thornley,4.1,Calder,2024-A
+KL-0321,Yarrowby,4.2,Northlink,2022-B
+KL-0322,Birchfold,4.2,Northlink,2025-A
+KL-0323,Fenwick Cross,4.1,Calder,2025-A
+KL-0324,Coldwater,4.1,Calder,2024-A
+KL-0325,Ravensgate,4.1,Calder,2025-A
+KL-0326,Pennywell,4.1,Calder,2022-B
+KL-0327,Harrow Bank,4.1,Calder,2024-B
+KL-0328,Hollin Park,4.2,Northlink,2024-A
+KL-0329,Gorse Lane,4.2,Calder,2024-A
+KL-0330,Foxhollow,4.1,Northlink,2024-B
+KL-0331,Juniper Court,4.2,Northlink,2024-B
+KL-0332,Larkfield,4.2,Northlink,2022-B
+KL-0333,Dunmere,4.2,Northlink,2023-A
+KL-0334,Chalk Pit Lane,4.1,Calder,2023-B
+KL-0335,Pennywell,4.1,Calder,2022-B
+KL-0336,Foxhollow,4.1,Northlink,2024-B
+KL-0337,Alder Row,4.1,Calder,2023-B
+KL-0338,Saltmarsh,4.1,Calder,2024-A
+KL-0339,Quarry Bank,4.1,Calder,2023-B
+KL-0340,Stonebeck,4.2,Calder,2022-B
+KL-0341,Canal Wharf,4.2,Northlink,2024-B
+KL-0342,Gorse Lane,4.2,Calder,2024-A
+KL-0343,Alder Row,4.1,Calder,2023-B
+KL-0344,Canal Wharf,4.2,Northlink,2024-B
+KL-0345,Netherby,4.1,Calder,2022-B
+KL-0346,Birchfold,4.2,Northlink,2025-A
+KL-0347,Harrow Bank,4.1,Calder,2024-B
+KL-0348,Yarrowby,4.2,Northlink,2022-B
+KL-0349,Birchfold,4.2,Northlink,2025-A
+KL-0350,Fenwick Cross,4.1,Calder,2025-A
+KL-0351,Greywell,4.1,Calder,2023-B
+KL-0352,Coldwater,4.1,Calder,2024-A
+KL-0353,Cinder Hill,4.1,Northlink,2025-A
+KL-0354,Whinfield,4.2,Northlink,2022-B
+KL-0355,Netherby,4.1,Calder,2022-B
+KL-0356,Lowmoor,4.1,Calder,2025-A
+KL-0357,Upper Ashby,4.2,Northlink,2024-A
+KL-0358,Foxhollow,4.1,Northlink,2024-B
+KL-0359,Foxhollow,4.1,Northlink,2024-B
+KL-0360,Ravensgate,4.1,Calder,2025-A
+KL-0361,Larkfield,4.2,Northlink,2022-B
+KL-0362,Barrow Quay,4.1,Calder,2022-B
+KL-0363,Westholme,4.2,Calder,2022-B
+KL-0364,Harrow Bank,4.1,Calder,2024-B
+KL-0365,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0366,Upper Ashby,4.2,Northlink,2024-A
+KL-0367,Ravensgate,4.1,Calder,2025-A
+KL-0368,Stonebeck,4.2,Calder,2022-B
+KL-0369,Quarry Bank,4.1,Calder,2023-B
+KL-0370,Fenwick Cross,4.1,Calder,2025-A
+KL-0371,Netherby,4.1,Calder,2022-B
+KL-0372,Copperfield,4.1,Northlink,2023-B
+KL-0373,Birchfold,4.2,Northlink,2025-A
+KL-0374,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0375,Brackenhall,4.1,Calder,2024-A
+KL-0376,Lowmoor,4.1,Calder,2025-A
+KL-0377,Brackenhall,4.1,Calder,2024-A
+KL-0378,Elmstead,4.1,Calder,2024-A
+KL-0379,Mallow Green,4.2,Northlink,2023-A
+KL-0380,Upper Ashby,4.2,Northlink,2024-A
+KL-0381,Ironbridge Yard,4.1,Calder,2024-B
+KL-0382,Pennywell,4.1,Calder,2022-B
+KL-0383,Eastgate Arcade,4.2,Northlink,2023-A
+KL-0384,Alder Row,4.1,Calder,2023-B
+KL-0385,Millrace,4.2,Northlink,2023-B
+KL-0386,Tidewell,4.1,Calder,2025-A
+KL-0387,Barrow Quay,4.1,Calder,2022-B
+KL-0388,Harrow Bank,4.1,Calder,2024-B
+KL-0389,Thornley,4.1,Calder,2024-A
+KL-0390,Greywell,4.1,Calder,2023-B
+KL-0391,Mallow Green,4.2,Northlink,2023-A
+KL-0392,Juniper Court,4.2,Northlink,2024-B
+KL-0393,Netherby,4.1,Calder,2022-B
+KL-0394,Westholme,4.2,Calder,2022-B
+KL-0395,Foxhollow,4.1,Northlink,2024-B
+KL-0396,Dunmere,4.2,Northlink,2023-A
+KL-0397,Birchfold,4.2,Northlink,2025-A
+KL-0398,Larkfield,4.2,Northlink,2022-B
+KL-0399,Juniper Court,4.2,Northlink,2024-B
+KL-0400,Whinfield,4.2,Northlink,2022-B
