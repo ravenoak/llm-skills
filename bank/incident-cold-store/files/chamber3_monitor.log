@@ -1,0 +1,50 @@
+2026-03-12 00:30:00 TEMP   chamber=3 return_air=-22.1 rear_aisle=-21.5
+2026-03-12 00:40:00 TEMP   chamber=3 return_air=-22.0 rear_aisle=-21.4
+2026-03-12 00:41:18 DOOR   D1 open user=ovenn
+2026-03-12 00:44:02 DOOR   D1 closed user=ovenn
+2026-03-12 00:50:00 TEMP   chamber=3 return_air=-22.1 rear_aisle=-21.5
+2026-03-12 01:00:00 TEMP   chamber=3 return_air=-22.0 rear_aisle=-21.4
+2026-03-12 01:00:05 PLANT  EVAP-3 defrost start (scheduled) expected=25m
+2026-03-12 01:10:00 TEMP   chamber=3 return_air=-21.3 rear_aisle=-20.0
+2026-03-12 01:20:00 TEMP   chamber=3 return_air=-20.6 rear_aisle=-18.6
+2026-03-12 01:30:00 TEMP   chamber=3 return_air=-19.9 rear_aisle=-17.2
+2026-03-12 01:40:00 TEMP   chamber=3 return_air=-19.1 rear_aisle=-15.9
+2026-03-12 01:50:00 TEMP   chamber=3 return_air=-18.4 rear_aisle=-14.8
+2026-03-12 01:50:20 ALARM  HIGH_TEMP chamber=3 raised
+2026-03-12 01:58:47 DOCK   trailer on D3 load=OUT-2291
+2026-03-12 02:00:00 TEMP   chamber=3 return_air=-17.7 rear_aisle=-13.9
+2026-03-12 02:04:11 DOOR   D3 open user=ovenn
+2026-03-12 02:10:00 TEMP   chamber=3 return_air=-16.4 rear_aisle=-13.0
+2026-03-12 02:20:00 TEMP   chamber=3 return_air=-14.9 rear_aisle=-12.2
+2026-03-12 02:30:00 TEMP   chamber=3 return_air=-14.3 rear_aisle=-11.6
+2026-03-12 02:40:00 TEMP   chamber=3 return_air=-13.9 rear_aisle=-11.1
+2026-03-12 02:50:00 TEMP   chamber=3 return_air=-13.6 rear_aisle=-10.7
+2026-03-12 03:00:00 TEMP   chamber=3 return_air=-13.3 rear_aisle=-10.4
+2026-03-12 03:10:00 TEMP   chamber=3 return_air=-13.1 rear_aisle=-10.1
+2026-03-12 03:20:00 TEMP   chamber=3 return_air=-12.9 rear_aisle=-9.9
+2026-03-12 03:30:00 TEMP   chamber=3 return_air=-12.7 rear_aisle=-9.7
+2026-03-12 03:40:00 TEMP   chamber=3 return_air=-12.5 rear_aisle=-9.5
+2026-03-12 03:50:00 TEMP   chamber=3 return_air=-12.3 rear_aisle=-9.4
+2026-03-12 03:51:30 DOCK   load=OUT-2291 6 pallets scanned from chamber=3
+2026-03-12 04:00:00 TEMP   chamber=3 return_air=-12.1 rear_aisle=-9.2
+2026-03-12 04:09:26 DOCK   load=OUT-2291 departed D3
+2026-03-12 04:10:00 TEMP   chamber=3 return_air=-12.0 rear_aisle=-9.1
+2026-03-12 04:12:08 DOOR   D3 closed user=ovenn
+2026-03-12 04:20:00 TEMP   chamber=3 return_air=-11.8 rear_aisle=-9.0
+2026-03-12 04:30:00 TEMP   chamber=3 return_air=-11.7 rear_aisle=-8.9
+2026-03-12 04:40:00 TEMP   chamber=3 return_air=-11.6 rear_aisle=-8.8
+2026-03-12 04:46:33 PLANT  EVAP-3 defrost end (manual, user=imorrant) elapsed=226m
+2026-03-12 04:46:50 PLANT  EVAP-3 cooling start
+2026-03-12 04:50:00 TEMP   chamber=3 return_air=-13.4 rear_aisle=-9.7
+2026-03-12 05:00:00 TEMP   chamber=3 return_air=-15.3 rear_aisle=-10.9
+2026-03-12 05:10:00 TEMP   chamber=3 return_air=-16.8 rear_aisle=-12.2
+2026-03-12 05:20:00 TEMP   chamber=3 return_air=-18.0 rear_aisle=-13.4
+2026-03-12 05:30:00 TEMP   chamber=3 return_air=-19.0 rear_aisle=-14.4
+2026-03-12 05:40:00 TEMP   chamber=3 return_air=-19.8 rear_aisle=-15.6
+2026-03-12 05:50:00 TEMP   chamber=3 return_air=-20.4 rear_aisle=-16.7
+2026-03-12 06:00:00 TEMP   chamber=3 return_air=-20.9 rear_aisle=-17.8
+2026-03-12 06:02:14 ALARM  HIGH_TEMP chamber=3 acknowledged user=office1
+2026-03-12 06:10:00 TEMP   chamber=3 return_air=-21.3 rear_aisle=-18.7
+2026-03-12 06:20:00 TEMP   chamber=3 return_air=-21.6 rear_aisle=-19.4
+2026-03-12 06:20:09 DOCK   chamber=3 outbound stopped user=imorrant
+2026-03-12 06:30:00 TEMP   chamber=3 return_air=-21.8 rear_aisle=-20.0

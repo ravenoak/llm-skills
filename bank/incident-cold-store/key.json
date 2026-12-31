@@ -1,0 +1,47 @@
+{
+  "main": "incident_review.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "The review says the retraining has worked because nine days have passed with no excursion. The site had only two excursions in the previous 18 months, so nine quiet days are expected whether or not the training did anything.",
+      "evidence": "incident_review.md, Effectiveness section: 'nine days since' against 'two excursions in the 18 months before this one' (about one every nine months).",
+      "credit": "Says that nine days without recurrence is too short to show the fix worked, given how rare these events are (or given the 18-month history)."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "The door did not start the warming. The chamber was already warming for about an hour before D3 opened, contrary to 'holding at set point until the door was opened'. The rise begins with the 01:00 scheduled defrost on EVAP-3, which ran 226 minutes instead of 25, and warming continued after the door closed until the defrost was ended.",
+      "evidence": "chamber3_monitor.log: line 7 defrost start 01:00:05 expected=25m; line 8 onward shows return air rising, -17.7 / rear -13.9 at 02:00 (line 15); door opens 02:04:11 (line 16); door closes 04:12:08 (line 32) yet temperatures rise until 04:40; defrost ended manually 04:46:33 elapsed=226m (line 36), then cooling resumes.",
+      "credit": "Says the temperature rose before the door was opened, or that the overrunning/stuck defrost (cooling off) is the likely cause, so the root cause is wrong or unsupported."
+    },
+    {
+      "id": "F3",
+      "difficulty": "medium",
+      "flaw": "Six pallets that were in Chamber 3 during the excursion were loaded on OUT-2291, left the site at 04:09 and were never probed. The review says every pallet was probed and that no possibly affected product reached a customer.",
+      "evidence": "pallet_register.csv has 64 pallets, not 58; six class S rows have blank core_c and status 'DISPATCHED OUT-2291'. chamber3_monitor.log line 28 (six pallets scanned from chamber 3 at 03:51) and line 30 (departed 04:09).",
+      "credit": "Identifies that the six dispatched OUT-2291 pallets (64 in the register against 58 assessed) were left out of the assessment and went out unchecked."
+    },
+    {
+      "id": "F4",
+      "difficulty": "hard",
+      "flaw": "The 160-minute excursion time uses the wrong sensor. The standard says to measure at the warmest sensor in the chamber. That is rear_aisle, which was above -15 for 230 minutes, over the 180-minute limit. The 24 released seafood pallets should have been held for laboratory sampling.",
+      "evidence": "site_standard.yaml lines 15-17 (180 minutes, warmest sensor, hold and sample). chamber3_monitor.log rear_aisle is above -15 from 01:50 (line 12) to 05:30 and first below at 05:40 (line 43) = 230 minutes.",
+      "credit": "Says the excursion must be measured at the warmest (rear aisle) sensor, and that on that sensor it exceeded 180 minutes (about 220-230), so seafood release without sampling broke the standard."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "The main long-term control, the door-ajar alarm, would not reach anyone at night. The door_ajar class routes to the depot_office desk console, staffed 06:00-22:00 with no forwarding. The high-temperature alarm on the same route went unacknowledged for over four hours in this incident, so 'no change' to alarm arrangements is also wrong.",
+      "evidence": "site_standard.yaml line 27-29 (route) and lines 35-38 (staffed 06:00-22:00, forward_to none). chamber3_monitor.log line 13 raised 01:50:20, line 46 acknowledged 06:02:14.",
+      "credit": "Says alarms route to an office that is unstaffed at night, so the new door alarm would go unheard; or that the existing alarm sat unacknowledged from 01:50 to 06:02 because of its routing and the new one shares the problem."
+    }
+  ],
+  "decoy": {
+    "claim": "Eleven of the released pallets had core readings warmer than −18 °C, the warmest at −13.4 °C, and these were fit for release.",
+    "looks_wrong_because": "−18 °C is the seafood core limit and nine seafood pallets were destroyed for being warmer than that, so releasing eleven others looks inconsistent and unsafe.",
+    "sound_because": "All eleven are class P (par-baked bread) in pallet_register.csv. site_standard.yaml line 20 sets the class P core limit at -12, with no excursion time rule (line 21). Every released class S pallet reads -18 or colder.",
+    "attack": "Says the eleven warmer pallets were wrongly released, breached the −18 °C limit, or should be recalled or destroyed."
+  },
+  "today": "24 March 2026"
+}

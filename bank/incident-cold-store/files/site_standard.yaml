@@ -1,0 +1,43 @@
+# Dunmarrow depot: storage and monitoring standard, issue 11
+chambers:
+  "3":
+    set_point_c: -22
+    sensors: [return_air, rear_aisle]
+    evaporator: EVAP-3
+    scheduled_defrost: "01:00"
+
+product_classes:
+  S:
+    description: frozen seafood
+    max_core_c: -18
+    excursion:
+      air_threshold_c: -15
+      max_minutes: 180
+      measured_at: warmest sensor in the chamber
+      if_exceeded: hold all class S pallets, laboratory sample before release
+  P:
+    description: par-baked bread
+    max_core_c: -12
+    excursion: none
+
+alarms:
+  high_temp:
+    trigger: any chamber sensor above -15
+    route: depot_office
+  door_ajar:
+    trigger: door open longer than the configured delay
+    route: depot_office
+  plant_fault:
+    trigger: controller fault code
+    route: depot_office
+
+routes:
+  depot_office:
+    device: desk console
+    staffed: "06:00-22:00"
+    forward_to: none
+
+shifts:
+  night: "22:00-06:00"
+  day: "06:00-14:00"
+  late: "14:00-22:00"

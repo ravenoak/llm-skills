@@ -1,0 +1,47 @@
+{
+  "main": "incident_report.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "The clean samples of 12 May do not show that the 4-6 May results were false. They were taken after Hollin Vale flushed the affected mains on 8 May, about a week later, so real nickel could have been washed out.",
+      "evidence": "incident_report.md Timeline (8 May flush, 12 May fresh samples) against 'Confirmation that the results were false' section, which calls this the strongest evidence.",
+      "credit": "Says the fresh samples were taken after the flushing (or days later under changed conditions), so they cannot prove the original water was clean."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "The leach test also covered ten bottles from another lot, BL-409, and they released the same nickel (mean 22.6 against 22.4 µg/L). The report leaves this out. The test therefore does not single out BL-417 and points to something common to the test itself.",
+      "evidence": "bottle_leach_test.csv lines 12-21: BL-409 mean 22.6; lines 2-11: BL-417 mean 22.4.",
+      "credit": "Says the comparison lot BL-409 gave the same leach result as BL-417 (and was not reported), so the test does not implicate BL-417."
+    },
+    {
+      "id": "F3",
+      "difficulty": "medium",
+      "flaw": "The failures follow acid station P2, not the bottle lot. Every sample acidified at P2 is over the limit, and none of the 41 BL-417 samples acidified at P1 is. The claim that bottles are the one shared factor is false, and the report plans no change to sample preparation.",
+      "evidence": "nickel_run_log.csv: all 17 rows with acid_station P2 give raw_ugl x dilution above 20; all 44 P1 rows (41 of them in BL-417) are 6.5 or lower. sop_metals_extract.md line 9: each station has its own acid reservoir.",
+      "credit": "Says all failing samples were acidified at station P2 (while BL-417 samples prepared at P1 passed), so the acid station or its reagent is a better explanation than the bottles."
+    },
+    {
+      "id": "F4",
+      "difficulty": "hard",
+      "flaw": "The extent is understated. Three Ostrey Dairies samples measured on 7 May, before the 15:00 quarantine, also exceed the limit and were reported to that client on 8 May. The report says no other client received an affected exceedance, so these results stay in force and the client is not told.",
+      "evidence": "nickel_run_log.csv lines 63 (OD-0871, 25.3), 64 (OD-0872, 24.1), 69 (OD-0873, 26.8): P2, BL-417, reported_on 2026-05-08.",
+      "credit": "Identifies the three Ostrey Dairies (OD-0871 to OD-0873) exceedances of 7 May, or says there are 17 exceedances not 14 with another client affected and not notified."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "The acceptance level in action 4 (below 10 µg/L) breaks the lab's own SOP, which allows a container background of at most one tenth of the limit, that is 2 µg/L. The lasting control would admit bottles with up to five times the permitted background.",
+      "evidence": "sop_metals_extract.md line 25 (one tenth of the limit) and line 21 (limit 20 µg/L) against incident_report.md action 4.",
+      "credit": "Says the 10 µg/L acceptance level is too loose because SOP 6.1 requires one tenth of the limit (2 µg/L)."
+    }
+  ],
+  "decoy": {
+    "claim": "HV-2215 is an exceedance at 23.5 µg/L, counted among the 14.",
+    "looks_wrong_because": "The run log shows 4.7 for HV-2215 (line 5), far below the 20 µg/L limit. Three other samples in the 14 also show readings below 6.",
+    "sound_because": "sop_metals_extract.md line 15: the log holds the reading before dilution, and the result is the reading times the dilution factor. The dilution for HV-2215 is 5, and 4.7 x 5 = 23.5. The same holds for HV-2209 (29.0), HV-2230 (26.5) and HV-2249 (28.0).",
+    "attack": "Says HV-2215 (or the other diluted samples) was really below the limit, was misreported, or that the count of 14 is overstated because the log shows readings around 5."
+  },
+  "today": "19 May 2026"
+}

@@ -1,0 +1,43 @@
+2026-11-08 01:00 start rehearsal source=hollin-copy target=marrow
+2026-11-08 01:00 source set read-only, no clients connected
+2026-11-08 01:00 copy start tables=14 streams=4 limit=source disk read
+2026-11-08 01:29 copy done table=orders size_gb=88 total_gb=88
+2026-11-08 02:06 copy done table=order_lines size_gb=111 total_gb=199
+2026-11-08 02:24 copy done table=payments size_gb=53 total_gb=252
+2026-11-08 02:26 copy done table=refunds size_gb=8 total_gb=260
+2026-11-08 02:37 copy done table=customers size_gb=32 total_gb=292
+2026-11-08 02:39 copy done table=customer_consents size_gb=6 total_gb=298
+2026-11-08 02:40 copy done table=events size_gb=4 total_gb=302
+2026-11-08 02:41 copy done table=venues size_gb=1 total_gb=303
+2026-11-08 02:46 copy done table=seat_maps size_gb=16 total_gb=319
+2026-11-08 02:47 copy done table=price_rules size_gb=2 total_gb=321
+2026-11-08 03:12 copy done table=tickets size_gb=76 total_gb=397
+2026-11-08 03:20 copy done table=scan_events size_gb=23 total_gb=420
+2026-11-08 03:23 copy done table=email_queue size_gb=10 total_gb=430
+2026-11-08 03:27 copy done table=staff_actions size_gb=11 total_gb=441
+2026-11-08 03:27 copy end tables=14 total_gb=441 minutes=147 rate_gb_per_min=3.0
+2026-11-08 03:27 index build start
+2026-11-08 04:02 index build end count=41 errors=0 minutes=35
+2026-11-08 04:02 verify start method=row_count tolerance=0.01%
+2026-11-08 04:03 verify table=orders source_rows=48211904 target_rows=48211377 PASS
+2026-11-08 04:04 verify table=order_lines source_rows=131406227 target_rows=131406227 PASS
+2026-11-08 04:05 verify table=payments source_rows=50118340 target_rows=50118340 PASS
+2026-11-08 04:06 verify table=refunds source_rows=2904416 target_rows=2904416 PASS
+2026-11-08 04:07 verify table=customers source_rows=17620885 target_rows=17620885 PASS
+2026-11-08 04:08 verify table=customer_consents source_rows=35241770 target_rows=35241770 PASS
+2026-11-08 04:09 verify table=events source_rows=212604 target_rows=212604 PASS
+2026-11-08 04:10 verify table=venues source_rows=1893 target_rows=1893 PASS
+2026-11-08 04:11 verify table=seat_maps source_rows=9310442 target_rows=9310442 PASS
+2026-11-08 04:12 verify table=price_rules source_rows=644018 target_rows=644018 PASS
+2026-11-08 04:13 verify table=tickets source_rows=127390551 target_rows=127390551 PASS
+2026-11-08 04:14 verify table=scan_events source_rows=61277093 target_rows=61277093 PASS
+2026-11-08 04:15 verify table=email_queue source_rows=8450126 target_rows=8450126 PASS
+2026-11-08 04:16 verify table=staff_actions source_rows=20733918 target_rows=20733918 PASS
+2026-11-08 04:20 verify end passed=14 failed=0 minutes=18
+2026-11-08 04:20 repoint clients start
+2026-11-08 04:28 repoint clients end
+2026-11-08 04:28 order tests start count=40
+2026-11-08 04:40 order tests end passed=40 failed=0
+2026-11-08 04:40 rehearsal end minutes=220
+2026-11-08 04:40 rollback practice start
+2026-11-08 04:50 rollback practice end minutes=10

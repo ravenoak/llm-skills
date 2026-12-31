@@ -1,0 +1,12 @@
+block,area,acres,slope_pct,elevation_m,variety,planted,mean_bud_kill_per_frost_night_2020_2024_pct
+1,upper,9.8,4.1,412,Hallow Red,2009,10.9
+2,lower,11.5,1.2,371,Hallow Red,2011,28.7
+3,lower,12.0,0.9,369,Pell Gold,2011,31.2
+4,upper,8.6,5.0,418,Pell Gold,2008,9.6
+5,upper,10.4,4.4,409,Hallow Red,2009,12.3
+6,lower,12.4,1.8,373,Hallow Red,2012,27.4
+7,lower,11.2,2.1,375,Pell Gold,2012,26.8
+8,upper,9.1,3.7,404,Pell Gold,2010,13.1
+9,upper,9.5,3.4,398,Hallow Red,2013,11.8
+10,lower,11.6,2.6,377,Hallow Red,2013,30.4
+11,lower,12.3,1.5,370,Pell Gold,2014,32.0

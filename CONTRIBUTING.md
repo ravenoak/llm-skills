@@ -11,7 +11,7 @@
 task check    # validate the marketplace and each plugin
 ```
 
-After changing a skill's text or description, also run its evals and put the before and after scores in the PR. See [`docs/authoring.md`](./docs/authoring.md).
+After changing a skill's text or description, run its evals and [compare it against no skill and the old text](./docs/authoring.md#changing-a-skill). The PR carries the comparison and the first- and second-order effects of each change.
 
 ## Conventions
 

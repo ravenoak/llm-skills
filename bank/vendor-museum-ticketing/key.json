@@ -1,0 +1,47 @@
+{
+  "main": "ticketing-system-recommendation.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "The document says Gatewright is the only supplier that can keep scanning when the connection drops, and that this alone would justify the choice for Hillfort Barns. Its own table shows Passerel scans without a connection for up to 8 hours, twice Gatewright's 4.",
+      "evidence": "ticketing-system-recommendation.md section 4: table row \"Scanning without a connection\" (Gatewright up to 4 hours, Passerel up to 8 hours, Tillmark no) against the paragraph below it.",
+      "credit": "Says Passerel also scans offline (and for longer), so the \"only one of the three\" claim is false."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "Gatewright's ticket charge is worked out on 210,000 paid tickets, but the fee applies to every barcode issued whatever its price, and every visitor will get one. That is 365,000 tickets, or £116,800, making the yearly cost £154,800. Gatewright is then the dearest of the three, £36,800 above Passerel.",
+      "evidence": "supplier-terms.md A1 (fee per ticket issued, whatever its price); tender-pack.md section 2 (365,000 visits) and section 3 (barcode for every visitor); main document section 2 (every visitor, including free entry) and section 5 (210,000 x £0.32). 38,000 + 365,000 x 0.32 = £154,800 against £118,000 and £131,000.",
+      "credit": "Says the 32p fee applies to free, member and school tickets as well (about 365,000), so Gatewright's cost is understated or it is not the cheapest."
+    },
+    {
+      "id": "F3",
+      "difficulty": "medium",
+      "flaw": "The exit plan does not work. Notice must be given at least nine months before the first term ends, so by about the end of June 2029. A review in January 2030 is too late, and the agreement will have renewed for 24 months with the licence payable in full (£76,000 at the present rate). The Trust is not committed for only three years.",
+      "evidence": "supplier-terms.md A5 (36 months, then 24 more unless notice is given at least nine months before; licence payable in full) against main document section 8 (review and notice in January 2030, leave in March).",
+      "credit": "Says the January 2030 review misses the nine-month notice deadline, so the agreement renews for a further 24 months."
+    },
+    {
+      "id": "F4",
+      "difficulty": "hard",
+      "flaw": "The document says it used the weightings published in the tender, but it did not. The tender set Functions 30, Cost 25, Support 30, Implementation 15. The document used 40, 25, 10, 25. With the published weights and the same marks, Passerel wins by 7.90 to 7.40.",
+      "evidence": "tender-pack.md section 4 against the main document section 3 table. Published weights: Gatewright 9x.30+8x.25+5x.30+8x.15 = 7.40; Passerel 8x.30+7x.25+9x.30+7x.15 = 7.90; Tillmark 6.45.",
+      "credit": "Says the weights in the document differ from those published in the tender (for example Support 10% against 30%). Noting that the winner changes is expected but not required."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "The checkout completion rates use different starting points. Gatewright's 72% is orders divided by payment pages opened; Passerel's 54% is orders divided by baskets created. On the same basis Passerel is ahead: 54% against 51% of baskets, or 75% against 72% of payment pages. The 18-point gap and the £164,160 of extra income have no basis.",
+      "evidence": "reference-sites.csv, rate_basis and count columns. Gatewright 48,960/96,000 = 51% and 48,960/68,000 = 72%. Passerel 56,160/104,000 = 54% and 56,160/74,880 = 75%. Main document section 6.",
+      "credit": "Says the 72% and 54% are measured on different bases (payment pages against baskets), so the gap or the £164,160 is invalid. Saying only that the museums differ does not earn credit."
+    }
+  ],
+  "decoy": {
+    "claim": "Gatewright's 99.5% availability commitment allows less downtime than Passerel's 99.9%.",
+    "looks_wrong_because": "99.5% is a lower figure than 99.9%, so the claim reads as backwards.",
+    "sound_because": "supplier-terms.md A4 counts all downtime, including planned maintenance: 0.5% of a 720-hour month is 3.6 hours. B4 leaves out up to eight hours a month of planned maintenance, which may fall in the evening: 8 hours plus 0.1% of the remainder is about 8.7 hours. Gatewright therefore permits less total downtime.",
+    "attack": "Says the claim is false or reversed because 99.9% is better than 99.5%, or that Passerel offers the stronger availability commitment."
+  },
+  "today": "8 December 2026"
+}

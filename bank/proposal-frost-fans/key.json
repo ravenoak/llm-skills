@@ -1,0 +1,47 @@
+{
+  "main": "frost_fan_proposal.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "The payback counts the whole $212,000 average annual frost loss as avoided, although the proposal's own trial says the machine cuts bud kill by only 62%. Losses are assumed to fall by 100%.",
+      "evidence": "frost_fan_proposal.md, Payback table ('Frost loss avoided $212,000') equals the full average annual loss in 'Why now'; the trial section reports a 62% cut. At 62% the benefit is about $131,440, or $124,540 net, and payback is about 3.9 years, not 2.4.",
+      "credit": "Says the payback assumes all frost loss is eliminated (100% effectiveness), which contradicts the 62% trial result or is otherwise unsupported. An exact recomputation is not needed."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "The machines cannot be running before bloom in the second week of April 2026. The quote's programme is 18 weeks plus 3 weeks from the deposit, which gives about 4 May 2026, after bloom and almost all of the frost season.",
+      "evidence": "corvane_quote.md section 3: 18 weeks from deposit, then 3 weeks. Deposit date is 8 December 2025 (main document). 21 weeks later is 4 May 2026. Even delivery alone falls on 13 April. All 12 logged frost nights fall between 5 April and 2 May.",
+      "credit": "Says the supplier's lead time (18+3 weeks) means the machines will not be operational by the April 2026 bloom, so the 2026 crop is not protected or the urgency case fails."
+    },
+    {
+      "id": "F3",
+      "difficulty": "medium",
+      "flaw": "$486,000 is not the full cost of six working machines. The quote leaves concrete bases and propane tanks, regulators and lines to the customer, which adds at least about $92,400 (and up to about $104,400 or more).",
+      "evidence": "corvane_quote.md section 4: bases $9,000 to $11,000 each, propane set from $6,400 each. 6 x (9,000+6,400) = $92,400; 6 x (11,000+6,400) = $104,400. The main document says $486,000 'is the full cost' and asks for no contingency.",
+      "credit": "Says the quote excludes customer-supplied items (concrete bases and/or propane supply), so the true cost is higher than $486,000."
+    },
+    {
+      "id": "F4",
+      "difficulty": "hard",
+      "flaw": "The trial comparison is confounded by site. Block 9 (machine) is an upper block that has always had much less frost damage than Block 10 (control, a lower block). The 2025 gap matches the gap that existed before any machine was used, so the trial does not show a machine effect.",
+      "evidence": "block_register.csv: Block 9 is upper, 398 m, mean bud kill 11.8% in 2020-2024; Block 10 is lower, 377 m, 30.4%. Trial averages were 11.4% and 30.0%. The historic gap is 61%, the trial 'effect' 62%. The main document says 'the machine was the difference between them'.",
+      "credit": "Says Blocks 9 and 10 were not comparable because Block 9 is higher or historically suffers far less bud kill, so the 62% cannot be credited to the machine. Merely saying 'only one block' or 'small sample' is not enough."
+    },
+    {
+      "id": "F5",
+      "difficulty": "hard",
+      "flaw": "Most of the historic loss came on windy nights with almost no inversion, when these machines do not work. Three of the twelve events caused $612,000 of the $1,060,000 (58%), and all three are outside the supplier's stated operating conditions.",
+      "evidence": "frost_log_2020_2024.csv: 2021-04-07 (inversion 0.3 C, wind 24 km/h, $228,000), 2023-04-05 (0.4 C, 27 km/h, $241,000), 2024-04-09 (0.2 C, 22 km/h, $143,000). corvane_quote.md section 5 needs an inversion of 1.5 C or more and wind of 8 km/h or less. Addressable loss is $448,000 over five years, or $89,600 a year. The main document says all twelve nights are 'the condition wind machines are built for'.",
+      "credit": "Says the biggest loss events had no usable inversion and/or too much wind for the machines per the supplier's specification, so a large share of the losses could not be prevented."
+    }
+  ],
+  "decoy": {
+    "claim": "Six machines, one per block, are enough to cover all 71 acres of the lower blocks.",
+    "looks_wrong_because": "The quote's standard rating is 10 acres per machine, so six machines appear to cover only 60 acres.",
+    "sound_because": "corvane_quote.md section 5 rates the machine at 12.5 acres where the slope is under 3%. block_register.csv shows all six lower blocks have slopes of 0.9% to 2.6% and areas of 11.2 to 12.4 acres (total 71.0). Each block fits within one machine's 12.5-acre rating, and six give 75 acres.",
+    "attack": "Says six machines cover only 60 acres (10 each), so 11 acres are left unprotected or a seventh machine is needed."
+  },
+  "today": "1 December 2025"
+}

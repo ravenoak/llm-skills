@@ -10,3 +10,4 @@
 
 # Plugin eval output
 plugins/*/evals/results/
+compare-results/

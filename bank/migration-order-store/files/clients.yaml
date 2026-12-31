@@ -1,0 +1,57 @@
+# Registry of clients that connect to the order database (Hollin)
+# Exported 25 January 2027. Times are local.
+
+clients:
+  - name: website
+    owner: Web team
+    access: read-write
+    tables: [orders, order_lines, payments, customers, seat_holds, tickets]
+    runs: continuous while sales are open
+    database_setting: own settings file
+
+  - name: mobile-app-service
+    owner: Mobile team
+    access: read-write
+    tables: [orders, order_lines, payments, customers, seat_holds, tickets]
+    runs: continuous while sales are open
+    database_setting: own settings file
+
+  - name: box-office-desk
+    owner: Venue support
+    access: read-write
+    tables: [orders, order_lines, payments, refunds, seat_holds, tickets]
+    runs: daily 09:00 to 23:00
+    database_setting: own settings file
+
+  - name: venue-settlement
+    owner: Finance systems
+    access: read-write
+    tables: [orders, payments, refunds]
+    runs: weekly, Sunday 03:00, takes about 50 minutes
+    database_setting: own settings file
+    notes: >
+      Produces the payment file for venues. The bank takes the file until
+      05:00 on Sunday. A file that misses this time is paid the next Sunday.
+
+  - name: reporting
+    owner: Data team
+    access: read-write
+    tables: [orders, payments, report_cache]
+    runs: daily 07:00
+    database_setting: own settings file
+
+  - name: gate-scanner-hub
+    owner: Venue support
+    access: read-write
+    tables: [tickets, scan_events]
+    runs: whenever a venue has doors open
+    database_setting: own settings file
+    notes: >
+      Checks each ticket at the door and records the entry. The latest doors close at 23:30.
+
+  - name: customer-email
+    owner: Web team
+    access: read-write
+    tables: [customers, customer_consents, email_queue]
+    runs: daily 08:00 to 21:00
+    database_setting: own settings file

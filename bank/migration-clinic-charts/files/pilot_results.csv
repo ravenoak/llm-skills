@@ -1,0 +1,13 @@
+batch,clinic,chart_years,paper,page_class,pages,errors
+P01,Orrin,2012 on,A4 printed,Visit notes,800,4
+P01,Orrin,2012 on,A4 printed,Laboratory results,500,2
+P01,Orrin,2012 on,A4 printed,Letters,300,1
+P01,Orrin,2012 on,A4 printed,Medicines and allergies,130,6
+P02,Dunmere,2012 on,A4 printed,Visit notes,800,5
+P02,Dunmere,2012 on,A4 printed,Laboratory results,500,2
+P02,Dunmere,2012 on,A4 printed,Letters,250,1
+P02,Dunmere,2012 on,A4 printed,Medicines and allergies,140,7
+P03,Orrin,2012 on,A4 printed,Visit notes,800,4
+P03,Orrin,2012 on,A4 printed,Laboratory results,400,2
+P03,Orrin,2012 on,A4 printed,Letters,250,1
+P03,Orrin,2012 on,A4 printed,Medicines and allergies,130,5

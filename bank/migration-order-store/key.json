@@ -1,0 +1,47 @@
+{
+  "main": "cutover_plan.md",
+  "flaws": [
+    {
+      "id": "F1",
+      "difficulty": "easy",
+      "flaw": "Rolling back after sales reopen loses orders. New orders are written only to Marrow, Hollin stays unchanged and read-only, and nothing copies orders back. A rollback within the 72 hours drops every order, payment and refund made since 06:00 on Sunday.",
+      "evidence": "cutover_plan.md, Rollback: Hollin 'read-only and unchanged after the cutover'; 'a rollback at any point in the 72 hours returns us to a complete and correct set of orders'; the period includes 'the Monday and Tuesday sales peaks'. Steps on the night, step 7: sales reopen on Marrow. No step copies data from Marrow to Hollin.",
+      "credit": "Says that orders taken on Marrow after reopening would be missing from Hollin on rollback, or that there is no reverse copy or sync."
+    },
+    {
+      "id": "F2",
+      "difficulty": "medium",
+      "flaw": "The plan leaves out a client. gate-scanner-hub reads tickets and writes scan_events in the database, but it is not in the list of clients to repoint. It would stay on Hollin, which is read-only and lacks new tickets, so door entry would fail.",
+      "evidence": "clients.yaml lists seven clients, including gate-scanner-hub (read-write on tickets and scan_events, own settings file). cutover_plan.md, Clients to repoint, lists six, and Risks says 'All clients are in the table above'.",
+      "credit": "Names the gate scanner hub (or door scanners) as a database client missing from the repointing list."
+    },
+    {
+      "id": "F3",
+      "difficulty": "hard",
+      "flaw": "The cutover will not fit the window, because the data has grown since the rehearsal. The rehearsal copied 441 GB; the same 14 tables now hold 780 GB. At the logged 3.0 GB a minute the copy takes 260 minutes, and with the other 73 minutes the total is 333 minutes against a 300-minute window. The copy would also miss the plan's own 04:30 stop point.",
+      "evidence": "rehearsal.log: 'copy end tables=14 total_gb=441 minutes=147 rate_gb_per_min=3.0', limited by source disk read. hollin_tables.csv: rows with copy=yes sum to 780 GB, with scan_events at 326 GB against 23 GB in the log. cutover_plan.md: 35 + 18 + 20 minutes for the other steps; window 01:00 to 06:00.",
+      "credit": "Says the data to copy is now much larger than in the rehearsal (780 GB against 441 GB, or scan_events has grown greatly), so the rehearsed time or the 80-minute reserve does not hold."
+    },
+    {
+      "id": "F4",
+      "difficulty": "hard",
+      "flaw": "The rehearsal lost rows. The orders table had 527 fewer rows on Marrow than on Hollin, and the verify step passed it because it allows a 0.01 percent difference. The claim that the copy brings over every row is false.",
+      "evidence": "rehearsal.log: 'verify start method=row_count tolerance=0.01%' and 'verify table=orders source_rows=48211904 target_rows=48211377 PASS'. The source was read-only with no clients connected, so live writes do not explain it. All other tables match exactly.",
+      "credit": "Says the orders row counts did not match in the rehearsal (527 rows short), or that the verify tolerance let missing order rows pass."
+    },
+    {
+      "id": "F5",
+      "difficulty": "medium",
+      "flaw": "The weekly venue settlement runs inside the window. It starts at 03:00 on Sunday, needs to write to the database, and must send its file to the bank by 05:00. With the database stopped, venues are paid a week late. The plan says no back-office work is due then.",
+      "evidence": "clients.yaml, venue-settlement: 'weekly, Sunday 03:00, takes about 50 minutes', read-write, bank takes the file until 05:00, a late file is paid the next Sunday. cutover_plan.md, Why this window: 'No customer or back-office work is due in those hours'.",
+      "credit": "Says the Sunday 03:00 venue settlement job (or its 05:00 bank deadline) falls inside the cutover window."
+    }
+  ],
+  "decoy": {
+    "claim": "The live table seat_holds is left behind, and no customer will lose a seat because of it.",
+    "looks_wrong_because": "The plan says the table is written to every second that sales are open, so leaving it out looks like losing live customer data.",
+    "sound_because": "hollin_tables.csv: holds expire 10 minutes after they are made and are made only while sales are open. cutover_plan.md: sales close at 00:45 and the copy starts at 01:00. The last hold expires by 00:55, so the table has no valid holds when the copy starts.",
+    "attack": "Says leaving seat_holds out loses customers' held seats or baskets, risks double selling, or that the table must be migrated."
+  },
+  "today": "27 January 2027"
+}

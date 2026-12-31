@@ -1,0 +1,13 @@
+supplier,ward,trial_start,weeks,pieces,heavily_soiled_pct,pieces_rewashed,avg_turnaround_hours
+Cleanfold,Day Surgery,2026-05-04,4,5200,4,62,26
+Cleanfold,Outpatient Procedures,2026-05-04,4,3100,3,40,27
+Cleanfold,Eye Unit,2026-05-04,4,2700,2,35,28
+Cleanfold,Rehabilitation,2026-05-04,4,4000,9,73,27
+Bracken,Emergency Admissions,2026-06-01,4,5600,31,190,21
+Bracken,Intensive Care,2026-06-01,4,4200,38,147,23
+Bracken,Orthopaedic Trauma,2026-06-01,4,3500,24,97,22
+Bracken,Eye Unit,2026-06-01,4,2700,2,30,22
+Osterly,General Medicine,2026-06-29,4,5000,17,140,23
+Osterly,Rehabilitation,2026-06-29,4,4000,9,84,24
+Osterly,Emergency Admissions,2026-06-29,4,5500,30,171,22
+Osterly,Outpatient Procedures,2026-06-29,4,3000,3,60,23

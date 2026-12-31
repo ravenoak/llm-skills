@@ -1,0 +1,18 @@
+table,size_gb_25_jan_2027,last_write,copy,notes
+orders,96,live,yes,
+order_lines,121,live,yes,
+payments,58,live,yes,
+refunds,9,live,yes,
+customers,34,live,yes,
+customer_consents,6,live,yes,
+events,4,live,yes,
+venues,1,live,yes,
+seat_maps,17,live,yes,
+price_rules,2,live,yes,
+tickets,83,live,yes,
+scan_events,326,live,yes,new gates send every read since December
+email_queue,11,live,yes,
+staff_actions,12,live,yes,
+seat_holds,3,live,no,each hold expires 10 minutes after it is made; holds are made only while sales are open
+report_cache,28,2027-01-25,no,rebuilt from orders and payments on every reporting run
+legacy_promo,7,2021-06-30,no,archive copy checked 2026-10-12

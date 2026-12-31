@@ -1,0 +1,33 @@
+# Skerrow Line booking platform, exported 2026-06-04
+booking-api:
+  replicas: 8
+  autoscaling: off
+  pool:
+    size: 60            # per replica
+    fill: on demand
+    wait_timeout_ms: 5000
+  database: bookings-primary
+
+bookings-primary:
+  max_connections: 200
+  on_limit: refuse
+  other_clients:
+    reporting: 10
+    admin_reserved: 5
+
+gateway:
+  rate_limits:
+    - client: skerry-timetables
+      kind: timetable partner feed
+      routes: ["GET /availability"]
+      requests_per_min: 60
+      over_limit: 429
+    - client: web
+      over_limit: none
+    - client: app
+      over_limit: none
+
+jobs:
+  fare-recalc:
+    trigger: campaign start
+    runs_in: booking-api
