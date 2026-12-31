@@ -36,3 +36,14 @@ The swarm is compared on eight documents, `fresh` only, two runs: the first two 
 **Pilot gates.** `none` finds 30% to 80% of flaws. The judge gives the same five flaw verdicts as a hand check, made without seeing the judge's, on at least 18 of 20 answers.
 
 **Controls.** `none` split into two halves by run must show no difference. An arm with the flaws in its prompt (`planted`) must show a large one.
+
+## Pilot result (2026-12-30): the bank is too easy
+
+| Check | Result | Gate |
+|---|---|---|
+| `none` flaws found, 48 runs | 99.2% (2 of 240 flaw checks missed) | 30% to 80%: **failed** |
+| Plain "tell me whether to go ahead" (`turn1.md`, 12 reviews) | 96.7% | the wording is not the cause |
+| Judge against a blind hand check, 20 answers | 20 of 20 agree. The sample held no misses | passed |
+| `planted` control | 100% | no headroom, so it shows nothing |
+
+Sonnet with no skill finds nearly every planted flaw in documents of this size (about 500 to 900 words with one to three small evidence files). No skill can raise that score here. The bank can still show cost, behavior, a sound claim attacked (`none`: 3 of 48) and a missing decision (none). It cannot show whether a skill helps on harder work.
