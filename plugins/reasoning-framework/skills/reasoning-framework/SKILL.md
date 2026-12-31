@@ -7,6 +7,8 @@ description: "Use when stress-testing a conclusion, auditing a complex claim, ma
 
 Find what would overturn the conclusion, check it, then look from as many angles as the question needs. If a step would only dress up the answer you already have, skip it. Name a method only when it changed the result.
 
+When anchoring on a first answer is the risk, the choice is hard to undo or the user asks for independent takes, and a sub-agent tool is available, use `reasoning-swarm` instead. Work here when the swarm hands a question to you, or when there is no sub-agent tool.
+
 ## 1. Commit
 
 Write your current answer in one line. Under it, write the observation that would prove it wrong, and the assumption in the question that matters most.
